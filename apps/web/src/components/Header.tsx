@@ -57,7 +57,7 @@ export function Header() {
           >
             F
           </span>
-          <span className="text-[15px] font-semibold tracking-tight">{t.brand}</span>
+          <span className="whitespace-nowrap text-[15px] font-semibold tracking-tight">{t.brand}</span>
           <span className="badge ml-1 hidden sm:inline-flex">{t.nav.gallery}</span>
         </Link>
 

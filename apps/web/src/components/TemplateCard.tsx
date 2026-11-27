@@ -9,6 +9,15 @@ import { formatSeconds, thumbnailSrc } from "@/lib/templates";
 import { t } from "@/lib/i18n";
 import type { TemplateMeta } from "@/lib/types";
 
+/** Card media follows the selected format; 9:16 is shown as a centered 4:5 crop
+ * so the grid stays compact while the headline stays visible. */
+const CARD_RATIO: Record<string, string> = {
+  "9:16": "4 / 5",
+  "4:5": "4 / 5",
+  "1:1": "1 / 1",
+  "16:9": "16 / 9",
+};
+
 const FORMAT_SIZES: Record<FormatId, { width: number; height: number }> = {
   "9:16": { width: 1080, height: 1920 },
   "16:9": { width: 1920, height: 1080 },
@@ -72,14 +81,14 @@ export function TemplateCard({
         className="block overflow-hidden rounded-2xl border border-border bg-surface transition-transform duration-300 hover:-translate-y-1"
         style={{ boxShadow: "var(--shadow-sm)" }}
       >
-        <div className="relative overflow-hidden" style={{ aspectRatio: "16 / 10" }}>
+        <div className="relative overflow-hidden" style={{ aspectRatio: CARD_RATIO[format] ?? "4 / 5" }}>
           {mounted ? (
             <img
               src={thumbnailSrc(template.id, format)}
               alt={`${template.name} — ${format} formatidagi statik koʻrinish`}
               loading="lazy"
               className="h-full w-full object-cover"
-              style={{ objectPosition: "center top" }}
+              style={{ objectPosition: "center center" }}
             />
           ) : (
             <div className="h-full w-full skeleton" />
