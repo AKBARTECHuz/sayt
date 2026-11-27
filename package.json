@@ -9,7 +9,7 @@
   ],
   "scripts": {
     "dev": "npm run dev --workspace @freus/web",
-    "build": "npm run build --workspace @freus/web",
+    "build": "npm run gen:templates && npm run build --workspace @freus/web",
     "lint": "eslint .",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "render": "npm run cli --workspace @freus/render -- render",

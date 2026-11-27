@@ -7,7 +7,6 @@
     "gen:templates": "node ../../scripts/gen-template-data.mjs",
     "predev": "npm run gen:templates",
     "dev": "next dev -H 0.0.0.0 -p 3000",
-    "prebuild": "npm run gen:templates",
     "build": "next build",
     "start": "next start -H 0.0.0.0 -p 3000"
   },
