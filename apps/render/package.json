@@ -1,0 +1,21 @@
+{
+  "name": "@freus/render",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "cli": "tsx src/cli.ts",
+    "test:templates": "tsx src/tests/templates.test.ts",
+    "test:ui": "tsx src/tests/ui.test.ts"
+  },
+  "dependencies": {
+    "@freus/templates": "*",
+    "@remotion/bundler": "4.0.547",
+    "@remotion/renderer": "4.0.547",
+    "remotion": "4.0.547"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.1",
+    "tsx": "^4.20.0"
+  }
+}

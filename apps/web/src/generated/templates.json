@@ -1,0 +1,1155 @@
+[
+  {
+    "id": "kinetic-type",
+    "name": "Kinetik tipografiya",
+    "category": "Tipografiya",
+    "description": "Soʻzlar navbatma-navbat mask ochilishi bilan chiqadi, kalit soʻz accent rangda taʼkidlanadi. Katta kontrastli shrift, 4 sahna, ovozsiz ham tushunarli.",
+    "tags": [
+      "tipografiya",
+      "mask reveal",
+      "reels",
+      "minimal"
+    ],
+    "formats": [
+      "9:16",
+      "16:9",
+      "1:1",
+      "4:5"
+    ],
+    "defaultDurationSec": 11.6,
+    "minDurationSec": 8,
+    "maxDurationSec": 30,
+    "scenes": [
+      {
+        "id": "kinetic-1",
+        "label": "1-sahna — ochilish",
+        "defaultSec": 3.3
+      },
+      {
+        "id": "kinetic-2",
+        "label": "2-sahna — gʻoya",
+        "defaultSec": 3
+      },
+      {
+        "id": "kinetic-3",
+        "label": "3-sahna — brend",
+        "defaultSec": 3
+      },
+      {
+        "id": "kinetic-4",
+        "label": "4-sahna — chaqiruv",
+        "defaultSec": 3.3
+      }
+    ],
+    "fields": [
+      {
+        "key": "line1",
+        "label": "1-sahna matni",
+        "type": "text",
+        "role": "display",
+        "maxLength": 48,
+        "required": true,
+        "hint": "Accent soʻzni [qavs] ichiga oling"
+      },
+      {
+        "key": "line2",
+        "label": "2-sahna matni",
+        "type": "text",
+        "role": "display",
+        "maxLength": 48,
+        "required": true
+      },
+      {
+        "key": "line3",
+        "label": "3-sahna matni",
+        "type": "text",
+        "role": "display",
+        "maxLength": 48,
+        "required": true
+      },
+      {
+        "key": "line4",
+        "label": "4-sahna matni",
+        "type": "text",
+        "role": "display",
+        "maxLength": 48,
+        "required": true
+      },
+      {
+        "key": "kicker",
+        "label": "Yuqori yorliq",
+        "type": "text",
+        "role": "caption",
+        "maxLength": 30,
+        "required": true
+      },
+      {
+        "key": "brand",
+        "label": "Brend nomi",
+        "type": "text",
+        "role": "caption",
+        "maxLength": 30,
+        "required": true
+      }
+    ],
+    "demoData": {
+      "line1": "Har bir [kadr] — yangi imkoniyat",
+      "line2": "Matn [harakatga] aylanadi",
+      "line3": "Brendingiz [ovozini] topadi",
+      "line4": "FREUS AI bilan [tez] va aniq",
+      "kicker": "Motion design",
+      "brand": "FREUS AI"
+    },
+    "stressData": {
+      "line1": "Oʻzbekiston, gʻalaba — Ўзбекистон [kinetik]",
+      "line2": "Gʻalaba qozonish uchun harakat qil",
+      "line3": "Ўзбекистон Республикаси — янги давр",
+      "line4": "Eng uzun soʻz: muvaffaqiyatsizliklar",
+      "kicker": "Tipografiya imkoniyati",
+      "brand": "FREUS AI STUDIO"
+    },
+    "thumbnailFrame": 52,
+    "theme": {
+      "primary": "#0A0A0E",
+      "secondary": "#1A1530",
+      "accent": "#7C5CFF"
+    },
+    "renderCost": "unmeasured",
+    "transitionFrames": 10
+  },
+  {
+    "id": "promo-burst",
+    "name": "Flash sale",
+    "category": "Promo",
+    "description": "Chegirma foizi noldan sanab chiqadi, atrofida tezkor geometrik shakllar portlaydi. Muddati cheklangan belgisi va kuchli chaqiruv bilan.",
+    "tags": [
+      "chegirma",
+      "sale",
+      "count-up",
+      "shoshilinch"
+    ],
+    "formats": [
+      "9:16",
+      "16:9",
+      "1:1",
+      "4:5"
+    ],
+    "defaultDurationSec": 13.3,
+    "minDurationSec": 6,
+    "maxDurationSec": 20,
+    "scenes": [
+      {
+        "id": "promo-1",
+        "label": "1-sahna — portlash",
+        "defaultSec": 4.5
+      },
+      {
+        "id": "promo-2",
+        "label": "2-sahna — promo kod",
+        "defaultSec": 5.4
+      },
+      {
+        "id": "promo-3",
+        "label": "3-sahna — chaqiruv",
+        "defaultSec": 4.2
+      }
+    ],
+    "fields": [
+      {
+        "key": "discount",
+        "label": "Chegirma foizi",
+        "type": "number",
+        "min": 5,
+        "max": 90,
+        "step": 5,
+        "required": true,
+        "hint": "Faqat raqam: 50"
+      },
+      {
+        "key": "headline",
+        "label": "Sarlavha",
+        "type": "text",
+        "role": "heading",
+        "maxLength": 64,
+        "required": true
+      },
+      {
+        "key": "subline",
+        "label": "Tavsif",
+        "type": "text",
+        "role": "heading",
+        "maxLength": 64,
+        "required": true
+      },
+      {
+        "key": "badge",
+        "label": "Belgi",
+        "type": "text",
+        "role": "caption",
+        "maxLength": 30,
+        "required": true,
+        "hint": "Masalan: muddati cheklangan"
+      },
+      {
+        "key": "cta",
+        "label": "Chaqiruv",
+        "type": "text",
+        "role": "body",
+        "maxLength": 110,
+        "required": true
+      },
+      {
+        "key": "code",
+        "label": "Promo kod",
+        "type": "text",
+        "role": "caption",
+        "maxLength": 30,
+        "required": true
+      }
+    ],
+    "demoData": {
+      "discount": 50,
+      "headline": "Yozgi flash sale",
+      "subline": "Barcha kurslarga yarim narx. Faqat bugun.",
+      "badge": "Muddati cheklangan",
+      "cta": "Hoziroq buyurtma bering",
+      "code": "FREUS50"
+    },
+    "stressData": {
+      "discount": 90,
+      "headline": "Yillik eng katta chegirma davri",
+      "subline": "Oʻzbekiston boʻylab barcha shaharlarda amal qiladi — Ўзбекистон",
+      "badge": "Faqat 24 soat qoldi",
+      "cta": "Hoziroq roʻyxatdan oʻting",
+      "code": "SUPER90"
+    },
+    "thumbnailFrame": 56,
+    "theme": {
+      "primary": "#120810",
+      "secondary": "#33102A",
+      "accent": "#FF4D6D"
+    },
+    "renderCost": "unmeasured",
+    "transitionFrames": 12
+  },
+  {
+    "id": "product-spotlight",
+    "name": "Mahsulot fokusi",
+    "category": "Mahsulot",
+    "description": "Mahsulot markazda turadi, unga ingichka chiziqlar bilan bogʻlangan uchta xususiyat ochiladi. Narx va chaqiruv alohida sahnada.",
+    "tags": [
+      "mahsulot",
+      "callout",
+      "e-commerce",
+      "narx"
+    ],
+    "formats": [
+      "9:16",
+      "16:9",
+      "1:1",
+      "4:5"
+    ],
+    "defaultDurationSec": 16.8,
+    "minDurationSec": 6,
+    "maxDurationSec": 22,
+    "scenes": [
+      {
+        "id": "product-1",
+        "label": "1-sahna — mahsulot",
+        "defaultSec": 3.9
+      },
+      {
+        "id": "product-2",
+        "label": "2-sahna — xususiyatlar",
+        "defaultSec": 8.8
+      },
+      {
+        "id": "product-3",
+        "label": "3-sahna — narx",
+        "defaultSec": 4.8
+      }
+    ],
+    "fields": [
+      {
+        "key": "productName",
+        "label": "Mahsulot nomi",
+        "type": "text",
+        "role": "heading",
+        "maxLength": 64,
+        "required": true
+      },
+      {
+        "key": "tagline",
+        "label": "Yorliq",
+        "type": "text",
+        "role": "caption",
+        "maxLength": 30,
+        "required": true
+      },
+      {
+        "key": "feature1",
+        "label": "1-xususiyat",
+        "type": "text",
+        "role": "body",
+        "maxLength": 110,
+        "required": true
+      },
+      {
+        "key": "feature2",
+        "label": "2-xususiyat",
+        "type": "text",
+        "role": "body",
+        "maxLength": 110,
+        "required": true
+      },
+      {
+        "key": "feature3",
+        "label": "3-xususiyat",
+        "type": "text",
+        "role": "body",
+        "maxLength": 110,
+        "required": true
+      },
+      {
+        "key": "price",
+        "label": "Narx",
+        "type": "text",
+        "maxLength": 110,
+        "required": true,
+        "hint": "Masalan: 249 000 soʻm"
+      },
+      {
+        "key": "cta",
+        "label": "Chaqiruv",
+        "type": "text",
+        "role": "body",
+        "maxLength": 110,
+        "required": true
+      }
+    ],
+    "demoData": {
+      "productName": "Aurora Serum",
+      "tagline": "Yangi kolleksiya",
+      "feature1": "100% tabiiy tarkib, laboratoriya sinovidan oʻtgan",
+      "feature2": "Yengil tekstura, tez singadi",
+      "feature3": "Qayta ishlangan oynali idish",
+      "price": "249 000 soʻm",
+      "cta": "Savatga qoʻshish"
+    },
+    "stressData": {
+      "productName": "Aurora Ultra Nourishing Serum",
+      "tagline": "Cheklangan nashr — 2026",
+      "feature1": "Oʻzbekistonda ishlab chiqarilgan, dermatologlar tavsiya qilgan",
+      "feature2": "Ўзбекистон, ғалаба — namuna matni bilan tekshirilgan",
+      "feature3": "Qayta ishlangan shisha idish va bambuk qopqoq",
+      "price": "1 249 000 soʻm",
+      "cta": "Hoziroq buyurtma bering"
+    },
+    "thumbnailFrame": 40,
+    "theme": {
+      "primary": "#0B0B10",
+      "secondary": "#1B1B24",
+      "accent": "#D8FF4F"
+    },
+    "renderCost": "unmeasured",
+    "transitionFrames": 10
+  },
+  {
+    "id": "app-showcase",
+    "name": "Ilova namoyishi",
+    "category": "Mahsulot",
+    "description": "Kod bilan chizilgan neytral telefon ramkasi ichida ekranlar almashadi, yonida faol xususiyat taʼkidlanadi. Dashboard, roʻyxat va oʻsish ekranlari.",
+    "tags": [
+      "ilova",
+      "telefon",
+      "screens",
+      "saas"
+    ],
+    "formats": [
+      "9:16",
+      "16:9",
+      "1:1",
+      "4:5"
+    ],
+    "defaultDurationSec": 12.7,
+    "minDurationSec": 6,
+    "maxDurationSec": 24,
+    "scenes": [
+      {
+        "id": "app-1",
+        "label": "1-sahna — dashboard",
+        "defaultSec": 3.9
+      },
+      {
+        "id": "app-2",
+        "label": "2-sahna — roʻyxat",
+        "defaultSec": 5.1
+      },
+      {
+        "id": "app-3",
+        "label": "3-sahna — natija",
+        "defaultSec": 4.5
+      }
+    ],
+    "fields": [
+      {
+        "key": "appName",
+        "label": "Ilova nomi",
+        "type": "text",
+        "role": "caption",
+        "maxLength": 30,
+        "required": true
+      },
+      {
+        "key": "screenTitle1",
+        "label": "1-ekran sarlavhasi",
+        "type": "text",
+        "role": "heading",
+        "maxLength": 64,
+        "required": true
+      },
+      {
+        "key": "screenTitle2",
+        "label": "2-ekran sarlavhasi",
+        "type": "text",
+        "role": "heading",
+        "maxLength": 64,
+        "required": true
+      },
+      {
+        "key": "screenTitle3",
+        "label": "3-ekran sarlavhasi",
+        "type": "text",
+        "role": "heading",
+        "maxLength": 64,
+        "required": true
+      },
+      {
+        "key": "feature1",
+        "label": "1-xususiyat",
+        "type": "text",
+        "role": "body",
+        "maxLength": 110,
+        "required": true
+      },
+      {
+        "key": "feature2",
+        "label": "2-xususiyat",
+        "type": "text",
+        "role": "body",
+        "maxLength": 110,
+        "required": true
+      },
+      {
+        "key": "feature3",
+        "label": "3-xususiyat",
+        "type": "text",
+        "role": "body",
+        "maxLength": 110,
+        "required": true
+      },
+      {
+        "key": "cta",
+        "label": "Chaqiruv",
+        "type": "text",
+        "role": "body",
+        "maxLength": 110,
+        "required": true
+      }
+    ],
+    "demoData": {
+      "appName": "FREUS Analytics",
+      "screenTitle1": "Bugungi koʻrsatkich",
+      "screenTitle2": "Mijozlar oqimi",
+      "screenTitle3": "Oylik oʻsish",
+      "feature1": "Real vaqtda koʻrsatkichlar, kechikishsiz",
+      "feature2": "Mijozlar tarixi va segmentlar bir joyda",
+      "feature3": "Avtomatik hisobot har dushanba",
+      "cta": "Bepul sinab koʻrish"
+    },
+    "stressData": {
+      "appName": "FREUS Analytics Platform",
+      "screenTitle1": "Oʻzbekiston bozoridagi koʻrsatkichlar",
+      "screenTitle2": "Ўзбекистон, ғалаба — mijozlar oqimi",
+      "screenTitle3": "Eng uzun soʻz: muvaffaqiyatsizliklar",
+      "feature1": "Real vaqtda koʻrsatkichlar, kechikishsiz ishlaydi",
+      "feature2": "Mijozlar tarixi va segmentlar bir joyda saqlanadi",
+      "feature3": "Avtomatik hisobot har dushanba ertalab yuboriladi",
+      "cta": "Hoziroq bepul sinab koʻring"
+    },
+    "thumbnailFrame": 44,
+    "theme": {
+      "primary": "#0C0F14",
+      "secondary": "#16223A",
+      "accent": "#5B8CFF"
+    },
+    "renderCost": "unmeasured",
+    "transitionFrames": 12
+  },
+  {
+    "id": "logo-reveal",
+    "name": "Toza chiziq ochilishi",
+    "category": "Logo reveal",
+    "description": "Yupqa chiziqlar chizilib, logo shapkasi yon tomondan ochiladi va tagline paydo boʻladi. Yorugʻ fon, minimal va sokin.",
+    "tags": [
+      "logo",
+      "intro",
+      "minimal",
+      "yorugʻ"
+    ],
+    "formats": [
+      "9:16",
+      "16:9",
+      "1:1",
+      "4:5"
+    ],
+    "defaultDurationSec": 9.5,
+    "minDurationSec": 6,
+    "maxDurationSec": 18,
+    "scenes": [
+      {
+        "id": "logo-1",
+        "label": "1-sahna — chiziqlar",
+        "defaultSec": 3
+      },
+      {
+        "id": "logo-2",
+        "label": "2-sahna — logo",
+        "defaultSec": 2.1
+      },
+      {
+        "id": "logo-3",
+        "label": "3-sahna — tagline",
+        "defaultSec": 5.1
+      }
+    ],
+    "fields": [
+      {
+        "key": "brandName",
+        "label": "Brend nomi",
+        "type": "text",
+        "role": "display",
+        "maxLength": 48,
+        "required": true
+      },
+      {
+        "key": "tagline",
+        "label": "Tagline",
+        "type": "text",
+        "role": "body",
+        "maxLength": 110,
+        "required": true
+      },
+      {
+        "key": "kicker",
+        "label": "Yuqori yorliq",
+        "type": "text",
+        "role": "caption",
+        "maxLength": 30,
+        "required": true
+      },
+      {
+        "key": "handle",
+        "label": "Havola / manzil",
+        "type": "text",
+        "role": "caption",
+        "maxLength": 30,
+        "required": true
+      }
+    ],
+    "demoData": {
+      "brandName": "Nord Studio",
+      "tagline": "Aniq gʻoyalar, toza ijro. Har bir detal oʻylangan.",
+      "kicker": "Brand identity",
+      "handle": "nord.studio"
+    },
+    "stressData": {
+      "brandName": "Oʻzbekiston Studio",
+      "tagline": "Ўзбекистон, ғалаба — uzoq tagline matni bilan tekshiriladi va sigʻishi shart.",
+      "kicker": "Identity system 2026",
+      "handle": "studio.uz/freus"
+    },
+    "thumbnailFrame": 64,
+    "theme": {
+      "primary": "#F2EFE8",
+      "secondary": "#E4DFD4",
+      "accent": "#E4572E"
+    },
+    "renderCost": "unmeasured",
+    "transitionFrames": 10
+  },
+  {
+    "id": "corporate-clean",
+    "name": "Korporativ toza",
+    "category": "Korporativ",
+    "description": "Split joylashuv, missiya matni va uchta qadriyat. Nozik grid chiziqlar, sokin va ishonchli harakat — investor va hamkorlar uchun.",
+    "tags": [
+      "korporativ",
+      "missiya",
+      "qadriyatlar",
+      "yorugʻ"
+    ],
+    "formats": [
+      "9:16",
+      "16:9",
+      "1:1",
+      "4:5"
+    ],
+    "defaultDurationSec": 22.7,
+    "minDurationSec": 8,
+    "maxDurationSec": 26,
+    "scenes": [
+      {
+        "id": "corporate-1",
+        "label": "1-sahna — missiya",
+        "defaultSec": 10.8
+      },
+      {
+        "id": "corporate-2",
+        "label": "2-sahna — qadriyatlar",
+        "defaultSec": 9.9
+      },
+      {
+        "id": "corporate-3",
+        "label": "3-sahna — imzo",
+        "defaultSec": 2.7
+      }
+    ],
+    "fields": [
+      {
+        "key": "companyName",
+        "label": "Kompaniya",
+        "type": "text",
+        "role": "caption",
+        "maxLength": 30,
+        "required": true
+      },
+      {
+        "key": "missionTitle",
+        "label": "Missiya sarlavhasi",
+        "type": "text",
+        "role": "heading",
+        "maxLength": 64,
+        "required": true
+      },
+      {
+        "key": "missionText",
+        "label": "Missiya matni",
+        "type": "text",
+        "role": "body",
+        "maxLength": 140,
+        "multiline": true,
+        "required": true
+      },
+      {
+        "key": "value1",
+        "label": "1-qadriyat",
+        "type": "text",
+        "role": "body",
+        "maxLength": 110,
+        "required": true
+      },
+      {
+        "key": "value2",
+        "label": "2-qadriyat",
+        "type": "text",
+        "role": "body",
+        "maxLength": 110,
+        "required": true
+      },
+      {
+        "key": "value3",
+        "label": "3-qadriyat",
+        "type": "text",
+        "role": "body",
+        "maxLength": 110,
+        "required": true
+      },
+      {
+        "key": "url",
+        "label": "Havola",
+        "type": "text",
+        "role": "caption",
+        "maxLength": 30,
+        "required": true
+      }
+    ],
+    "demoData": {
+      "companyName": "Meridian Group",
+      "missionTitle": "Har bir qaror uzoq muddatli qiymat yaratadi",
+      "missionText": "Biz investorlar va hamkorlar uchun shaffof, barqaror va oʻlchanadigan natijalar yaratamiz. Har bir loyiha aniq javobgarlik bilan boshlanadi.",
+      "value1": "Shaffoflik — har bir raqam ochiq va tekshiriladi",
+      "value2": "Barqarorlik — uzoq muddatli qarorlar ustuvor",
+      "value3": "Masʼuliyat — natija uchun aniq javobgarlik",
+      "url": "meridian.uz"
+    },
+    "stressData": {
+      "companyName": "Oʻzbekiston Meridian Group",
+      "missionTitle": "Ўзбекистон, ғалаба — uzoq muddatli qiymat yaratadigan qarorlar",
+      "missionText": "Biz investorlar va hamkorlar uchun shaffof, barqaror va oʻlchanadigan natijalar yaratamiz. Har bir loyiha aniq javobgarlik bilan boshlanadi",
+      "value1": "Shaffoflik — har bir raqam ochiq va mustaqil tekshiruvdan oʻtadi",
+      "value2": "Barqarorlik — uzoq muddatli qarorlar har doim ustuvor turadi",
+      "value3": "Masʼuliyat — natija uchun aniq va yozma javobgarlik belgilanadi",
+      "url": "meridian-group.uz"
+    },
+    "thumbnailFrame": 40,
+    "theme": {
+      "primary": "#F5F6F8",
+      "secondary": "#E5E8EF",
+      "accent": "#1F4ED8"
+    },
+    "renderCost": "unmeasured",
+    "transitionFrames": 10
+  },
+  {
+    "id": "stats-impact",
+    "name": "Raqamlar taʼsiri",
+    "category": "Korporativ",
+    "description": "Raqamlar noldan sanab chiqadi, progress barlar va ustunli diagramma oʻsadi. Natijalarni bir qarashda koʻrsatadigan sokin, ishonchli ritm.",
+    "tags": [
+      "statistika",
+      "count-up",
+      "diagramma",
+      "hisobot"
+    ],
+    "formats": [
+      "9:16",
+      "16:9",
+      "1:1",
+      "4:5"
+    ],
+    "defaultDurationSec": 16.6,
+    "minDurationSec": 7,
+    "maxDurationSec": 24,
+    "scenes": [
+      {
+        "id": "stats-1",
+        "label": "1-sahna — asosiy raqam",
+        "defaultSec": 4.8
+      },
+      {
+        "id": "stats-2",
+        "label": "2-sahna — uch koʻrsatkich",
+        "defaultSec": 6.6
+      },
+      {
+        "id": "stats-3",
+        "label": "3-sahna — diagramma",
+        "defaultSec": 6
+      }
+    ],
+    "fields": [
+      {
+        "key": "title",
+        "label": "Sarlavha",
+        "type": "text",
+        "role": "caption",
+        "maxLength": 30,
+        "required": true
+      },
+      {
+        "key": "stat1Value",
+        "label": "1-raqam",
+        "type": "number",
+        "min": 0,
+        "step": 1,
+        "required": true
+      },
+      {
+        "key": "stat1Label",
+        "label": "1-izoh",
+        "type": "text",
+        "role": "body",
+        "maxLength": 110,
+        "required": true
+      },
+      {
+        "key": "stat2Value",
+        "label": "2-raqam",
+        "type": "number",
+        "min": 0,
+        "step": 1,
+        "required": true
+      },
+      {
+        "key": "stat2Label",
+        "label": "2-izoh",
+        "type": "text",
+        "role": "body",
+        "maxLength": 110,
+        "required": true
+      },
+      {
+        "key": "stat3Value",
+        "label": "3-raqam",
+        "type": "number",
+        "min": 0,
+        "step": 1,
+        "required": true
+      },
+      {
+        "key": "stat3Label",
+        "label": "3-izoh",
+        "type": "text",
+        "role": "body",
+        "maxLength": 110,
+        "required": true
+      },
+      {
+        "key": "footnote",
+        "label": "Izoh satri",
+        "type": "text",
+        "role": "caption",
+        "maxLength": 34,
+        "required": true
+      }
+    ],
+    "demoData": {
+      "title": "2026 natijalari",
+      "stat1Value": 2400000,
+      "stat1Label": "Yaratilgan videolar soni",
+      "stat2Value": 98,
+      "stat2Label": "Mijozlar qaytish darajasi, foizda",
+      "stat3Value": 12,
+      "stat3Label": "Oʻrtacha render vaqti, soniyada",
+      "footnote": "Manba: FREUS AI ichki statistikasi"
+    },
+    "stressData": {
+      "title": "Ўзбекистон, ғалаба — yillik",
+      "stat1Value": 1234567890,
+      "stat1Label": "Yaratilgan videolar soni butun dunyo boʻylab",
+      "stat2Value": 999999,
+      "stat2Label": "Mijozlar qaytish darajasi va muvaffaqiyatsizliklar tahlili",
+      "stat3Value": 36000,
+      "stat3Label": "Oʻrtacha render vaqti, soniyada hisoblangan",
+      "footnote": "Manba: ichki statistika, 2026-yil"
+    },
+    "thumbnailFrame": 60,
+    "theme": {
+      "primary": "#0A0B0F",
+      "secondary": "#14212A",
+      "accent": "#2DD4BF"
+    },
+    "renderCost": "unmeasured",
+    "transitionFrames": 12
+  },
+  {
+    "id": "social-quote",
+    "name": "Iqtibos kartochkasi",
+    "category": "Social",
+    "description": "Iqtibos yoki maslahat kartochkasi: katta matn, muallif va manzil. Reels va TikTok uchun swipe oʻtishlar bilan.",
+    "tags": [
+      "iqtibos",
+      "quote",
+      "reels",
+      "maslahat"
+    ],
+    "formats": [
+      "9:16",
+      "16:9",
+      "1:1",
+      "4:5"
+    ],
+    "defaultDurationSec": 12.4,
+    "minDurationSec": 6,
+    "maxDurationSec": 24,
+    "scenes": [
+      {
+        "id": "quote-1",
+        "label": "1-sahna — iqtibos",
+        "defaultSec": 6.9
+      },
+      {
+        "id": "quote-2",
+        "label": "2-sahna — muallif",
+        "defaultSec": 3.6
+      },
+      {
+        "id": "quote-3",
+        "label": "3-sahna — manzil",
+        "defaultSec": 2.7
+      }
+    ],
+    "fields": [
+      {
+        "key": "quote",
+        "label": "Iqtibos matni",
+        "type": "text",
+        "role": "heading",
+        "maxLength": 87,
+        "multiline": true,
+        "required": true
+      },
+      {
+        "key": "author",
+        "label": "Muallif",
+        "type": "text",
+        "role": "heading",
+        "maxLength": 64,
+        "required": true
+      },
+      {
+        "key": "role",
+        "label": "Lavozim / izoh",
+        "type": "text",
+        "role": "body",
+        "maxLength": 110,
+        "required": true
+      },
+      {
+        "key": "handle",
+        "label": "Manzil",
+        "type": "text",
+        "role": "caption",
+        "maxLength": 30,
+        "required": true
+      }
+    ],
+    "demoData": {
+      "quote": "Yaxshi dizayn koʻrinmaydi. U faqat ishlaydi — va odam uni hech qachon oʻylab koʻrmaydi.",
+      "author": "Dilnoza Karimova",
+      "role": "Dizayn direktori, FREUS AI",
+      "handle": "@freus.ai"
+    },
+    "stressData": {
+      "quote": "Ўзбекистон, ғalaba — muvaffaqiyatsizliklar ham saboq boʻladi. Uzoq iqtibos matni bilan",
+      "author": "Oʻzbekiston Dizaynerlar Uyushmasi",
+      "role": "Mustaqil kuzatuv kengashi raisi",
+      "handle": "@freus.ai/uzbekistan"
+    },
+    "thumbnailFrame": 48,
+    "theme": {
+      "primary": "#12100E",
+      "secondary": "#241E19",
+      "accent": "#FFB86B"
+    },
+    "renderCost": "unmeasured",
+    "transitionFrames": 12
+  },
+  {
+    "id": "event-announce",
+    "name": "Tadbir eʼloni",
+    "category": "Tadbir",
+    "description": "Sana, joy va spikerlar ketma-ket ochiladi, oxirida kunlar sanogʻi va roʻyxatdan oʻtish chaqiruvi. Konferensiya va uchrashuvlar uchun.",
+    "tags": [
+      "tadbir",
+      "konferensiya",
+      "countdown",
+      "sana"
+    ],
+    "formats": [
+      "9:16",
+      "16:9",
+      "1:1",
+      "4:5"
+    ],
+    "defaultDurationSec": 10.9,
+    "minDurationSec": 6,
+    "maxDurationSec": 24,
+    "scenes": [
+      {
+        "id": "event-1",
+        "label": "1-sahna — sana",
+        "defaultSec": 3
+      },
+      {
+        "id": "event-2",
+        "label": "2-sahna — joy va spikerlar",
+        "defaultSec": 4.5
+      },
+      {
+        "id": "event-3",
+        "label": "3-sahna — sanoq",
+        "defaultSec": 4.2
+      }
+    ],
+    "fields": [
+      {
+        "key": "eventName",
+        "label": "Tadbir nomi",
+        "type": "text",
+        "role": "caption",
+        "maxLength": 30,
+        "required": true
+      },
+      {
+        "key": "dateLabel",
+        "label": "Sana",
+        "type": "text",
+        "role": "display",
+        "maxLength": 48,
+        "required": true,
+        "hint": "Masalan: 14-noyabr"
+      },
+      {
+        "key": "timeLabel",
+        "label": "Vaqt",
+        "type": "text",
+        "role": "heading",
+        "maxLength": 64,
+        "required": true
+      },
+      {
+        "key": "venue",
+        "label": "Joy",
+        "type": "text",
+        "role": "body",
+        "maxLength": 110,
+        "required": true
+      },
+      {
+        "key": "speaker1",
+        "label": "1-spiker",
+        "type": "text",
+        "role": "heading",
+        "maxLength": 64,
+        "required": true
+      },
+      {
+        "key": "speaker2",
+        "label": "2-spiker",
+        "type": "text",
+        "role": "heading",
+        "maxLength": 64,
+        "required": true
+      },
+      {
+        "key": "cta",
+        "label": "Chaqiruv",
+        "type": "text",
+        "role": "body",
+        "maxLength": 110,
+        "required": true
+      },
+      {
+        "key": "daysLeft",
+        "label": "Qolgan kun",
+        "type": "number",
+        "min": 0,
+        "max": 365,
+        "step": 1,
+        "required": true
+      }
+    ],
+    "demoData": {
+      "eventName": "FREUS Motion Summit",
+      "dateLabel": "14-noyabr",
+      "timeLabel": "10:00 — 18:00",
+      "venue": "Toshkent, IT Park — 4-bino, konferens-zal",
+      "speaker1": "Dilnoza Karimova",
+      "speaker2": "Rustam Yoʻldoshev",
+      "cta": "Roʻyxatdan oʻtish",
+      "daysLeft": 12
+    },
+    "stressData": {
+      "eventName": "Motion Design Konferensiyasi",
+      "dateLabel": "2026-yil 14–16-noyabr",
+      "timeLabel": "09:30 — 19:00 (GMT+5)",
+      "venue": "Toshkent, IT Park, 4-bino, katta zal",
+      "speaker1": "Dilnoza Karimova-Abdullayeva",
+      "speaker2": "Rustam Yoʻldoshev-Mirzayev",
+      "cta": "Hoziroq roʻyxatdan oʻting",
+      "daysLeft": 365
+    },
+    "thumbnailFrame": 52,
+    "theme": {
+      "primary": "#0B0A1F",
+      "secondary": "#1B1540",
+      "accent": "#FF7A45"
+    },
+    "renderCost": "unmeasured",
+    "transitionFrames": 12
+  },
+  {
+    "id": "brand-intro",
+    "name": "Gradient brend kirish",
+    "category": "Promo",
+    "description": "Yumshoq harakatlanuvchi gradient ustida sarlavha va subtitle. YouTube intro/outro va reklama roliklari uchun sokin, premium ritm.",
+    "tags": [
+      "gradient",
+      "intro",
+      "outro",
+      "youtube"
+    ],
+    "formats": [
+      "9:16",
+      "16:9",
+      "1:1",
+      "4:5"
+    ],
+    "defaultDurationSec": 11.3,
+    "minDurationSec": 5,
+    "maxDurationSec": 18,
+    "scenes": [
+      {
+        "id": "brand-1",
+        "label": "1-sahna — sarlavha",
+        "defaultSec": 3
+      },
+      {
+        "id": "brand-2",
+        "label": "2-sahna — subtitle",
+        "defaultSec": 5.1
+      },
+      {
+        "id": "brand-3",
+        "label": "3-sahna — chaqiruv",
+        "defaultSec": 3.9
+      }
+    ],
+    "fields": [
+      {
+        "key": "title",
+        "label": "Sarlavha",
+        "type": "text",
+        "role": "display",
+        "maxLength": 48,
+        "required": true
+      },
+      {
+        "key": "subtitle",
+        "label": "Subtitle",
+        "type": "text",
+        "role": "heading",
+        "maxLength": 67,
+        "required": true
+      },
+      {
+        "key": "cta",
+        "label": "Chaqiruv",
+        "type": "text",
+        "role": "body",
+        "maxLength": 110,
+        "required": true
+      },
+      {
+        "key": "handle",
+        "label": "Manzil",
+        "type": "text",
+        "role": "caption",
+        "maxLength": 30,
+        "required": true
+      }
+    ],
+    "demoData": {
+      "title": "Kelajakni bugun yaratamiz",
+      "subtitle": "FREUS AI — matndan professional motion video yaratadigan platforma.",
+      "cta": "Bepul boshlash",
+      "handle": "freus.ai"
+    },
+    "stressData": {
+      "title": "Ўзбекистон, ғалаба — yangi davr",
+      "subtitle": "Uzoq subtitle: har bir detal tekshiriladi va kesilmaydi —",
+      "cta": "Hoziroq bepul boshlang",
+      "handle": "freus.ai/uzbekiston"
+    },
+    "thumbnailFrame": 44,
+    "theme": {
+      "primary": "#08080C",
+      "secondary": "#131A33",
+      "accent": "#6BE3C9"
+    },
+    "renderCost": "unmeasured",
+    "transitionFrames": 10
+  }
+]

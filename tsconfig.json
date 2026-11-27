@@ -1,0 +1,37 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "preserve",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": false,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "forceConsistentCasingInFileNames": true,
+    "allowImportingTsExtensions": false,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["apps/web/src/*"],
+      "@freus/templates": ["packages/templates/src/index.ts"],
+      "@freus/templates/*": ["packages/templates/src/*"]
+    }
+  },
+  "include": [
+    "packages/templates/src/**/*.ts",
+    "packages/templates/src/**/*.tsx",
+    "apps/render/src/**/*.ts",
+    "apps/render/src/**/*.tsx",
+    "apps/web/src/**/*.ts",
+    "apps/web/src/**/*.tsx",
+    "apps/web/*.ts",
+    "apps/web/*.mjs"
+  ],
+  "exclude": ["node_modules", "**/node_modules", ".next", "out", "dist"]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "freus-ai",
+  "private": true,
+  "version": "0.1.0",
+  "description": "FREUS AI \u2014 parameterized motion templates, render pipeline and web UI",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace @freus/web",
+    "build": "npm run build --workspace @freus/web",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "render": "npm run cli --workspace @freus/render -- render",
+    "render:all": "npm run cli --workspace @freus/render -- render-all",
+    "thumbnails": "npm run cli --workspace @freus/render -- thumbnails && npm run sync:thumbnails",
+    "qa": "npm run cli --workspace @freus/render -- qa",
+    "test:templates": "npm run test:templates --workspace @freus/render",
+    "test:ui": "npm run test:ui --workspace @freus/render",
+    "sync:thumbnails": "node scripts/sync-thumbnails.mjs",
+    "gen:templates": "node scripts/gen-template-data.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.0",
+    "eslint": "^9.30.0",
+    "eslint-config-next": "16.4.6",
+    "typescript": "^5.9.0",
+    "tsx": "^4.20.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
