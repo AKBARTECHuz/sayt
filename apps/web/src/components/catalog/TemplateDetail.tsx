@@ -7,6 +7,7 @@ import type { FormatId } from "@freus/templates";
 import type { TemplateMeta } from "@/lib/types";
 import { HorizontalScroller } from "./CatalogRow";
 import { FORMAT_SIZE, LivePreview } from "./LivePreview";
+import { FormatIcon, Segmented } from "../ui/Segmented";
 import { TemplateInfo } from "./TemplateInfo";
 import { VideoCard } from "./VideoCard";
 
@@ -17,7 +18,7 @@ export function TemplateDetail({ template, related }: { template: TemplateMeta; 
   return (
     <>
       <div className="container-page py-6 md:py-8">
-        <Link href="/" className="inline-flex items-center gap-1 text-[13px] text-muted hover:text-text">
+        <Link href="/" className="btn" data-variant="ghost" data-size="sm">
           <ChevronLeft size={16} aria-hidden /> Katalog
         </Link>
         <div className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,1.7fr)_minmax(340px,1fr)] lg:gap-10">
@@ -27,13 +28,15 @@ export function TemplateDetail({ template, related }: { template: TemplateMeta; 
                 <LivePreview key={format} template={template} format={format} controls autoPlay />
               </div>
             </div>
-            <div className="mt-3 flex flex-wrap items-center gap-2">
-              <span className="mr-1 text-[12px] font-semibold uppercase tracking-[0.12em] text-faint">Format</span>
-              {template.formats.map((item) => (
-                <button key={item} type="button" className="chip h-8 px-3 text-[12px]" data-active={item === format} aria-pressed={item === format} onClick={() => setFormat(item)}>
-                  {item}
-                </button>
-              ))}
+            <div className="mt-3 flex flex-wrap items-center gap-3">
+              <Segmented
+                label="Format"
+                value={format}
+                onChange={setFormat}
+                stacked
+                className="w-full max-w-[420px]"
+                options={template.formats.map((item) => ({ value: item, label: item, icon: <FormatIcon format={item} /> }))}
+              />
               <span className="ml-auto flex items-center gap-2 text-[12px] text-faint">
                 <span className="tag border border-border text-muted">Demo</span>
                 Namoyish maʼlumoti

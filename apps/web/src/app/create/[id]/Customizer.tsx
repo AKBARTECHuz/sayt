@@ -16,6 +16,7 @@ import { minSceneSec } from "@freus/templates/plan";
 import { getTemplate } from "@freus/templates/registry";
 import type { FontId, FormatId, Theme } from "@freus/templates";
 import { VideoPlayer } from "@/components/VideoPlayer";
+import { FormatIcon, Segmented } from "@/components/ui/Segmented";
 import { totalFramesOf } from "@/lib/templates";
 import { t } from "@/lib/i18n";
 import type { TemplateMeta } from "@/lib/types";
@@ -416,20 +417,14 @@ export function Customizer({ template }: { template: TemplateMeta }) {
             <h2 id="format-heading" className="text-sm font-semibold">
               {t.create.format}
             </h2>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {template.formats.map((item) => (
-                <button
-                  key={item}
-                  type="button"
-                  className="chip"
-                  data-active={draft.format === item}
-                  aria-pressed={draft.format === item}
-                  onClick={() => update({ format: item })}
-                >
-                  {item}
-                </button>
-              ))}
-            </div>
+            <Segmented
+              label={t.create.format}
+              value={draft.format}
+              onChange={(item) => update({ format: item })}
+              stacked
+              className="mt-3"
+              options={template.formats.map((item) => ({ value: item, label: item, icon: <FormatIcon format={item} /> }))}
+            />
 
             <div className="mt-6 flex items-baseline justify-between">
               <h3 className="text-sm font-semibold">{t.create.timing}</h3>
@@ -441,27 +436,34 @@ export function Customizer({ template }: { template: TemplateMeta }) {
             <div className="mt-3 flex flex-col gap-3">
               {template.scenes.map((scene, index) => (
                 <div key={scene.id} className="flex flex-col gap-1">
-                  <label className="flex items-center justify-between gap-4">
-                    <span className="text-[13px]">{scene.label}</span>
-                    <span className="flex items-center gap-2">
+                  <div className="flex items-center justify-between gap-4">
+                    <label htmlFor={`dur-${scene.id}`} className="text-[13px] text-muted">{scene.label}</label>
+                    <span className="text-[13px] font-semibold tabular-nums text-text">
+                      {(draft.sceneDurations[index] ?? scene.defaultSec).toFixed(1)} sek.
+                    </span>
+                  </div>
+                  {(() => {
+                    const value = draft.sceneDurations[index] ?? scene.defaultSec;
+                    const fill = ((value - 1) / (12 - 1)) * 100;
+                    return (
                       <input
-                        type="number"
-                        className="input"
-                        style={{ width: 96, height: 40 }}
+                        id={`dur-${scene.id}`}
+                        type="range"
+                        className="range"
                         min={1}
                         max={12}
-                        step={0.2}
-                        value={draft.sceneDurations[index] ?? scene.defaultSec}
+                        step={0.1}
+                        value={value}
+                        style={{ ["--fill" as string]: `${fill}%` }}
                         onChange={(event) => {
                           const next = [...draft.sceneDurations];
                           next[index] = Number(event.target.value);
                           update({ sceneDurations: next });
                         }}
-                        aria-label={`${scene.label} davomiyligi, soniya`}
+                        aria-valuetext={`${value.toFixed(1)} soniya`}
                       />
-                      <span className="text-xs text-faint">s</span>
-                    </span>
-                  </label>
+                    );
+                  })()}
                   {sceneErrors[index] ? (
                     <span className="text-[11px]" style={{ color: "var(--danger)" }}>
                       {sceneErrors[index]}

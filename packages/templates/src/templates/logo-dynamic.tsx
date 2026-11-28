@@ -57,21 +57,28 @@ const Wordmark: React.FC<{ box: TextBox; accent: string; frame: number; fps: num
             const p = springIn(frame, fps, { delay: 4 + w * 6, durationInFrames: 24 });
             const isAccent = w === last;
             return (
-              <span key={wi} style={{ display: "inline-block", overflow: "hidden", verticalAlign: "bottom", paddingBottom: "0.04em" }}>
-                <span
-                  style={{
-                    display: "inline-block",
-                    transform: `translate3d(0, ${((1 - p) * 105).toFixed(2)}%, 0)`,
-                    backgroundImage: isAccent
-                      ? `linear-gradient(180deg, ${mix(accent, "#FFFFFF", 0.35)} 0%, ${accent} 60%, ${mix(accent, "#000000", 0.2)} 100%)`
-                      : `linear-gradient(100deg, rgba(255,255,255,0) ${sweep - 10}%, rgba(255,255,255,0.95) ${sweep}%, rgba(255,255,255,0) ${sweep + 10}%), ${CHROME}`,
-                    WebkitBackgroundClip: "text",
-                    backgroundClip: "text",
-                    color: "transparent",
-                    filter: isAccent ? `drop-shadow(0 0 ${box.fontSize * 0.12}px ${withAlpha(accent, 0.55)})` : undefined,
-                  }}
-                >
-                  {word}
+              <span key={wi} style={{ display: "inline-block", overflow: "hidden", verticalAlign: "bottom", paddingBottom: "0.04em", paddingInline: "0.04em", marginInline: "-0.04em" }}>
+                <span style={{ position: "relative", display: "inline-block", transform: `translate3d(0, ${((1 - p) * 105).toFixed(2)}%, 0)` }}>
+                  {isAccent ? (
+                    // Glow as its own blurred layer: a CSS filter on a
+                    // background-clipped span paints a dark box in Chrome.
+                    <span aria-hidden style={{ position: "absolute", inset: 0, color: accent, filter: `blur(${(box.fontSize * 0.09).toFixed(1)}px)`, opacity: 0.75 }}>
+                      {word}
+                    </span>
+                  ) : null}
+                  <span
+                    style={{
+                      position: "relative",
+                      backgroundImage: isAccent
+                        ? `linear-gradient(180deg, ${mix(accent, "#FFFFFF", 0.35)} 0%, ${accent} 60%, ${mix(accent, "#000000", 0.2)} 100%)`
+                        : `linear-gradient(100deg, rgba(255,255,255,0) ${sweep - 10}%, rgba(255,255,255,0.95) ${sweep}%, rgba(255,255,255,0) ${sweep + 10}%), ${CHROME}`,
+                      WebkitBackgroundClip: "text",
+                      backgroundClip: "text",
+                      color: "transparent",
+                    }}
+                  >
+                    {word}
+                  </span>
                 </span>
                 {wi < arr.length - 1 ? <span style={{ whiteSpace: "pre" }}> </span> : null}
               </span>

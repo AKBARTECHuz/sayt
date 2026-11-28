@@ -7,6 +7,7 @@ import type { FormatId } from "@freus/templates";
 import type { TemplateMeta } from "@/lib/types";
 import { TemplateInfo } from "./TemplateInfo";
 import { FORMAT_SIZE, LivePreview } from "./LivePreview";
+import { FormatIcon, Segmented } from "../ui/Segmented";
 
 export function PreviewModal({
   template,
@@ -64,17 +65,17 @@ export function PreviewModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="preview-title"
-        className="relative flex max-h-full w-full max-w-[1240px] flex-col overflow-y-auto border border-border bg-[var(--bg-elevated)] shadow-[var(--shadow-lg)]"
+        className="relative flex max-h-full w-full max-w-[1240px] flex-col overflow-y-auto border border-[rgba(255,255,255,0.07)] bg-[var(--panel)] shadow-[var(--shadow-lg)] sm:rounded-[20px]"
       >
-        <div className="sticky top-0 z-10 flex h-14 shrink-0 items-center justify-between gap-3 border-b border-border bg-[var(--bg-elevated)]/95 px-4 backdrop-blur">
+        <div className="sticky top-0 z-10 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-border bg-[var(--panel)]/95 px-4 backdrop-blur">
           <p className="truncate text-[13px] text-muted">
             Preview · <span className="text-text">{template.name}</span>
           </p>
           <div className="flex items-center gap-2">
-            <Link href={`/create/${template.id}?format=${encodeURIComponent(format)}`} className="hidden h-9 items-center gap-2 bg-[var(--accent)] px-3.5 text-[13px] font-semibold text-white hover:brightness-110 sm:inline-flex">
+            <Link href={`/create/${template.id}?format=${encodeURIComponent(format)}`} className="btn hidden sm:inline-flex" data-variant="primary" data-size="sm">
               Use This Template <ArrowRight size={15} aria-hidden />
             </Link>
-            <button ref={closeButton} type="button" onClick={onClose} className="inline-flex h-9 w-9 items-center justify-center border border-border text-muted hover:text-text" aria-label="Yopish">
+            <button ref={closeButton} type="button" onClick={onClose} className="btn" data-size="icon-sm" aria-label="Yopish">
               <X size={18} />
             </button>
           </div>
@@ -87,13 +88,15 @@ export function PreviewModal({
                 <LivePreview key={`${template.id}-${format}`} template={template} format={format} controls autoPlay className="absolute inset-0" />
               </div>
             </div>
-            <div className="flex flex-wrap items-center gap-2 border-t border-border px-4 py-3">
-              <span className="mr-1 text-[12px] font-semibold uppercase tracking-[0.12em] text-faint">Format</span>
-              {template.formats.map((item) => (
-                <button key={item} type="button" className="chip h-8 px-3 text-[12px]" data-active={item === format} aria-pressed={item === format} onClick={() => setFormat(item)}>
-                  {item}
-                </button>
-              ))}
+            <div className="flex flex-wrap items-center gap-3 border-t border-border p-3">
+              <Segmented
+                label="Format"
+                value={format}
+                onChange={setFormat}
+                stacked
+                className="w-full max-w-[420px]"
+                options={template.formats.map((item) => ({ value: item, label: item, icon: <FormatIcon format={item} /> }))}
+              />
               <span className="ml-auto flex items-center gap-2 text-[12px] text-faint">
                 <span className="tag border border-border text-muted">Demo</span>
                 Namoyish maʼlumoti — sizning videongiz emas
@@ -122,8 +125,8 @@ export function PreviewModal({
           </div>
         ) : null}
 
-        <div className="sticky bottom-0 border-t border-border bg-[var(--bg-elevated)] p-3 sm:hidden">
-          <Link href={`/create/${template.id}?format=${encodeURIComponent(format)}`} className="flex h-11 w-full items-center justify-center gap-2 bg-[var(--accent)] text-[14px] font-semibold text-white">
+        <div className="sticky bottom-0 border-t border-border bg-[var(--panel)] p-3 sm:hidden">
+          <Link href={`/create/${template.id}?format=${encodeURIComponent(format)}`} className="btn w-full" data-variant="primary" style={{ height: 48 }}>
             Use This Template <ArrowRight size={16} aria-hidden />
           </Link>
         </div>

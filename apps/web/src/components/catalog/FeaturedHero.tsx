@@ -47,7 +47,7 @@ export function FeaturedHero({ template, count }: { template: TemplateMeta; coun
             <button
               type="button"
               onClick={toggle}
-              className="absolute bottom-3 left-3 inline-flex h-9 items-center gap-2 border border-white/20 bg-black/60 px-3 text-[12px] font-semibold text-white backdrop-blur hover:bg-black/80"
+              className="absolute bottom-3 left-3 inline-flex h-9 items-center gap-2 rounded-[10px] bg-black/60 px-3 text-[12px] font-semibold text-white backdrop-blur hover:bg-black/80"
               aria-label={playing ? "Pauza" : "Ijro etish"}
             >
               {playing ? <Pause size={14} fill="currentColor" /> : <Play size={14} fill="currentColor" />}
@@ -68,7 +68,7 @@ export function FeaturedHero({ template, count }: { template: TemplateMeta; coun
           <p className="mt-4 max-w-[52ch] text-[15px] leading-relaxed text-muted">
             {count} ta original animatsion shablon. Matn, logo va brend ranglaringizni kiriting — sahnalar oʻzi moslashadi, 4 formatda tayyor boʻladi.
           </p>
-          <div className="mt-5 border border-border bg-surface p-4">
+          <div className="panel mt-5 p-4">
             <div className="flex items-center gap-2">
               <span className="tag" data-tone={template.catalog.tier}>{template.catalog.tier === "premium" ? "Premium" : "Free"}</span>
               <span className="text-[12px] text-faint">{template.category}</span>
@@ -77,10 +77,10 @@ export function FeaturedHero({ template, count }: { template: TemplateMeta; coun
             <p className="mt-1 line-clamp-2 text-[13px] text-muted">{template.description}</p>
           </div>
           <div className="mt-5 flex flex-wrap gap-2">
-            <Link href={`/create/${template.id}`} className="inline-flex h-12 items-center gap-2 bg-[var(--accent)] px-5 text-[15px] font-semibold text-white hover:brightness-110">
+            <Link href={`/create/${template.id}`} className="btn" data-variant="primary" style={{ height: 48, paddingInline: 22, fontSize: 15 }}>
               Use This Template <ArrowRight size={17} aria-hidden />
             </Link>
-            <button ref={previewButton} type="button" onClick={() => open(template, previewButton.current)} className="inline-flex h-12 items-center gap-2 border border-border-strong px-5 text-[15px] font-semibold text-text hover:border-[var(--accent)]">
+            <button ref={previewButton} type="button" onClick={() => open(template, previewButton.current)} className="btn" style={{ height: 48, paddingInline: 22, fontSize: 15 }}>
               <Play size={16} aria-hidden /> Preview
             </button>
           </div>

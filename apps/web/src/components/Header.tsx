@@ -43,9 +43,9 @@ function SearchBox({ autoFocus = false, onDone }: { autoFocus?: boolean; onDone?
         onChange={(event) => setValue(event.target.value)}
         placeholder="Shablonlarni qidiring: logo, 3D, reels…"
         autoComplete="off"
-        className="h-10 w-full border border-border bg-surface-2 pl-10 pr-24 text-[14px] text-text placeholder:text-faint focus:border-[var(--accent)] focus:outline-none"
+        className="h-11 w-full rounded-[14px] border border-transparent bg-[var(--control)] pl-10 pr-28 text-[14px] text-text placeholder:text-faint hover:bg-[var(--control-hover)] focus:border-[var(--border-strong)] focus:outline-none"
       />
-      <button type="submit" className="absolute right-1 top-1 h-8 bg-[var(--accent)] px-3 text-[13px] font-semibold text-white hover:brightness-110">
+      <button type="submit" className="btn absolute right-1.5 top-1.5" data-variant="primary" data-size="sm" style={{ height: 32 }}>
         Qidirish
       </button>
     </form>
@@ -62,29 +62,35 @@ export function Header() {
     <header className="glass fixed inset-x-0 top-0 z-50 border-b border-border">
       <div className="container-page flex h-16 items-center gap-4">
         <Logo />
-        <div className="mx-auto hidden w-full max-w-[560px] md:block">
-          <Suspense fallback={<div className="h-10 w-full bg-surface-2" />}>
+        <div className="mx-auto hidden w-full max-w-[600px] md:block">
+          <Suspense fallback={<div className="h-11 w-full rounded-[14px] bg-[var(--control)]" />}>
             <SearchBox />
           </Suspense>
         </div>
         <nav className="ml-auto flex items-center gap-1 md:ml-0" aria-label="Asosiy navigatsiya">
           <Link
             href="/"
-            className={`hidden h-10 items-center gap-2 px-3 text-[14px] font-medium sm:inline-flex ${isHome ? "text-text" : "text-muted hover:text-text"}`}
+            className="btn hidden sm:inline-flex"
+            data-variant={isHome ? undefined : "ghost"}
+            data-size="sm"
             aria-current={isHome ? "page" : undefined}
           >
             <LayoutGrid size={16} aria-hidden /> Katalog
           </Link>
           <Link
             href="/templates"
-            className={`hidden h-10 items-center px-3 text-[14px] font-medium lg:inline-flex ${isAll ? "text-text" : "text-muted hover:text-text"}`}
+            className="btn hidden lg:inline-flex"
+            data-variant={isAll ? undefined : "ghost"}
+            data-size="sm"
             aria-current={isAll ? "page" : undefined}
           >
             Barcha shablonlar
           </Link>
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center text-muted hover:text-text md:hidden"
+            className="btn md:hidden"
+            data-variant="ghost"
+            data-size="icon-sm"
             aria-label={mobileSearch ? "Qidiruvni yopish" : "Qidiruvni ochish"}
             aria-expanded={mobileSearch}
             onClick={() => setMobileSearch((open) => !open)}
@@ -93,7 +99,9 @@ export function Header() {
           </button>
           <Link
             href="/templates"
-            className="ml-1 inline-flex h-10 items-center gap-2 bg-[var(--accent)] px-3.5 text-[14px] font-semibold text-white hover:brightness-110 sm:px-4"
+            className="btn ml-1"
+            data-variant="primary"
+            data-size="sm"
           >
             <Sparkles size={16} aria-hidden />
             <span className="hidden sm:inline">Video yaratish</span>

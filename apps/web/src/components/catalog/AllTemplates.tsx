@@ -9,6 +9,7 @@ import { CATALOG_ROWS, ROW_BY_ID, inRow, searchTemplates } from "@/lib/catalog";
 import type { TemplateMeta } from "@/lib/types";
 import { CategoryNav } from "./CategoryNav";
 import { VideoCard } from "./VideoCard";
+import { Segmented } from "../ui/Segmented";
 
 const TIERS = [
   { id: "all", label: "Hammasi" },
@@ -53,13 +54,15 @@ export function AllTemplates({ templates }: { templates: TemplateMeta[] }) {
             <h1 className="mt-2 text-[28px] font-extrabold tracking-[-0.02em] text-text md:text-[34px]">{title}</h1>
             <p className="mt-1 text-[14px] text-muted">{note}</p>
           </div>
-          <div className="flex items-center gap-1.5" role="group" aria-label="Tarif">
-            {TIERS.map((item) => (
-              <button key={item.id} type="button" className="chip h-9" data-active={tier === item.id} aria-pressed={tier === item.id} onClick={() => setParam("tier", item.id === "all" ? null : item.id)}>
-                {item.label}
-              </button>
-            ))}
-          </div>
+          <Segmented
+            label="Tarif"
+            tone="light"
+            size="sm"
+            value={tier}
+            onChange={(next) => setParam("tier", next === "all" ? null : next)}
+            className="w-full max-w-[320px] sm:w-[320px]"
+            options={TIERS.map((item) => ({ value: item.id, label: item.label }))}
+          />
         </div>
 
         <p className="mt-4 text-[13px] text-faint" aria-live="polite">
@@ -83,7 +86,7 @@ export function AllTemplates({ templates }: { templates: TemplateMeta[] }) {
             ))}
           </ul>
         ) : (
-          <div className="mt-10 flex flex-col items-center border border-dashed border-border py-16 text-center">
+          <div className="panel mt-10 flex flex-col items-center py-16 text-center">
             <SearchX size={28} className="text-faint" aria-hidden />
             <p className="mt-3 text-[16px] font-semibold text-text">Hech narsa topilmadi</p>
             <p className="mt-1 text-[14px] text-muted">Qidiruvni qisqartiring yoki boshqa kategoriyani tanlang.</p>

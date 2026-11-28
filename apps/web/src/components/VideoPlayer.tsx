@@ -148,7 +148,8 @@ export function VideoPlayer({
                 setFrame(next);
                 playerRef.current?.seekTo(next);
               }}
-              className="w-full accent-[var(--accent)]"
+              className="range"
+              style={{ ["--fill" as string]: `${(Math.min(frame, Math.max(1, durationInFrames - 1)) / Math.max(1, durationInFrames - 1)) * 100}%` }}
             />
           </label>
           <span className="min-w-[42px] text-right text-xs tabular-nums text-faint">

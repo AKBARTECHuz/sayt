@@ -90,7 +90,7 @@ export function VideoCard({ template, priority = false }: { template: TemplateMe
             {formatDuration(template.defaultDurationSec)}
           </span>
           <span
-            className={`pointer-events-none absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center bg-black/60 text-white backdrop-blur-sm transition-opacity duration-200 ${hovering ? "opacity-0" : "opacity-0 group-hover:opacity-100"}`}
+            className={`pointer-events-none absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-sm transition-opacity duration-200 ${hovering ? "opacity-0" : "opacity-0 group-hover:opacity-100"}`}
             aria-hidden
           >
             <Play size={20} fill="currentColor" />
@@ -106,7 +106,9 @@ export function VideoCard({ template, priority = false }: { template: TemplateMe
         </button>
         <Link
           href={`/create/${template.id}`}
-          className="inline-flex h-8 shrink-0 items-center border border-border bg-surface-2 px-2.5 text-[12px] font-semibold text-text transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white"
+          className="btn shrink-0 hover:!bg-white hover:!text-[#0a0a0b]"
+          data-size="sm"
+          style={{ height: 32, paddingInline: 12, fontSize: 12 }}
           aria-label={`${template.name} shablonidan foydalanish`}
         >
           Use template

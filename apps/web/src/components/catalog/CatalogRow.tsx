@@ -100,7 +100,7 @@ export function HorizontalScroller({ children, label }: { children: React.ReactN
         disabled={edges.start}
         className="absolute left-0 top-0 z-10 hidden h-[calc(100%-14px)] w-12 items-center justify-center bg-gradient-to-r from-[var(--bg)] via-[var(--bg)]/80 to-transparent text-text transition-opacity disabled:pointer-events-none disabled:opacity-0 md:flex"
       >
-        <span className="flex h-10 w-10 items-center justify-center border border-border bg-surface-2 hover:border-[var(--accent)]">
+        <span className="flex h-11 w-11 items-center justify-center rounded-[12px] bg-[var(--control)] shadow-[0_8px_24px_rgba(0,0,0,0.5)] hover:bg-white hover:text-[#0a0a0b]">
           <ChevronLeft size={20} />
         </span>
       </button>
@@ -111,7 +111,7 @@ export function HorizontalScroller({ children, label }: { children: React.ReactN
         disabled={edges.end}
         className="absolute right-0 top-0 z-10 hidden h-[calc(100%-14px)] w-12 items-center justify-center bg-gradient-to-l from-[var(--bg)] via-[var(--bg)]/80 to-transparent text-text transition-opacity disabled:pointer-events-none disabled:opacity-0 md:flex"
       >
-        <span className="flex h-10 w-10 items-center justify-center border border-border bg-surface-2 hover:border-[var(--accent)]">
+        <span className="flex h-11 w-11 items-center justify-center rounded-[12px] bg-[var(--control)] shadow-[0_8px_24px_rgba(0,0,0,0.5)] hover:bg-white hover:text-[#0a0a0b]">
           <ChevronRight size={20} />
         </span>
       </button>
@@ -137,7 +137,8 @@ export function CatalogRow({ row, templates, index }: { row: Row; templates: Tem
         </div>
         <Link
           href={`/templates?category=${row.id}`}
-          className="inline-flex h-9 shrink-0 items-center gap-1 border border-border px-3 text-[13px] font-semibold text-text hover:border-[var(--accent)] hover:text-white"
+          className="btn shrink-0"
+          data-size="sm"
         >
           View all <ChevronRight size={15} aria-hidden />
         </Link>

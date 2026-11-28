@@ -21,7 +21,7 @@ export function TemplateInfo({ template, format, headingId, showCta = true }: { 
         <p className="mt-2 text-[14px] leading-relaxed text-muted">{template.description}</p>
       </div>
 
-      <dl className="grid grid-cols-2 border border-border text-[13px]">
+      <dl className="grid grid-cols-2 overflow-hidden rounded-[14px] border border-border text-[13px]">
         <div className="border-b border-r border-border p-3">
           <dt className="text-faint">Davomiylik</dt>
           <dd className="mt-0.5 font-semibold tabular-nums text-text">
@@ -46,7 +46,7 @@ export function TemplateInfo({ template, format, headingId, showCta = true }: { 
         <h3 className="mb-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-faint">Animatsiya presetlari</h3>
         <ul className="flex flex-wrap gap-1.5">
           {template.catalog.presets.map((preset) => (
-            <li key={preset} className="border border-border px-2 py-1 text-[12px] text-text">
+            <li key={preset} className="rounded-[8px] bg-[var(--control)] px-2.5 py-1 text-[12px] text-text">
               {preset}
             </li>
           ))}
@@ -55,7 +55,7 @@ export function TemplateInfo({ template, format, headingId, showCta = true }: { 
 
       <div>
         <h3 className="mb-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-faint">Tahrirlanadigan maydonlar</h3>
-        <ul className="divide-y divide-[var(--border)] border border-border text-[13px]">
+        <ul className="divide-y divide-[var(--border)] overflow-hidden rounded-[14px] border border-border text-[13px]">
           {template.fields.map((field) => (
             <li key={field.key} className="flex items-center justify-between gap-3 px-3 py-2">
               <span className="text-text">{field.label}</span>
@@ -74,7 +74,7 @@ export function TemplateInfo({ template, format, headingId, showCta = true }: { 
       ) : null}
 
       {showCta ? (
-        <Link href={`/create/${template.id}?format=${encodeURIComponent(format)}`} className="flex h-12 items-center justify-center gap-2 bg-[var(--accent)] text-[15px] font-semibold text-white hover:brightness-110">
+        <Link href={`/create/${template.id}?format=${encodeURIComponent(format)}`} className="btn w-full" data-variant="primary" style={{ height: 50, fontSize: 15 }}>
           Use This Template <ArrowRight size={17} aria-hidden />
         </Link>
       ) : null}
