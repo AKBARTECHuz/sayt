@@ -215,6 +215,7 @@ async function commandPreviews(args: string[]): Promise<void> {
   const ids = typeof opts.template === "string" ? String(opts.template).split(",") : null;
   const templates = TEMPLATES.filter((t) => !ids || ids.includes(t.id));
   const hd = typeof opts.hd === "string" ? String(opts.hd).split(",") : [];
+  const hero = typeof opts.hero === "string" ? String(opts.hero).split(",") : [];
   fs.mkdirSync(PREVIEW_DIR, { recursive: true });
   const failed: string[] = [];
   await withSession(async (session) => {
@@ -224,6 +225,10 @@ async function commandPreviews(args: string[]): Promise<void> {
       try {
         await renderPosterStill(session, def, props, path.join(PREVIEW_DIR, `${def.id}.webp`), def.thumbnailFrame, 1 / 3);
         console.log(`✔ ${def.id}.webp`);
+        if (hero.includes(def.id)) {
+          await renderPosterStill(session, def, props, path.join(PREVIEW_DIR, `${def.id}-hero.webp`), def.thumbnailFrame, 2 / 3);
+          console.log(`✔ ${def.id}-hero.webp`);
+        }
         if (opts.video === true) {
           await renderPreview(session, def, props, path.join(PREVIEW_DIR, `${def.id}.mp4`), 1 / 3, 30);
         }

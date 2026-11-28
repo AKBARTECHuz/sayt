@@ -38,7 +38,7 @@ export function TemplateDetail({ template, related }: { template: TemplateMeta; 
                 options={template.formats.map((item) => ({ value: item, label: item, icon: <FormatIcon format={item} /> }))}
               />
               <span className="ml-auto flex items-center gap-2 text-[12px] text-faint">
-                <span className="tag border border-border text-muted">Demo</span>
+                <span className="tag border border-border text-muted">Namuna</span>
                 Namoyish maʼlumoti
               </span>
             </div>

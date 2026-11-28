@@ -75,7 +75,7 @@ const Scene: React.FC<SceneComponentProps> = ({ layout, theme, sceneIndex }) => 
 
 export const neonTech = stackTemplate({
   id: "neon-tech",
-  name: "Neon Technology",
+  name: "Neon texnologiya",
   category: "Texnologiya",
   description:
     "Perspektiv neon pol oldinga oqadi, ufq porlaydi, neon ramka chizilib chiqadi va sarlavha glitch bilan paydo bo'ladi. Gaming, tech launch va kiber mavzular uchun.",
@@ -93,7 +93,7 @@ export const neonTech = stackTemplate({
   ],
   demo: {
     kicker: "> tizim ishga tushdi",
-    title: "NEON PULSE",
+    title: "NEON PULS",
     subtitle: "Kelajak tezligida ishlaydigan avlod platformasi bilan tanishing.",
     cta: "Kirish",
   },
@@ -133,6 +133,6 @@ export const neonTech = stackTemplate({
     tier: "free",
     version: "1.0.0",
     defaultFontId: "unbounded",
-    presets: ["Synthwave pol", "Neon stroke", "Glitch reveal", "Scanlines"],
+    presets: ["Neon pol", "Neon chiziq", "Glitch ochilish", "Ekran chiziqlari"],
   },
 });

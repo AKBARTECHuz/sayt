@@ -311,7 +311,7 @@ const contentSchema = z
 
 export const appShowcase: TemplateDefinition = {
   id: "app-showcase",
-  name: "App Showcase",
+  name: "Ilova namoyishi",
   category: "Mahsulot",
   description:
     "Kod bilan chizilgan neytral telefon ramkasi ichida ekranlar almashadi, yonida faol xususiyat taʼkidlanadi. Dashboard, roʻyxat va oʻsish ekranlari.",
@@ -322,7 +322,7 @@ export const appShowcase: TemplateDefinition = {
   minDurationSec: 6,
   maxDurationSec: 24,
   scenes: [
-    { id: "app-1", label: "1-sahna — dashboard", defaultSec: 3.9 },
+    { id: "app-1", label: "1-sahna — boshqaruv paneli", defaultSec: 3.9 },
     { id: "app-2", label: "2-sahna — roʻyxat", defaultSec: 5.1 },
     { id: "app-3", label: "3-sahna — natija", defaultSec: 4.5 },
   ],
@@ -373,6 +373,6 @@ export const appShowcase: TemplateDefinition = {
     tier: "free",
     version: "1.0.0",
     defaultFontId: "inter",
-    presets: ["Telefon ramkasi", "Ekran almashinuvi", "Feature ro'yxat"],
+    presets: ["Telefon ramkasi", "Ekran almashinuvi", "Imkoniyatlar roʻyxati"],
   },
 };

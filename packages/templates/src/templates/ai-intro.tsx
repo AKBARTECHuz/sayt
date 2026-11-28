@@ -186,15 +186,15 @@ const Scene: React.FC<SceneComponentProps> = ({ layout, theme, sceneIndex, conte
 
 export const aiIntro = stackTemplate({
   id: "ai-intro",
-  name: "AI Technology Intro",
+  name: "AI texnologiya intro",
   category: "Texnologiya",
   description:
     "Porlovchi shar ustida wordmark harflari blur'dan chiqadi, 000→100 loader sanaydi, UI kartochkalar 3D orbitada aylanadi. Keyin osmon fonida sarlavha va pastda ulkan gradient wordmark.",
   tags: ["ai", "intro", "3d", "loader", "wordmark"],
   scenes: [
-    { id: "ai-intro-1", label: "1-sahna — wordmark + loader", defaultSec: 3.6 },
+    { id: "ai-intro-1", label: "1-sahna — brend yozuvi va yuklanish", defaultSec: 3.6 },
     { id: "ai-intro-2", label: "2-sahna — sarlavha", defaultSec: 4.4 },
-    { id: "ai-intro-3", label: "3-sahna — wordmark final", defaultSec: 3.6 },
+    { id: "ai-intro-3", label: "3-sahna — yakuniy brend yozuvi", defaultSec: 3.6 },
   ],
   fields: [
     field("brand", "Brend nomi", "display", 14),
@@ -250,7 +250,7 @@ export const aiIntro = stackTemplate({
     tier: "premium",
     version: "1.0.0",
     defaultFontId: "manrope",
-    presets: ["Harfma-harf blur", "3D orbit kartochkalar", "000→100 loader", "Gradient wordmark"],
+    presets: ["Harfma-harf xiralikdan chiqish", "3D orbitadagi kartochkalar", "000→100 yuklanish sanogʻi", "Gradient brend yozuvi"],
   },
 });
 

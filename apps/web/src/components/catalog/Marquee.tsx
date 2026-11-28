@@ -38,7 +38,7 @@ export function Marquee({ templates }: { templates: TemplateMeta[] }) {
     <section aria-labelledby="marquee-title" className="overflow-hidden border-b border-border py-12 md:py-16">
       <div className="container-page mb-8 flex flex-wrap items-end justify-between gap-4 md:mb-10">
         <h2 id="marquee-title" className="max-w-[22ch] text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] text-text md:text-[36px]">
-          Har bir uslub uchun <span className="chrome-text">original motion shablon</span>
+          Har bir uslub uchun <span className="chrome-text">original animatsion shablon</span>
         </h2>
         <p className="max-w-[44ch] text-[14px] leading-relaxed text-muted">
           {templates.length} ta shablon, {rows.length} ta yoʻnalish — logo animatsiyadan 3D mahsulot reklamasigacha. Barchasi FREUS AI jamoasi tomonidan yaratilgan.

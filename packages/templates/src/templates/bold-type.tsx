@@ -102,7 +102,7 @@ const Scene: React.FC<SceneComponentProps> = ({ layout, theme, sceneIndex }) => 
 
 export const boldType = stackTemplate({
   id: "bold-type",
-  name: "Bold Typography",
+  name: "Qalin tipografiya",
   category: "Tipografiya",
   description:
     "Har sahnada bitta ulkan so'z: zarb bilan kirib keladi, orqasida kontur aks-sadolari suzadi, fon rangi sahnadan-sahnaga keskin almashadi. Reels va reklama uchun.",
@@ -110,7 +110,7 @@ export const boldType = stackTemplate({
   scenes: [
     { id: "bold-type-1", label: "1-sahna — 1-so'z", defaultSec: 2 },
     { id: "bold-type-2", label: "2-sahna — 2-so'z", defaultSec: 2.6 },
-    { id: "bold-type-3", label: "3-sahna — 3-so'z + CTA", defaultSec: 3 },
+    { id: "bold-type-3", label: "3-sahna — 3-soʻz va chaqiruv", defaultSec: 3 },
   ],
   fields: [
     field("word1", "1-so'z", "display", 12),
@@ -149,6 +149,6 @@ export const boldType = stackTemplate({
     tier: "free",
     version: "1.0.0",
     defaultFontId: "unbounded",
-    presets: ["Punch-in", "Kontur aks-sado", "Rang almashinuvi", "Bitta so'z — bitta sahna"],
+    presets: ["Zarb bilan kirish", "Kontur aks-sado", "Rang almashinuvi", "Bitta soʻz — bitta sahna"],
   },
 });

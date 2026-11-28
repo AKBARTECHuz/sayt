@@ -86,7 +86,7 @@ const Scene: React.FC<SceneComponentProps> = ({ layout, theme, sceneIndex, scene
 
 export const hudInterface = stackTemplate({
   id: "hud-interface",
-  name: "Futuristic Interface",
+  name: "Futuristik interfeys",
   category: "Texnologiya",
   description:
     "Aylanuvchi konsentrik halqalar, radar sweep, telemetriya raqamlari va burchak qavslari ichida sarlavha terilib chiqadi. Tech launch, AI va gaming intro uchun.",
@@ -148,6 +148,6 @@ export const hudInterface = stackTemplate({
     tier: "premium",
     version: "1.0.0",
     defaultFontId: "unbounded",
-    presets: ["Konsentrik halqalar", "Radar sweep", "Typewriter", "Telemetriya"],
+    presets: ["Konsentrik halqalar", "Radar aylanishi", "Yozuv mashinkasi", "Telemetriya"],
   },
 });

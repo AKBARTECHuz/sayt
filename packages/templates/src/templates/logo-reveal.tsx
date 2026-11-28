@@ -228,8 +228,8 @@ const contentSchema = z
 
 export const logoReveal: TemplateDefinition = {
   id: "logo-reveal",
-  name: "Clean Line Logo Reveal",
-  category: "Logo reveal",
+  name: "Chiziqli logo ochilishi",
+  category: "Logo animatsiya",
   description:
     "Yupqa chiziqlar chizilib, logo shapkasi yon tomondan ochiladi va tagline paydo boʻladi. Yorugʻ fon, minimal va sokin.",
   tags: ["logo", "intro", "minimal", "yorugʻ"],
@@ -241,11 +241,11 @@ export const logoReveal: TemplateDefinition = {
   scenes: [
     { id: "logo-1", label: "1-sahna — chiziqlar", defaultSec: 3 },
     { id: "logo-2", label: "2-sahna — logo", defaultSec: 2.1 },
-    { id: "logo-3", label: "3-sahna — tagline", defaultSec: 5.1 },
+    { id: "logo-3", label: "3-sahna — shior", defaultSec: 5.1 },
   ],
   editableFields: [
     { key: "brandName", label: "Brend nomi", type: "text", role: "display", maxLength: 48, required: true },
-    { key: "tagline", label: "Tagline", type: "text", role: "body", maxLength: 110, required: true },
+    { key: "tagline", label: "Shior", type: "text", role: "body", maxLength: 110, required: true },
     { key: "kicker", label: "Yuqori yorliq", type: "text", role: "caption", maxLength: 30, required: true },
     { key: "handle", label: "Havola / manzil", type: "text", role: "caption", maxLength: 30, required: true },
   ],
@@ -253,7 +253,7 @@ export const logoReveal: TemplateDefinition = {
   demoData: {
     brandName: "Nord Studio",
     tagline: "Aniq gʻoyalar, toza ijro. Har bir detal oʻylangan.",
-    kicker: "Brand identity",
+    kicker: "Brend uslubi",
     handle: "nord.studio",
   },
   stressData: {
@@ -278,6 +278,6 @@ export const logoReveal: TemplateDefinition = {
     tier: "free",
     version: "1.0.0",
     defaultFontId: "inter",
-    presets: ["Chiziq chizish", "Mask ochilish", "Tagline fade"],
+    presets: ["Chiziq chizish", "Niqobli ochilish", "Shior paydo boʻlishi"],
   },
 };

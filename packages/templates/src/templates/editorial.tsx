@@ -87,7 +87,7 @@ const Scene: React.FC<SceneComponentProps> = ({ layout, theme, sceneIndex, conte
 
 export const editorial = stackTemplate({
   id: "editorial",
-  name: "Modern Editorial",
+  name: "Zamonaviy jurnal",
   category: "Tipografiya",
   description:
     "Jurnal sahifasi kabi: masthead chizig'i chiziladi, rangli bloklar wipe bilan ochiladi, katta sarlavha qatorma-qator mask'dan chiqadi. Brend hikoyasi va maqolalar uchun.",
@@ -99,14 +99,14 @@ export const editorial = stackTemplate({
   ],
   fields: [
     field("issue", "Nashr belgisi", "caption", 24),
-    field("kicker", "Ruknn nomi", "caption", 26),
+    field("kicker", "Rukn nomi", "caption", 26),
     field("title", "Sarlavha", "display", 34),
     field("body", "Matn", "body", 96),
     field("byline", "Muallif", "caption", 30),
     field("cta", "Chaqiruv", "body", 20),
   ],
   demo: {
-    issue: "FREUS Journal",
+    issue: "FREUS Jurnali",
     kicker: "Dizayn · Intervyu",
     title: "Oddiylik — eng qiyin san'at",
     body: "Yaxshi dizayn koʻzga tashlanmaydi. U ishlaydi, tushunarli boʻladi va qadri oshib boradi.",
@@ -156,6 +156,6 @@ export const editorial = stackTemplate({
     tier: "free",
     version: "1.0.0",
     defaultFontId: "onest",
-    presets: ["Masthead", "Wipe bloklar", "Qatorma-qator mask", "Ustun grid"],
+    presets: ["Jurnal sarlavhasi", "Surilib ochiluvchi bloklar", "Qatorma-qator niqob", "Ustunli toʻr"],
   },
 });

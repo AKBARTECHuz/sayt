@@ -9,9 +9,9 @@ export function Footer() {
         <div>
           <Logo compact />
           <p className="mt-3 max-w-sm text-[13px] leading-relaxed text-muted">
-            Professional Motion Design, Powered by AI. Shablonlar, AI rejalashtirish va aniq render — bitta platformada.
+            Sunʼiy intellekt yordamida professional motion dizayn. Shablonlar, AI rejalashtirish va aniq render — bitta platformada.
           </p>
-          <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-faint">Create beyond limits</p>
+          <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-faint">Chegarasiz yarating</p>
         </div>
         <nav aria-label="Footer kategoriyalar" className="grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-3">
           {CATALOG_ROWS.map((row) => (
@@ -24,7 +24,7 @@ export function Footer() {
       <div className="border-t border-border">
         <div className="container-page flex flex-col gap-1 py-4 text-[12px] text-faint sm:flex-row sm:justify-between">
           <span>© {new Date().getFullYear()} FREUS AI</span>
-          <span>Preview va render bitta komponentdan · 30 FPS · H.264</span>
+          <span>Koʻrish va render bitta komponentdan · 30 kadr/s · H.264</span>
         </div>
       </div>
     </footer>

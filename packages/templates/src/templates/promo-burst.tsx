@@ -317,7 +317,7 @@ const contentSchema = z
 
 export const promoBurst: TemplateDefinition = {
   id: "promo-burst",
-  name: "Flash Sale Burst",
+  name: "Chegirma portlashi",
   category: "Promo",
   description:
     "Chegirma foizi noldan sanab chiqadi, atrofida tezkor geometrik shakllar portlaydi. Muddati cheklangan belgisi va kuchli chaqiruv bilan.",
@@ -343,7 +343,7 @@ export const promoBurst: TemplateDefinition = {
   schema: contentSchema,
   demoData: {
     discount: 50,
-    headline: "Yozgi flash sale",
+    headline: "Yozgi chegirma",
     subline: "Barcha kurslarga yarim narx. Faqat bugun.",
     badge: "Muddati cheklangan",
     cta: "Hoziroq buyurtma bering",
@@ -373,6 +373,6 @@ export const promoBurst: TemplateDefinition = {
     tier: "free",
     version: "1.0.0",
     defaultFontId: "montserrat",
-    presets: ["Count-up", "Geometrik portlash", "Pulse CTA"],
+    presets: ["Raqam sanogʻi", "Geometrik portlash", "Pulsli tugma"],
   },
 };

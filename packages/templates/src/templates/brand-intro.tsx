@@ -219,7 +219,7 @@ const contentSchema = z
 
 export const brandIntro: TemplateDefinition = {
   id: "brand-intro",
-  name: "Gradient Brand Intro",
+  name: "Gradient brend kirish",
   category: "Promo",
   description:
     "Yumshoq harakatlanuvchi gradient ustida sarlavha va subtitle. YouTube intro/outro va reklama roliklari uchun sokin, premium ritm.",
@@ -231,12 +231,12 @@ export const brandIntro: TemplateDefinition = {
   maxDurationSec: 18,
   scenes: [
     { id: "brand-1", label: "1-sahna — sarlavha", defaultSec: 3 },
-    { id: "brand-2", label: "2-sahna — subtitle", defaultSec: 5.1 },
+    { id: "brand-2", label: "2-sahna — qoʻshimcha sarlavha", defaultSec: 5.1 },
     { id: "brand-3", label: "3-sahna — chaqiruv", defaultSec: 3.9 },
   ],
   editableFields: [
     { key: "title", label: "Sarlavha", type: "text", role: "display", maxLength: 48, required: true },
-    { key: "subtitle", label: "Subtitle", type: "text", role: "heading", maxLength: 67, required: true },
+    { key: "subtitle", label: "Qoʻshimcha sarlavha", type: "text", role: "heading", maxLength: 67, required: true },
     { key: "cta", label: "Chaqiruv", type: "text", role: "body", maxLength: 110, required: true },
     { key: "handle", label: "Manzil", type: "text", role: "caption", maxLength: 30, required: true },
   ],
@@ -270,6 +270,6 @@ export const brandIntro: TemplateDefinition = {
     tier: "free",
     version: "1.0.0",
     defaultFontId: "manrope",
-    presets: ["Gradient drift", "Line mask", "Pill CTA"],
+    presets: ["Gradient oqimi", "Chiziqli niqob", "Yumaloq tugma"],
   },
 };

@@ -13,7 +13,7 @@ import { Segmented } from "../ui/Segmented";
 
 const TIERS = [
   { id: "all", label: "Hammasi" },
-  { id: "free", label: "Free" },
+  { id: "free", label: "Bepul" },
   { id: "premium", label: "Premium" },
 ] as const;
 

@@ -148,20 +148,20 @@ const Scene: React.FC<SceneComponentProps> = ({ layout, theme, sceneIndex, conte
 
 export const logoDynamic = stackTemplate({
   id: "logo-dynamic",
-  name: "Dynamic Logo Reveal",
-  category: "Logo reveal",
+  name: "Dinamik logo ochilishi",
+  category: "Logo animatsiya",
   description:
     "Qora studiyada yorug'lik yoylari ochiladi, belgi 3D aylanib chrome yuzada paydo bo'ladi, keyin wordmark mask'dan ko'tariladi — oxirgi so'z brend rangida porlaydi, tagline keng tracking bilan yig'iladi.",
   tags: ["logo", "reveal", "chrome", "brand", "intro"],
   scenes: [
     { id: "logo-dynamic-1", label: "1-sahna — belgi", defaultSec: 2.6 },
-    { id: "logo-dynamic-2", label: "2-sahna — wordmark", defaultSec: 4.4 },
+    { id: "logo-dynamic-2", label: "2-sahna — brend yozuvi", defaultSec: 4.4 },
   ],
   fields: [
-    field("brand", "Wordmark (oxirgi so'z rangli)", "display", 16),
-    field("tagline", "Tagline", "caption", 32),
+    field("brand", "Brend yozuvi (oxirgi soʻz rangli)", "display", 16),
+    field("tagline", "Shior", "caption", 32),
   ],
-  demo: { brand: "FREUS AI", tagline: "Create beyond limits" },
+  demo: { brand: "FREUS AI", tagline: "Chegarasiz yarating" },
   stress: { brand: "ЎЗБЕК BRAND AI", tagline: "Eng uzun tagline matni shu yerda" },
   thumbnailFrame: 120,
   theme: { primary: "#030305", secondary: "#111318", accent: "#2F6BFF" },
@@ -184,6 +184,6 @@ export const logoDynamic = stackTemplate({
     tier: "free",
     version: "1.0.0",
     defaultFontId: "montserrat",
-    presets: ["3D belgi aylanishi", "Chrome wordmark", "Yorug'lik yoylari", "Tracking tagline"],
+    presets: ["3D belgi aylanishi", "Xrom brend yozuvi", "Yorugʻlik yoylari", "Keng oraliqli shior"],
   },
 });

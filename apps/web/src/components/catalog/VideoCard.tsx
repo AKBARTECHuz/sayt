@@ -67,7 +67,7 @@ export function VideoCard({ template, priority = false }: { template: TemplateMe
         onFocus={start}
         onBlur={stop}
         className="block w-full text-left"
-        aria-label={`${template.name} — preview'ni ochish`}
+        aria-label={`${template.name} — koʻrish oynasini ochish`}
       >
         <div className="media-16x9 border border-border transition-[border-color] duration-200 group-hover:border-[var(--border-strong)]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -83,7 +83,7 @@ export function VideoCard({ template, priority = false }: { template: TemplateMe
           {hovering ? <LivePreview template={template} /> : null}
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/55 to-transparent" />
           <div className="pointer-events-none absolute left-2 top-2 flex gap-1">
-            <span className="tag" data-tone={template.catalog.tier}>{template.catalog.tier === "premium" ? "Premium" : "Free"}</span>
+            <span className="tag" data-tone={template.catalog.tier}>{template.catalog.tier === "premium" ? "Premium" : "Bepul"}</span>
             {isNew ? <span className="tag" data-tone="new">Yangi</span> : null}
           </div>
           <span className="tag pointer-events-none absolute bottom-2 right-2" data-tone="duration">
@@ -111,7 +111,7 @@ export function VideoCard({ template, priority = false }: { template: TemplateMe
           style={{ height: 32, paddingInline: 12, fontSize: 12 }}
           aria-label={`${template.name} shablonidan foydalanish`}
         >
-          Use template
+          Foydalanish
         </Link>
       </div>
     </article>

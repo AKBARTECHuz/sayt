@@ -140,7 +140,7 @@ export function CatalogRow({ row, templates, index }: { row: Row; templates: Tem
           className="btn shrink-0"
           data-size="sm"
         >
-          View all <ChevronRight size={15} aria-hidden />
+          Hammasi <ChevronRight size={15} aria-hidden />
         </Link>
       </div>
       <div className="mx-auto max-w-[1680px]">

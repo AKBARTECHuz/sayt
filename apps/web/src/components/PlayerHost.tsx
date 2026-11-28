@@ -40,7 +40,7 @@ export function PlayerHost({ width, height, label, ...props }: PlayerHostProps) 
     >
       <PlayerInner {...props} width={width} height={height} className="h-full w-full" />
       {props.initialFrame !== undefined && !props.controls ? (
-        <span className="demo-badge">DEMO</span>
+        <span className="demo-badge">NAMUNA</span>
       ) : null}
     </div>
   );

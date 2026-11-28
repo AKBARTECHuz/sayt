@@ -81,7 +81,7 @@ const Scene: React.FC<SceneComponentProps> = ({ layout, theme, sceneIndex }) => 
 
 export const geoAbstract = stackTemplate({
   id: "geo-abstract",
-  name: "Abstract Geometry",
+  name: "Abstrakt geometriya",
   category: "Korporativ",
   description:
     "Bauhaus ruhidagi grid: doira, uchburchak, chorak va halqalar diagonal to'lqin bilan aylanib joyiga tushadi, yonidagi panelda aniq tipografiya.",
@@ -140,6 +140,6 @@ export const geoAbstract = stackTemplate({
     tier: "free",
     version: "1.0.0",
     defaultFontId: "montserrat",
-    presets: ["Bauhaus grid", "Diagonal stagger", "Aylanma kirish", "Panel slide"],
+    presets: ["Bauhaus toʻri", "Diagonal toʻlqin", "Aylanib kirish", "Panel surilishi"],
   },
 });

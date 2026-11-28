@@ -344,7 +344,7 @@ const demoData = {
   line2: "Matn [harakatga] aylanadi",
   line3: "Brendingiz [ovozini] topadi",
   line4: "FREUS AI bilan [tez] va aniq",
-  kicker: "Motion design",
+  kicker: "Motion dizayn",
   brand: "FREUS AI",
 };
 
@@ -359,7 +359,7 @@ const stressData = {
 
 export const kineticType: TemplateDefinition = {
   id: "kinetic-type",
-  name: "Kinetic Typography",
+  name: "Kinetik tipografiya",
   category: "Tipografiya",
   description:
     "Soʻzlar navbatma-navbat mask ochilishi bilan chiqadi, kalit soʻz accent rangda taʼkidlanadi. Katta kontrastli shrift, 4 sahna, ovozsiz ham tushunarli.",
@@ -398,6 +398,6 @@ export const kineticType: TemplateDefinition = {
     tier: "free",
     version: "1.0.0",
     defaultFontId: "inter",
-    presets: ["Mask reveal", "So'zma-so'z stagger", "Accent ajratish"],
+    presets: ["Niqobli ochilish", "Soʻzma-soʻz chiqish", "Rangli urgʻu"],
   },
 };

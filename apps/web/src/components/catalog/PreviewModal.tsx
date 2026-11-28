@@ -69,11 +69,11 @@ export function PreviewModal({
       >
         <div className="sticky top-0 z-10 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-border bg-[var(--panel)]/95 px-4 backdrop-blur">
           <p className="truncate text-[13px] text-muted">
-            Preview · <span className="text-text">{template.name}</span>
+            Koʻrish · <span className="text-text">{template.name}</span>
           </p>
           <div className="flex items-center gap-2">
             <Link href={`/create/${template.id}?format=${encodeURIComponent(format)}`} className="btn hidden sm:inline-flex" data-variant="primary" data-size="sm">
-              Use This Template <ArrowRight size={15} aria-hidden />
+              Shablondan foydalanish <ArrowRight size={15} aria-hidden />
             </Link>
             <button ref={closeButton} type="button" onClick={onClose} className="btn" data-size="icon-sm" aria-label="Yopish">
               <X size={18} />
@@ -98,7 +98,7 @@ export function PreviewModal({
                 options={template.formats.map((item) => ({ value: item, label: item, icon: <FormatIcon format={item} /> }))}
               />
               <span className="ml-auto flex items-center gap-2 text-[12px] text-faint">
-                <span className="tag border border-border text-muted">Demo</span>
+                <span className="tag border border-border text-muted">Namuna</span>
                 Namoyish maʼlumoti — sizning videongiz emas
               </span>
             </div>
@@ -127,7 +127,7 @@ export function PreviewModal({
 
         <div className="sticky bottom-0 border-t border-border bg-[var(--panel)] p-3 sm:hidden">
           <Link href={`/create/${template.id}?format=${encodeURIComponent(format)}`} className="btn w-full" data-variant="primary" style={{ height: 48 }}>
-            Use This Template <ArrowRight size={16} aria-hidden />
+            Shablondan foydalanish <ArrowRight size={16} aria-hidden />
           </Link>
         </div>
       </div>

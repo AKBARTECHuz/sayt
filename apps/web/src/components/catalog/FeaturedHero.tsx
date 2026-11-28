@@ -42,7 +42,7 @@ export function FeaturedHero({ template, count }: { template: TemplateMeta; coun
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={template.media.poster} alt="" width={640} height={360} fetchPriority="high" />
             <LivePreview template={template} autoPlay={!reduced} playerRef={player} />
-            <span className="demo-badge">FEATURED · DEMO</span>
+            <span className="demo-badge">TANLANGAN · NAMUNA</span>
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-black/60 to-transparent" />
             <button
               type="button"
@@ -60,9 +60,9 @@ export function FeaturedHero({ template, count }: { template: TemplateMeta; coun
         </div>
 
         <div className="flex flex-col justify-center">
-          <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-2)]">Featured motion</p>
+          <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-2)]">Tanlangan shablon</p>
           <h1 id="featured-title" className="mt-3 text-[32px] font-extrabold leading-[1.06] tracking-[-0.025em] text-text md:text-[40px] xl:text-[44px]">
-            Professional motion video —<br />
+            Professional animatsion video —<br />
             <span className="chrome-text">shablondan bir necha daqiqada</span>
           </h1>
           <p className="mt-4 max-w-[52ch] text-[15px] leading-relaxed text-muted">
@@ -70,7 +70,7 @@ export function FeaturedHero({ template, count }: { template: TemplateMeta; coun
           </p>
           <div className="panel mt-5 p-4">
             <div className="flex items-center gap-2">
-              <span className="tag" data-tone={template.catalog.tier}>{template.catalog.tier === "premium" ? "Premium" : "Free"}</span>
+              <span className="tag" data-tone={template.catalog.tier}>{template.catalog.tier === "premium" ? "Premium" : "Bepul"}</span>
               <span className="text-[12px] text-faint">{template.category}</span>
             </div>
             <p className="mt-2 text-[17px] font-bold text-text">{template.name}</p>
@@ -78,10 +78,10 @@ export function FeaturedHero({ template, count }: { template: TemplateMeta; coun
           </div>
           <div className="mt-5 flex flex-wrap gap-2">
             <Link href={`/create/${template.id}`} className="btn" data-variant="primary" style={{ height: 48, paddingInline: 22, fontSize: 15 }}>
-              Use This Template <ArrowRight size={17} aria-hidden />
+              Shablondan foydalanish <ArrowRight size={17} aria-hidden />
             </Link>
             <button ref={previewButton} type="button" onClick={() => open(template, previewButton.current)} className="btn" style={{ height: 48, paddingInline: 22, fontSize: 15 }}>
-              <Play size={16} aria-hidden /> Preview
+              <Play size={16} aria-hidden /> Koʻrish
             </button>
           </div>
         </div>

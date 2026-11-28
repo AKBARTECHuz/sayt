@@ -216,22 +216,22 @@ const Scene: React.FC<SceneComponentProps> = ({ layout, theme, sceneIndex, conte
 
 export const webShowcase = stackTemplate({
   id: "web-showcase",
-  name: "Website Showcase",
+  name: "Veb-sayt namoyishi",
   category: "Mahsulot",
   description:
     "Studiya fonida noutbuk mockup'i: loader bilan ochiladi, sayt hero bo'limi blur'dan chiqadi, sahifa silliq scroll bo'ladi va footer'dagi ulkan gradient wordmark bilan yakunlanadi.",
   tags: ["website", "laptop", "mockup", "scroll", "saas"],
   formats: ["16:9", "1:1"],
   scenes: [
-    { id: "web-showcase-1", label: "1-sahna — loader", defaultSec: 3.2 },
-    { id: "web-showcase-2", label: "2-sahna — hero + scroll", defaultSec: 5.4 },
-    { id: "web-showcase-3", label: "3-sahna — footer", defaultSec: 3.6 },
+    { id: "web-showcase-1", label: "1-sahna — yuklanish", defaultSec: 3.2 },
+    { id: "web-showcase-2", label: "2-sahna — asosiy boʻlim va aylantirish", defaultSec: 5.4 },
+    { id: "web-showcase-3", label: "3-sahna — pastki boʻlim", defaultSec: 3.6 },
   ],
   fields: [
     field("brand", "Brend nomi", "display", 12),
-    field("title", "Hero sarlavha", "heading", 44),
-    field("subtitle", "Hero matni", "body", 80),
-    field("cta", "Tugma", "body", 20),
+    field("title", "Asosiy sarlavha", "heading", 44),
+    field("subtitle", "Asosiy matn", "body", 80),
+    field("cta", "Tugma matni", "body", 20),
     field("closing", "Yakuniy sarlavha", "heading", 36),
   ],
   demo: {
@@ -278,6 +278,6 @@ export const webShowcase = stackTemplate({
     tier: "premium",
     version: "1.0.0",
     defaultFontId: "inter",
-    presets: ["Noutbuk mockup", "Silliq scroll", "Blur reveal", "Footer wordmark"],
+    presets: ["Noutbuk maketi", "Silliq aylantirish", "Xiralikdan ochilish", "Pastki brend yozuvi"],
   },
 });

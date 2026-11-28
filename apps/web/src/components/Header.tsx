@@ -41,7 +41,7 @@ function SearchBox({ autoFocus = false, onDone }: { autoFocus?: boolean; onDone?
         type="search"
         value={value}
         onChange={(event) => setValue(event.target.value)}
-        placeholder="Shablonlarni qidiring: logo, 3D, reels…"
+        placeholder="Shablon qidiring: logo, 3D, reklama…"
         autoComplete="off"
         className="h-11 w-full rounded-[14px] border border-transparent bg-[var(--control)] pl-10 pr-28 text-[14px] text-text placeholder:text-faint hover:bg-[var(--control-hover)] focus:border-[var(--border-strong)] focus:outline-none"
       />

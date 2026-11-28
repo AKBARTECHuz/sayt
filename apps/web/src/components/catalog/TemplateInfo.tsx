@@ -11,7 +11,7 @@ export function TemplateInfo({ template, format, headingId, showCta = true }: { 
     <div className="flex flex-col gap-5">
       <div>
         <div className="mb-2 flex flex-wrap items-center gap-1.5">
-          <span className="tag" data-tone={template.catalog.tier}>{template.catalog.tier === "premium" ? "Premium" : "Free"}</span>
+          <span className="tag" data-tone={template.catalog.tier}>{template.catalog.tier === "premium" ? "Premium" : "Bepul"}</span>
           <span className="tag border border-border text-muted">v{template.catalog.version}</span>
           <span className="tag border border-border text-muted">{template.category}</span>
         </div>
@@ -64,7 +64,7 @@ export function TemplateInfo({ template, format, headingId, showCta = true }: { 
           ))}
           <li className="flex items-center justify-between gap-3 px-3 py-2">
             <span className="text-text">Ranglar, shrift, logo</span>
-            <span className="text-faint">Brand Kit</span>
+            <span className="text-faint">Brend toʻplami</span>
           </li>
         </ul>
       </div>
@@ -75,7 +75,7 @@ export function TemplateInfo({ template, format, headingId, showCta = true }: { 
 
       {showCta ? (
         <Link href={`/create/${template.id}?format=${encodeURIComponent(format)}`} className="btn w-full" data-variant="primary" style={{ height: 50, fontSize: 15 }}>
-          Use This Template <ArrowRight size={17} aria-hidden />
+          Shablondan foydalanish <ArrowRight size={17} aria-hidden />
         </Link>
       ) : null}
       <p className="-mt-2 text-[12px] leading-relaxed text-faint">

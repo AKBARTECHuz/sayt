@@ -79,20 +79,20 @@ const Scene: React.FC<SceneComponentProps> = ({ layout, theme, sceneIndex, scene
 
 export const cinematicLuxury = stackTemplate({
   id: "cinematic-luxury",
-  name: "Cinematic Luxury",
+  name: "Kinematik hashamat",
   category: "Kino sarlavha",
   description:
     "Letterbox chiziqlari ochiladi, oltin chang zarralari suzadi, sarlavha keng tracking'dan yig'ilib keladi va ustidan yorug'lik o'tadi. Premyera, trailer va premium brendlar uchun.",
   tags: ["cinematic", "trailer", "gold", "luxury", "title"],
   scenes: [
     { id: "cinematic-luxury-1", label: "1-sahna — sarlavha", defaultSec: 4 },
-    { id: "cinematic-luxury-2", label: "2-sahna — tagline", defaultSec: 4 },
+    { id: "cinematic-luxury-2", label: "2-sahna — shior", defaultSec: 4 },
     { id: "cinematic-luxury-3", label: "3-sahna — premyera", defaultSec: 3.6 },
   ],
   fields: [
     field("kicker", "Yuqori yozuv", "caption", 30),
     field("title", "Sarlavha", "display", 26),
-    field("tagline", "Tagline", "heading", 64),
+    field("tagline", "Shior", "heading", 64),
     field("credit", "Premyera / sana", "caption", 32),
   ],
   demo: {
@@ -137,6 +137,6 @@ export const cinematicLuxury = stackTemplate({
     tier: "premium",
     version: "1.0.0",
     defaultFontId: "manrope",
-    presets: ["Letterbox", "Tracking reveal", "Oltin light sweep", "Chang zarralari"],
+    presets: ["Kino chiziqlari", "Harf oraligʻi bilan ochilish", "Oltin nur oʻtishi", "Chang zarralari"],
   },
 });

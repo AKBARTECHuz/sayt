@@ -182,7 +182,7 @@ const contentSchema = z
 
 export const corporateClean: TemplateDefinition = {
   id: "corporate-clean",
-  name: "Minimal Corporate",
+  name: "Minimal korporativ",
   category: "Korporativ",
   description:
     "Split joylashuv, missiya matni va uchta qadriyat. Nozik grid chiziqlar, sokin va ishonchli harakat — investor va hamkorlar uchun.",
@@ -243,6 +243,6 @@ export const corporateClean: TemplateDefinition = {
     tier: "free",
     version: "1.0.0",
     defaultFontId: "manrope",
-    presets: ["Split layout", "Grid chiziqlar", "Sokin kirish"],
+    presets: ["Ikki ustunli tartib", "Toʻr chiziqlari", "Sokin kirish"],
   },
 };

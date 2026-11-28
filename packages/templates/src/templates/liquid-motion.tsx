@@ -100,7 +100,7 @@ const Scene: React.FC<SceneComponentProps> = ({ layout, theme, sceneIndex }) => 
 
 export const liquidMotion = stackTemplate({
   id: "liquid-motion",
-  name: "Liquid Motion",
+  name: "Suyuq harakat",
   category: "Promo",
   description:
     "Suyuq gradient shakllar bir-biriga quyilib, cho'zilib harakatlanadi (gooey effekt). Markazdagi matn tinch qoladi — moda, musiqa va lifestyle brendlari uchun.",
@@ -157,6 +157,6 @@ export const liquidMotion = stackTemplate({
     tier: "free",
     version: "1.0.0",
     defaultFontId: "unbounded",
-    presets: ["Gooey blob", "Shakl morf", "Mask reveal", "Pill CTA"],
+    presets: ["Suyuq shakllar", "Shakl oʻzgarishi", "Niqobli ochilish", "Yumaloq tugma"],
   },
 });

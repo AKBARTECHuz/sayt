@@ -94,20 +94,20 @@ const Scene: React.FC<SceneComponentProps> = ({ layout, theme, sceneIndex, scene
 
 export const socialReel = stackTemplate({
   id: "social-reel",
-  name: "Social Media Promo",
-  category: "Social",
+  name: "Ijtimoiy tarmoq promo",
+  category: "Ijtimoiy tarmoq",
   description:
     "Stories uslubidagi progress chiziqlari, sakrovchi stikerlar va so'zma-so'z yonadigan (karaoke) subtitr. Reels, Shorts va TikTok uchun tayyor ritm.",
   tags: ["reels", "stories", "tiktok", "captions", "social"],
   formats: ["9:16", "4:5", "1:1", "16:9"],
   scenes: [
-    { id: "social-reel-1", label: "1-sahna — hook", defaultSec: 3 },
+    { id: "social-reel-1", label: "1-sahna — eʼtibor tortish", defaultSec: 3 },
     { id: "social-reel-2", label: "2-sahna — subtitr", defaultSec: 4.4 },
     { id: "social-reel-3", label: "3-sahna — chaqiruv", defaultSec: 3 },
   ],
   fields: [
     field("handle", "Akkaunt", "caption", 22),
-    field("title", "Hook sarlavha", "display", 30),
+    field("title", "Eʼtibor tortuvchi sarlavha", "display", 30),
     field("caption", "Subtitr", "heading", 70),
     field("cta", "Chaqiruv", "body", 22),
   ],
@@ -152,6 +152,6 @@ export const socialReel = stackTemplate({
     tier: "free",
     version: "1.0.0",
     defaultFontId: "rubik",
-    presets: ["Stories progress", "Karaoke subtitr", "Sakrovchi stikerlar", "Pill CTA"],
+    presets: ["Stories jarayon chizigʻi", "Soʻzma-soʻz yonuvchi subtitr", "Sakrovchi stikerlar", "Yumaloq tugma"],
   },
 });

@@ -88,7 +88,7 @@ const Scene: React.FC<SceneComponentProps> = ({ layout, theme, sceneIndex }) => 
 
 export const glassType = stackTemplate({
   id: "glass-type",
-  name: "Glass Typography",
+  name: "Shisha tipografiya",
   category: "Tipografiya",
   description:
     "Yorqin gradient dog'lar ustida muzdek shisha panel 3D burchakdan suzib keladi, ustidan yorug'lik o'tadi, matn blur'dan tiniqlashadi.",
@@ -146,6 +146,6 @@ export const glassType = stackTemplate({
     tier: "free",
     version: "1.0.0",
     defaultFontId: "onest",
-    presets: ["Glassmorphism", "3D panel kirishi", "Light sweep", "Gradient dog'lar"],
+    presets: ["Shisha effekti", "3D panel kirishi", "Nur oʻtishi", "Gradient dogʻlar"],
   },
 });

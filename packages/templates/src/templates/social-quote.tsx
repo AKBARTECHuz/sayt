@@ -205,8 +205,8 @@ const contentSchema = z
 
 export const socialQuote: TemplateDefinition = {
   id: "social-quote",
-  name: "Quote Card Reel",
-  category: "Social",
+  name: "Iqtibos kartochkasi",
+  category: "Ijtimoiy tarmoq",
   description:
     "Iqtibos yoki maslahat kartochkasi: katta matn, muallif va manzil. Reels va TikTok uchun swipe oʻtishlar bilan.",
   tags: ["iqtibos", "quote", "reels", "maslahat"],
@@ -257,6 +257,6 @@ export const socialQuote: TemplateDefinition = {
     tier: "free",
     version: "1.0.0",
     defaultFontId: "onest",
-    presets: ["Kartochka swipe", "Iqtibos belgisi", "Muallif"],
+    presets: ["Kartochka surilishi", "Iqtibos belgisi", "Muallif"],
   },
 };

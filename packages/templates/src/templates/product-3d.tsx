@@ -117,7 +117,7 @@ const Scene: React.FC<SceneComponentProps> = ({ layout, theme, sceneIndex, conte
 
 export const product3d = stackTemplate({
   id: "product-3d",
-  name: "3D Product Showcase",
+  name: "3D mahsulot namoyishi",
   category: "Mahsulot",
   description:
     "Haqiqiy 3D qadoq projektor nuri ostida aylanadi, polda soya va perspektiv chiziqlar. Yonida kolleksiya, nom, xususiyat va narx paydo bo'ladi.",
@@ -137,8 +137,8 @@ export const product3d = stackTemplate({
   ],
   demo: {
     brand: "AURO",
-    collection: "Limited edition",
-    title: "Auro Cold Brew",
+    collection: "Cheklangan nashr",
+    title: "Auro sovuq qahva",
     feature: "12 soat sovuq damlangan, shakarsiz.",
     price: "39 000 soʻm",
     cta: "Buyurtma berish",
@@ -182,6 +182,6 @@ export const product3d = stackTemplate({
     tier: "premium",
     version: "1.0.0",
     defaultFontId: "montserrat",
-    presets: ["CSS 3D qadoq", "Spotlight", "Perspektiv pol", "Mask reveal"],
+    presets: ["3D qadoq", "Projektor nuri", "Perspektiv pol", "Niqobli ochilish"],
   },
 });

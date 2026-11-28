@@ -60,13 +60,13 @@ function buildLayout(input: LayoutInput): SceneLayout {
         const col = index === 0 ? left : right;
         const y = safe.y + safe.h * 0.52;
         boxes.push(text(ctx, { id: `speaker${index + 1}`, box: { x: col.x, y, w: col.w * 0.9, h: 300 }, text: speaker, role: "heading", color: ink, bg: base, maxLines: 3 }));
-        boxes.push(text(ctx, { id: `speakerTag${index + 1}`, box: { x: col.x, y: y - 54, w: col.w, h: 40 }, text: `spiker ${index + 1}`, role: "caption", color: soft, bg: base }));
+        boxes.push(text(ctx, { id: `speakerTag${index + 1}`, box: { x: col.x, y: y - 54, w: col.w, h: 40 }, text: `maʼruzachi ${index + 1}`, role: "caption", color: soft, bg: base }));
       });
     } else {
       speakers.forEach((speaker, index) => {
         const y = safe.y + safe.h * (0.46 + index * 0.2);
         boxes.push(text(ctx, { id: `speaker${index + 1}`, box: { x: safe.x, y, w: safe.w * 0.92, h: 170 }, text: speaker, role: "heading", color: ink, bg: base, maxLines: 2 }));
-        boxes.push(text(ctx, { id: `speakerTag${index + 1}`, box: { x: safe.x, y: y - 44, w: safe.w, h: 36 }, text: `spiker ${index + 1}`, role: "caption", color: soft, bg: base }));
+        boxes.push(text(ctx, { id: `speakerTag${index + 1}`, box: { x: safe.x, y: y - 44, w: safe.w, h: 36 }, text: `maʼruzachi ${index + 1}`, role: "caption", color: soft, bg: base }));
       });
     }
   } else {
@@ -252,10 +252,10 @@ const contentSchema = z
 
 export const eventAnnounce: TemplateDefinition = {
   id: "event-announce",
-  name: "Event Announcement",
+  name: "Tadbir eʼloni",
   category: "Tadbir",
   description:
-    "Sana, joy va spikerlar ketma-ket ochiladi, oxirida kunlar sanogʻi va roʻyxatdan oʻtish chaqiruvi. Konferensiya va uchrashuvlar uchun.",
+    "Sana, joy va maʼruzachilar ketma-ket ochiladi, oxirida kunlar sanogʻi va roʻyxatdan oʻtish chaqiruvi. Konferensiya va uchrashuvlar uchun.",
   tags: ["tadbir", "konferensiya", "countdown", "sana"],
   supportedFormats: ["9:16", "16:9", "1:1", "4:5"],
   fps: 30,
@@ -264,7 +264,7 @@ export const eventAnnounce: TemplateDefinition = {
   maxDurationSec: 24,
   scenes: [
     { id: "event-1", label: "1-sahna — sana", defaultSec: 3 },
-    { id: "event-2", label: "2-sahna — joy va spikerlar", defaultSec: 4.5 },
+    { id: "event-2", label: "2-sahna — joy va maʼruzachilar", defaultSec: 4.5 },
     { id: "event-3", label: "3-sahna — sanoq", defaultSec: 4.2 },
   ],
   editableFields: [
@@ -272,14 +272,14 @@ export const eventAnnounce: TemplateDefinition = {
     { key: "dateLabel", label: "Sana", type: "text", role: "display", maxLength: 48, required: true, hint: "Masalan: 14-noyabr" },
     { key: "timeLabel", label: "Vaqt", type: "text", role: "heading", maxLength: 64, required: true },
     { key: "venue", label: "Joy", type: "text", role: "body", maxLength: 110, required: true },
-    { key: "speaker1", label: "1-spiker", type: "text", role: "heading", maxLength: 64, required: true },
-    { key: "speaker2", label: "2-spiker", type: "text", role: "heading", maxLength: 64, required: true },
+    { key: "speaker1", label: "1-maʼruzachi", type: "text", role: "heading", maxLength: 64, required: true },
+    { key: "speaker2", label: "2-maʼruzachi", type: "text", role: "heading", maxLength: 64, required: true },
     { key: "cta", label: "Chaqiruv", type: "text", role: "body", maxLength: 110, required: true },
     { key: "daysLeft", label: "Qolgan kun", type: "number", min: 0, max: 365, step: 1, required: true },
   ],
   schema: contentSchema,
   demoData: {
-    eventName: "FREUS Motion Summit",
+    eventName: "FREUS Motion Sammiti",
     dateLabel: "14-noyabr",
     timeLabel: "10:00 — 18:00",
     venue: "Toshkent, IT Park — 4-bino, konferens-zal",
@@ -314,6 +314,6 @@ export const eventAnnounce: TemplateDefinition = {
     tier: "free",
     version: "1.0.0",
     defaultFontId: "unbounded",
-    presets: ["Sana bloki", "Kunlar sanog'i", "Spikerlar ro'yxati"],
+    presets: ["Sana bloki", "Kunlar sanogʻi", "Maʼruzachilar roʻyxati"],
   },
 };
