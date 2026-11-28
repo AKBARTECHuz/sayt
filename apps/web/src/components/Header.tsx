@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
-import { LayoutGrid, Search, Sparkles, X } from "lucide-react";
+import { Search, Sparkles, X } from "lucide-react";
 import { Logo } from "./Logo";
 
 function SearchBox({ autoFocus = false, onDone }: { autoFocus?: boolean; onDone?: () => void }) {
@@ -55,7 +55,6 @@ function SearchBox({ autoFocus = false, onDone }: { autoFocus?: boolean; onDone?
 export function Header() {
   const pathname = usePathname();
   const [mobileSearch, setMobileSearch] = useState(false);
-  const isHome = pathname === "/";
   const isAll = pathname.startsWith("/templates");
 
   return (
@@ -68,15 +67,6 @@ export function Header() {
           </Suspense>
         </div>
         <nav className="ml-auto flex items-center gap-1 md:ml-0" aria-label="Asosiy navigatsiya">
-          <Link
-            href="/"
-            className="btn hidden sm:inline-flex"
-            data-variant={isHome ? undefined : "ghost"}
-            data-size="sm"
-            aria-current={isHome ? "page" : undefined}
-          >
-            <LayoutGrid size={16} aria-hidden /> Katalog
-          </Link>
           <Link
             href="/templates"
             className="btn hidden lg:inline-flex"
@@ -98,7 +88,7 @@ export function Header() {
             {mobileSearch ? <X size={20} /> : <Search size={20} />}
           </button>
           <Link
-            href="/templates"
+            href="/#shablonlar"
             className="btn ml-1"
             data-variant="primary"
             data-size="sm"

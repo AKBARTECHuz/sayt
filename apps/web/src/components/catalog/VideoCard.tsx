@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { Play } from "lucide-react";
 import { ROW_BY_ID, formatDuration } from "@/lib/catalog";
 import type { TemplateMeta } from "@/lib/types";
 import { useCatalog } from "./CatalogContext";
@@ -16,6 +15,8 @@ function setActive(id: string | null) {
   listeners.forEach((fn) => fn());
 }
 
+/** YouTube-style video card: big rounded thumbnail, live preview on hover,
+ * channel mark, two-line title and a quiet meta line. */
 export function VideoCard({ template, priority = false }: { template: TemplateMeta; priority?: boolean }) {
   const { open } = useCatalog();
   const [hovering, setHovering] = useState(false);
@@ -54,12 +55,12 @@ export function VideoCard({ template, priority = false }: { template: TemplateMe
     if (activeCard === template.id) setActive(null);
   };
 
-  const primaryRow = template.catalog.categories.find((c) => c !== "trending" && c !== "popular" && c !== "new");
+  const primaryRow = template.catalog.categories.find((c) => !["trending", "popular", "new", "premium"].includes(c));
   const rowTitle = primaryRow ? ROW_BY_ID.get(primaryRow)?.title : template.category;
   const isNew = template.catalog.categories.includes("new");
 
   return (
-    <article className="group relative" onMouseEnter={start} onMouseLeave={stop}>
+    <article className="group" onMouseEnter={start} onMouseLeave={stop}>
       <button
         ref={button}
         type="button"
@@ -69,44 +70,34 @@ export function VideoCard({ template, priority = false }: { template: TemplateMe
         className="block w-full text-left"
         aria-label={`${template.name} — koʻrish oynasini ochish`}
       >
-        <div className="media-16x9 border border-border transition-[border-color] duration-200 group-hover:border-[var(--border-strong)]">
+        <div className="media-16x9 overflow-hidden rounded-[12px] bg-[#111216] transition-[border-radius] duration-300 group-hover:rounded-[6px]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={template.media.poster}
-            alt=""
-            loading={priority ? "eager" : "lazy"}
-            decoding="async"
-            width={640}
-            height={360}
-            className="transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-          />
+          <img src={template.media.poster} alt="" loading={priority ? "eager" : "lazy"} decoding="async" width={1280} height={720} />
           {hovering ? <LivePreview template={template} /> : null}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/55 to-transparent" />
-          <div className="pointer-events-none absolute left-2 top-2 flex gap-1">
-            <span className="tag" data-tone={template.catalog.tier}>{template.catalog.tier === "premium" ? "Premium" : "Bepul"}</span>
-            {isNew ? <span className="tag" data-tone="new">Yangi</span> : null}
-          </div>
+          {template.catalog.tier === "premium" || isNew ? (
+            <div className="pointer-events-none absolute left-2 top-2 flex gap-1">
+              {template.catalog.tier === "premium" ? <span className="tag" data-tone="premium">Premium</span> : null}
+              {isNew ? <span className="tag" data-tone="new">Yangi</span> : null}
+            </div>
+          ) : null}
           <span className="tag pointer-events-none absolute bottom-2 right-2" data-tone="duration">
             {formatDuration(template.defaultDurationSec)}
           </span>
-          <span
-            className={`pointer-events-none absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-sm transition-opacity duration-200 ${hovering ? "opacity-0" : "opacity-0 group-hover:opacity-100"}`}
-            aria-hidden
-          >
-            <Play size={20} fill="currentColor" />
-          </span>
         </div>
       </button>
-      <div className="flex items-start gap-3 pt-3">
+      <div className="flex gap-3 pt-3">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/brand/freus-mark.png" alt="" width={36} height={36} className="mt-0.5 h-9 w-9 shrink-0 rounded-full bg-black object-cover ring-1 ring-white/10" />
         <button type="button" tabIndex={-1} onClick={() => open(template, button.current)} className="min-w-0 flex-1 text-left">
-          <h3 className="truncate text-[15px] font-semibold leading-snug text-text">{template.name}</h3>
-          <p className="mt-0.5 truncate text-[13px] text-muted">
-            {rowTitle} · {template.formats.length} format
+          <h3 className="line-clamp-2 text-[16px] font-semibold leading-snug text-text">{template.name}</h3>
+          <p className="mt-1 truncate text-[14px] text-muted">FREUS AI · {rowTitle}</p>
+          <p className="truncate text-[13px] text-faint">
+            {template.formats.length} format · {template.scenes.length} sahna{template.catalog.tier === "free" ? " · Bepul" : ""}
           </p>
         </button>
         <Link
           href={`/create/${template.id}`}
-          className="btn shrink-0 hover:!bg-white hover:!text-[#0a0a0b]"
+          className="btn mt-0.5 shrink-0 self-start hover:!bg-white hover:!text-[#0a0a0b] lg:opacity-0 lg:group-hover:opacity-100 lg:focus:opacity-100"
           data-size="sm"
           style={{ height: 32, paddingInline: 12, fontSize: 12 }}
           aria-label={`${template.name} shablonidan foydalanish`}

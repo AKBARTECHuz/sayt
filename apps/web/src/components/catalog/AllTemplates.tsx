@@ -7,7 +7,6 @@ import { SearchX } from "lucide-react";
 import type { CatalogCategory } from "@freus/templates";
 import { CATALOG_ROWS, ROW_BY_ID, inRow, searchTemplates } from "@/lib/catalog";
 import type { TemplateMeta } from "@/lib/types";
-import { CategoryNav } from "./CategoryNav";
 import { VideoCard } from "./VideoCard";
 import { Segmented } from "../ui/Segmented";
 
@@ -44,7 +43,6 @@ export function AllTemplates({ templates }: { templates: TemplateMeta[] }) {
 
   return (
     <>
-      <CategoryNav mode="links" active={category} />
       <div className="container-page py-8">
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-5">
           <div>
@@ -78,7 +76,7 @@ export function AllTemplates({ templates }: { templates: TemplateMeta[] }) {
         </p>
 
         {results.length ? (
-          <ul className="mt-5 grid grid-cols-1 gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+          <ul className="mt-6 grid grid-cols-1 gap-x-4 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 min-[1700px]:grid-cols-4">
             {results.map((template, index) => (
               <li key={template.id}>
                 <VideoCard template={template} priority={index < 6} />

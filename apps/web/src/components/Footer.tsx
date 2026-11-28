@@ -1,24 +1,19 @@
 import Link from "next/link";
-import { CATALOG_ROWS } from "@/lib/catalog";
 import { Logo } from "./Logo";
 
 export function Footer() {
   return (
     <footer className="border-t border-border bg-[var(--bg-elevated)]">
-      <div className="container-page grid gap-8 py-10 md:grid-cols-[1.2fr_2fr]">
+      <div className="container-page flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between">
         <div>
           <Logo compact />
-          <p className="mt-3 max-w-sm text-[13px] leading-relaxed text-muted">
-            Sunʼiy intellekt yordamida professional motion dizayn. Shablonlar, AI rejalashtirish va aniq render — bitta platformada.
+          <p className="mt-3 max-w-md text-[13px] leading-relaxed text-muted">
+            Biznesingiz uchun professional motion videolar: reklama, mahsulot taqdimoti va ijtimoiy tarmoqlar — tayyor shablonlardan.
           </p>
-          <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-faint">Chegarasiz yarating</p>
         </div>
-        <nav aria-label="Footer kategoriyalar" className="grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-3">
-          {CATALOG_ROWS.map((row) => (
-            <Link key={row.id} href={`/templates?category=${row.id}`} className="text-[13px] text-muted hover:text-text">
-              {row.title}
-            </Link>
-          ))}
+        <nav aria-label="Footer" className="flex flex-wrap gap-2">
+          <Link href="/#shablonlar" className="btn" data-size="sm">Shablonlar</Link>
+          <Link href="/templates" className="btn" data-size="sm">Qidiruv va filtr</Link>
         </nav>
       </div>
       <div className="border-t border-border">

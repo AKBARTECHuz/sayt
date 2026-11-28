@@ -6,7 +6,7 @@ import type { TemplateMeta } from "@/lib/types";
 
 /** Template facts shared by the preview modal and the detail page. */
 export function TemplateInfo({ template, format, headingId, showCta = true }: { template: TemplateMeta; format: FormatId; headingId?: string; showCta?: boolean }) {
-  const rows = template.catalog.categories.map((c) => ROW_BY_ID.get(c)?.title).filter(Boolean) as string[];
+  const rows = template.catalog.categories.filter((c) => !["trending", "popular", "new", "premium"].includes(c)).map((c) => ROW_BY_ID.get(c)?.title).filter(Boolean) as string[];
   return (
     <div className="flex flex-col gap-5">
       <div>

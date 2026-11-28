@@ -206,7 +206,7 @@ async function commandThumbnails(args: string[]): Promise<void> {
 
 /**
  * Catalog media for the web app, per template (16:9, designed font):
- *   previews/<id>.webp   640×360 poster at the thumbnail frame
+ *   previews/<id>.webp   1280×720 poster at the thumbnail frame (sharp on 2x screens)
  *   previews/<id>.mp4    640×360, muted — only with --video
  *   previews/<id>-hd.mp4 1280×720 — only with --hd (featured hero)
  */
@@ -223,7 +223,7 @@ async function commandPreviews(args: string[]): Promise<void> {
       const format = def.supportedFormats.includes("16:9") ? "16:9" : def.supportedFormats[0]!;
       const props = planFor(def, format, { fontId: def.catalog.defaultFontId });
       try {
-        await renderPosterStill(session, def, props, path.join(PREVIEW_DIR, `${def.id}.webp`), def.thumbnailFrame, 1 / 3);
+        await renderPosterStill(session, def, props, path.join(PREVIEW_DIR, `${def.id}.webp`), def.thumbnailFrame, 2 / 3);
         console.log(`✔ ${def.id}.webp`);
         if (hero.includes(def.id)) {
           await renderPosterStill(session, def, props, path.join(PREVIEW_DIR, `${def.id}-hero.webp`), def.thumbnailFrame, 2 / 3);
