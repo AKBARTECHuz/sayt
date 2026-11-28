@@ -320,7 +320,7 @@ const contentSchema = z
 
 export const statsImpact: TemplateDefinition = {
   id: "stats-impact",
-  name: "Raqamlar taʼsiri",
+  name: "Stats & Numbers",
   category: "Korporativ",
   description:
     "Raqamlar noldan sanab chiqadi, progress barlar va ustunli diagramma oʻsadi. Natijalarni bir qarashda koʻrsatadigan sokin, ishonchli ritm.",
@@ -377,4 +377,11 @@ export const statsImpact: TemplateDefinition = {
   ],
   Scene: StatsScene,
   transition: "wipe",
+  catalog: {
+    categories: ["business", "popular"],
+    tier: "premium",
+    version: "1.0.0",
+    defaultFontId: "inter",
+    presets: ["Count-up", "O'suvchi diagramma", "Progress bar"],
+  },
 };

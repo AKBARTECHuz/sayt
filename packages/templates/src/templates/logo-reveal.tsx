@@ -228,7 +228,7 @@ const contentSchema = z
 
 export const logoReveal: TemplateDefinition = {
   id: "logo-reveal",
-  name: "Toza chiziq ochilishi",
+  name: "Clean Line Logo Reveal",
   category: "Logo reveal",
   description:
     "Yupqa chiziqlar chizilib, logo shapkasi yon tomondan ochiladi va tagline paydo boʻladi. Yorugʻ fon, minimal va sokin.",
@@ -273,4 +273,11 @@ export const logoReveal: TemplateDefinition = {
   ],
   Scene: LogoScene,
   transition: "fade",
+  catalog: {
+    categories: ["popular", "logo", "intro-outro"],
+    tier: "free",
+    version: "1.0.0",
+    defaultFontId: "inter",
+    presets: ["Chiziq chizish", "Mask ochilish", "Tagline fade"],
+  },
 };

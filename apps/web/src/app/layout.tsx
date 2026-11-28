@@ -11,41 +11,30 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "FREUS AI — Motion shablonlar",
+  metadataBase: new URL("https://freus-ai.vercel.app"),
+  title: "FREUS AI — Professional Motion Design, Powered by AI",
   description:
-    "Parametrli motion shablonlar: matn, logo va brend ranglarini kiriting, 4 formatda aniq video oling.",
+    "Professional motion video shablonlar katalogi: logo animatsiya, kino sarlavhalar, mahsulot reklamasi, reels va 3D. Matn va brendingizni kiriting — 4 formatda tayyor.",
+  openGraph: {
+    title: "FREUS AI — Create beyond limits",
+    description: "Professional motion design shablonlari va AI video yaratish platformasi.",
+    type: "website",
+  },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#08080b" },
-    { media: "(prefers-color-scheme: light)", color: "#f7f7f4" },
-  ],
+  themeColor: "#050507",
 };
-
-const themeScript = `(() => {
-  try {
-    const stored = localStorage.getItem("freus-theme");
-    const prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
-    const theme = stored === "light" || stored === "dark" ? stored : (prefersLight ? "light" : "dark");
-    document.documentElement.dataset.theme = theme;
-  } catch (_) {
-    document.documentElement.dataset.theme = "dark";
-  }
-})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="uz" data-theme="dark" className={inter.variable} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
       <body>
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-surface focus:px-4 focus:py-2"
         >
           Asosiy kontentga oʻtish
         </a>

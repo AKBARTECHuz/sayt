@@ -150,6 +150,34 @@ export interface SceneComponentProps {
 
 export type TransitionKind = "fade" | "slide-left" | "slide-up" | "wipe";
 
+/** Catalog rows on the home page. A template can sit in several rows. */
+export type CatalogCategory =
+  | "trending"
+  | "popular"
+  | "cinematic"
+  | "logo"
+  | "product"
+  | "social"
+  | "typography"
+  | "3d"
+  | "business"
+  | "tech"
+  | "intro-outro"
+  | "premium"
+  | "new";
+
+export interface CatalogInfo {
+  categories: CatalogCategory[];
+  /** Commercial tier shown on the card; enforced later by billing. */
+  tier: "free" | "premium";
+  /** Template schema/animation version — bump when output changes. */
+  version: string;
+  /** Font the template was designed with (user can still change it). */
+  defaultFontId: FontId;
+  /** Motion vocabulary, shown in the template details. */
+  presets: string[];
+}
+
 export interface TemplateEstimate {
   /** Render cost has not been benchmarked yet — never invent a number. */
   renderCost: "unmeasured";
@@ -180,4 +208,5 @@ export interface TemplateDefinition {
   sceneTexts: (content: TemplateContent) => string[][];
   Scene: React.ComponentType<SceneComponentProps>;
   transition: TransitionKind;
+  catalog: CatalogInfo;
 }

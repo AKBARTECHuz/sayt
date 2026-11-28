@@ -141,6 +141,74 @@ export async function renderVideo(
   return seconds;
 }
 
+/** Catalog preview: scaled, muted H.264 for hover/autoplay in the web app. */
+export async function renderPreview(
+  session: BrowserSession,
+  def: TemplateDefinition,
+  props: RenderProps,
+  output: string,
+  scale: number,
+  crf: number,
+): Promise<number> {
+  fs.mkdirSync(path.dirname(output), { recursive: true });
+  const serveUrl = await getServeUrl();
+  const inputProps = props as unknown as Record<string, unknown>;
+  const started = Date.now();
+  await session.run(`${def.id} preview`, async (browser) => {
+    const composition = await selectComposition({ serveUrl, id: def.id, inputProps, puppeteerInstance: browser, logLevel: "error" });
+    await renderMedia({
+      composition,
+      serveUrl,
+      codec: "h264",
+      crf,
+      x264Preset: "veryfast",
+      pixelFormat: "yuv420p",
+      scale,
+      muted: true,
+      outputLocation: output,
+      inputProps,
+      puppeteerInstance: browser,
+      concurrency: 2,
+      logLevel: "error",
+      overwrite: true,
+      onProgress: ({ progress }) => {
+        process.stdout.write(`\r  ${def.id} ${Math.round(progress * 100)}%   `);
+      },
+    });
+  });
+  const seconds = (Date.now() - started) / 1000;
+  process.stdout.write(`\r  ${def.id} done in ${seconds.toFixed(1)}s            \n`);
+  return seconds;
+}
+
+export async function renderPosterStill(
+  session: BrowserSession,
+  def: TemplateDefinition,
+  props: RenderProps,
+  output: string,
+  frame: number,
+  scale: number,
+): Promise<void> {
+  fs.mkdirSync(path.dirname(output), { recursive: true });
+  const serveUrl = await getServeUrl();
+  const inputProps = props as unknown as Record<string, unknown>;
+  await session.run(`${def.id} poster`, async (browser) => {
+    const composition = await selectComposition({ serveUrl, id: def.id, inputProps, puppeteerInstance: browser, logLevel: "error" });
+    await renderStill({
+      composition,
+      serveUrl,
+      output,
+      frame: Math.min(frame, composition.durationInFrames - 1),
+      inputProps,
+      imageFormat: "webp",
+      scale,
+      puppeteerInstance: browser,
+      logLevel: "error",
+      overwrite: true,
+    });
+  });
+}
+
 export async function renderThumb(
   session: BrowserSession,
   def: TemplateDefinition,

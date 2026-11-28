@@ -13,13 +13,13 @@ import {
 } from "lucide-react";
 import { FONT_IDS, FONTS } from "@freus/templates/fonts";
 import { minSceneSec } from "@freus/templates/plan";
+import { getTemplate } from "@freus/templates/registry";
 import type { FontId, FormatId, Theme } from "@freus/templates";
 import { VideoPlayer } from "@/components/VideoPlayer";
 import { totalFramesOf } from "@/lib/templates";
 import { t } from "@/lib/i18n";
 import type { TemplateMeta } from "@/lib/types";
 
-const FORMATS: FormatId[] = ["9:16", "16:9", "1:1", "4:5"];
 const HEX = /^#([0-9a-fA-F]{6})$/;
 
 interface Draft {
@@ -35,8 +35,8 @@ function initialDraft(template: TemplateMeta): Draft {
   return {
     content: { ...template.demoData },
     theme: { ...template.theme },
-    fontId: "inter",
-    format: "9:16",
+    fontId: template.catalog.defaultFontId,
+    format: template.formats.includes("16:9") ? "16:9" : (template.formats[0] as FormatId),
     logo: null,
     sceneDurations: template.scenes.map((scene) => scene.defaultSec),
   };
@@ -88,13 +88,17 @@ export function Customizer({ template }: { template: TemplateMeta }) {
           content: { ...current.content, ...(parsed.content ?? {}) },
           theme: { ...current.theme, ...(parsed.theme ?? {}) },
           fontId: FONT_IDS.includes(parsed.fontId as FontId) ? (parsed.fontId as FontId) : current.fontId,
-          format: FORMATS.includes(parsed.format as FormatId) ? (parsed.format as FormatId) : current.format,
+          format: template.formats.includes(parsed.format as FormatId) ? (parsed.format as FormatId) : current.format,
           logo: typeof parsed.logo === "string" ? parsed.logo : null,
           sceneDurations:
             Array.isArray(parsed.sceneDurations) && parsed.sceneDurations.length === current.sceneDurations.length
               ? parsed.sceneDurations.map((value) => Number(value) || 1)
               : current.sceneDurations,
         }));
+      }
+      const requested = new URLSearchParams(window.location.search).get("format");
+      if (requested && template.formats.includes(requested as FormatId)) {
+        setDraft((current) => ({ ...current, format: requested as FormatId }));
       }
     } catch {
       /* corrupted draft — fall back to defaults */
@@ -118,14 +122,9 @@ export function Customizer({ template }: { template: TemplateMeta }) {
   const fieldErrors = useMemo(() => scoreMeta(template, draft), [template, draft]);
 
   const sceneErrors = useMemo(() => {
-    const texts = template.scenes.map((scene, index) => {
-      const words = template.fields
-        .filter((field) => field.type === "text")
-        .map((field) => String(draft.content[field.key] ?? ""));
-      void scene;
-      void index;
-      return words;
-    });
+    // Each scene's own copy (same rule the renderer enforces), not every field.
+    const definition = getTemplate(template.id);
+    const texts = definition ? definition.sceneTexts(draft.content) : template.scenes.map(() => []);
     return template.scenes.map((scene, index) => {
       const needed = minSceneSec(texts[index] ?? []);
       const given = draft.sceneDurations[index] ?? 0;
@@ -418,7 +417,7 @@ export function Customizer({ template }: { template: TemplateMeta }) {
               {t.create.format}
             </h2>
             <div className="mt-3 flex flex-wrap gap-2">
-              {FORMATS.map((item) => (
+              {template.formats.map((item) => (
                 <button
                   key={item}
                   type="button"

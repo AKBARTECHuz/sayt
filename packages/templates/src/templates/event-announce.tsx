@@ -252,7 +252,7 @@ const contentSchema = z
 
 export const eventAnnounce: TemplateDefinition = {
   id: "event-announce",
-  name: "Tadbir eʼloni",
+  name: "Event Announcement",
   category: "Tadbir",
   description:
     "Sana, joy va spikerlar ketma-ket ochiladi, oxirida kunlar sanogʻi va roʻyxatdan oʻtish chaqiruvi. Konferensiya va uchrashuvlar uchun.",
@@ -309,4 +309,11 @@ export const eventAnnounce: TemplateDefinition = {
   ],
   Scene: EventScene,
   transition: "slide-up",
+  catalog: {
+    categories: ["business", "social"],
+    tier: "free",
+    version: "1.0.0",
+    defaultFontId: "unbounded",
+    presets: ["Sana bloki", "Kunlar sanog'i", "Spikerlar ro'yxati"],
+  },
 };

@@ -38,6 +38,16 @@ const meta = TEMPLATES.map((def) => ({
   theme: def.defaultTheme,
   renderCost: def.estimate.renderCost,
   transitionFrames: transitionFrames(def.transition),
+  catalog: def.catalog,
+  media: {
+    poster: `/previews/${def.id}.webp`,
+    preview: fs.existsSync(path.join(ROOT, `apps/web/public/previews/${def.id}.mp4`))
+      ? `/previews/${def.id}.mp4`
+      : null,
+    hd: fs.existsSync(path.join(ROOT, `apps/web/public/previews/${def.id}-hd.mp4`))
+      ? `/previews/${def.id}-hd.mp4`
+      : null,
+  },
 }));
 
 const json = `${JSON.stringify(meta, null, 2)}\n`;

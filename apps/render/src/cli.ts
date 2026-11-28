@@ -8,9 +8,9 @@ import {
   scenePlanSchema,
 } from "@freus/templates";
 import type { FormatId, RenderProps } from "@freus/templates";
-import { RENDER_DIR, THUMB_DIR, stillPath, videoPath } from "./lib/paths";
+import { PREVIEW_DIR, RENDER_DIR, THUMB_DIR, WEB_PUBLIC, stillPath, videoPath } from "./lib/paths";
 import { ensureBrowserLibs } from "./lib/browser-libs";
-import { BrowserSession, expectedFrames, planFor, renderThumb, renderVideo } from "./lib/pipeline";
+import { BrowserSession, expectedFrames, planFor, renderPosterStill, renderPreview, renderThumb, renderVideo } from "./lib/pipeline";
 import { probeVideo } from "./lib/probe";
 
 interface ManifestEntry {
@@ -204,6 +204,48 @@ async function commandThumbnails(args: string[]): Promise<void> {
   if (failed.length > 0) process.exitCode = 1;
 }
 
+/**
+ * Catalog media for the web app, per template (16:9, designed font):
+ *   previews/<id>.webp   640×360 poster at the thumbnail frame
+ *   previews/<id>.mp4    640×360, muted — only with --video
+ *   previews/<id>-hd.mp4 1280×720 — only with --hd (featured hero)
+ */
+async function commandPreviews(args: string[]): Promise<void> {
+  const opts = flags(args);
+  const ids = typeof opts.template === "string" ? String(opts.template).split(",") : null;
+  const templates = TEMPLATES.filter((t) => !ids || ids.includes(t.id));
+  const hd = typeof opts.hd === "string" ? String(opts.hd).split(",") : [];
+  fs.mkdirSync(PREVIEW_DIR, { recursive: true });
+  const failed: string[] = [];
+  await withSession(async (session) => {
+    for (const def of templates) {
+      const format = def.supportedFormats.includes("16:9") ? "16:9" : def.supportedFormats[0]!;
+      const props = planFor(def, format, { fontId: def.catalog.defaultFontId });
+      try {
+        await renderPosterStill(session, def, props, path.join(PREVIEW_DIR, `${def.id}.webp`), def.thumbnailFrame, 1 / 3);
+        console.log(`✔ ${def.id}.webp`);
+        if (opts.video === true) {
+          await renderPreview(session, def, props, path.join(PREVIEW_DIR, `${def.id}.mp4`), 1 / 3, 30);
+        }
+        if (hd.includes(def.id)) {
+          await renderPreview(session, def, props, path.join(PREVIEW_DIR, `${def.id}-hd.mp4`), 2 / 3, 27);
+        }
+      } catch (error) {
+        failed.push(def.id);
+        console.error(`✖ ${def.id}: ${error instanceof Error ? error.message : String(error)}`);
+      }
+    }
+  });
+  // Sync to the web app.
+  const dest = path.join(WEB_PUBLIC, "previews");
+  fs.mkdirSync(dest, { recursive: true });
+  for (const name of fs.readdirSync(PREVIEW_DIR)) {
+    fs.copyFileSync(path.join(PREVIEW_DIR, name), path.join(dest, name));
+  }
+  console.log(`\n${templates.length - failed.length}/${templates.length} preview → apps/web/public/previews`);
+  if (failed.length) process.exitCode = 1;
+}
+
 async function commandQa(): Promise<void> {
   const entries = Object.values(loadManifest());
   if (entries.length === 0) {
@@ -257,6 +299,9 @@ async function main(): Promise<void> {
       break;
     case "thumbnails":
       await commandThumbnails(rest);
+      break;
+    case "previews":
+      await commandPreviews(rest);
       break;
     case "qa":
       await commandQa();

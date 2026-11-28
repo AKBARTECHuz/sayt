@@ -317,7 +317,7 @@ const contentSchema = z
 
 export const promoBurst: TemplateDefinition = {
   id: "promo-burst",
-  name: "Flash sale",
+  name: "Flash Sale Burst",
   category: "Promo",
   description:
     "Chegirma foizi noldan sanab chiqadi, atrofida tezkor geometrik shakllar portlaydi. Muddati cheklangan belgisi va kuchli chaqiruv bilan.",
@@ -368,4 +368,11 @@ export const promoBurst: TemplateDefinition = {
   ],
   Scene: PromoScene,
   transition: "wipe",
+  catalog: {
+    categories: ["popular", "product", "social"],
+    tier: "free",
+    version: "1.0.0",
+    defaultFontId: "montserrat",
+    presets: ["Count-up", "Geometrik portlash", "Pulse CTA"],
+  },
 };

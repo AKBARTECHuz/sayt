@@ -219,7 +219,7 @@ const contentSchema = z
 
 export const brandIntro: TemplateDefinition = {
   id: "brand-intro",
-  name: "Gradient brend kirish",
+  name: "Gradient Brand Intro",
   category: "Promo",
   description:
     "Yumshoq harakatlanuvchi gradient ustida sarlavha va subtitle. YouTube intro/outro va reklama roliklari uchun sokin, premium ritm.",
@@ -265,4 +265,11 @@ export const brandIntro: TemplateDefinition = {
   ],
   Scene: BrandScene,
   transition: "fade",
+  catalog: {
+    categories: ["popular", "cinematic", "logo", "intro-outro"],
+    tier: "free",
+    version: "1.0.0",
+    defaultFontId: "manrope",
+    presets: ["Gradient drift", "Line mask", "Pill CTA"],
+  },
 };

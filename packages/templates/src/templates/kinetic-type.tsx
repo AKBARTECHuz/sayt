@@ -359,7 +359,7 @@ const stressData = {
 
 export const kineticType: TemplateDefinition = {
   id: "kinetic-type",
-  name: "Kinetik tipografiya",
+  name: "Kinetic Typography",
   category: "Tipografiya",
   description:
     "Soʻzlar navbatma-navbat mask ochilishi bilan chiqadi, kalit soʻz accent rangda taʼkidlanadi. Katta kontrastli shrift, 4 sahna, ovozsiz ham tushunarli.",
@@ -393,4 +393,11 @@ export const kineticType: TemplateDefinition = {
   sceneTexts: (content) => LINES.map((key) => [str(content, key)]),
   Scene: KineticScene,
   transition: "fade",
+  catalog: {
+    categories: ["trending", "popular", "typography", "social"],
+    tier: "free",
+    version: "1.0.0",
+    defaultFontId: "inter",
+    presets: ["Mask reveal", "So'zma-so'z stagger", "Accent ajratish"],
+  },
 };

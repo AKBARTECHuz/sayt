@@ -22,3 +22,6 @@ export function videoPath(templateId: string, format: string): string {
 export function stillPath(templateId: string, format: string, ext: string): string {
   return path.join(THUMB_DIR, `${templateId}-${formatSlug(format)}.${ext}`);
 }
+
+export const PREVIEW_DIR = path.join(OUT, "previews");
+export const WEB_PUBLIC = path.join(ROOT, "apps/web/public");

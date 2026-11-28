@@ -1,4 +1,5 @@
 import type {
+  CatalogInfo,
   FieldDef,
   FormatId,
   SceneSpec,
@@ -25,4 +26,6 @@ export interface TemplateMeta {
   theme: Theme;
   renderCost: "unmeasured";
   transitionFrames: number;
+  catalog: CatalogInfo;
+  media: { poster: string; preview: string | null; hd: string | null };
 }

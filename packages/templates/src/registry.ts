@@ -9,6 +9,19 @@ import { statsImpact } from "./templates/stats-impact";
 import { socialQuote } from "./templates/social-quote";
 import { eventAnnounce } from "./templates/event-announce";
 import { brandIntro } from "./templates/brand-intro";
+import { aiIntro } from "./templates/ai-intro";
+import { logoDynamic } from "./templates/logo-dynamic";
+import { webShowcase } from "./templates/web-showcase";
+import { cinematicLuxury } from "./templates/cinematic-luxury";
+import { glassType } from "./templates/glass-type";
+import { liquidMotion } from "./templates/liquid-motion";
+import { product3d } from "./templates/product-3d";
+import { neonTech } from "./templates/neon-tech";
+import { editorial } from "./templates/editorial";
+import { geoAbstract } from "./templates/geo-abstract";
+import { boldType } from "./templates/bold-type";
+import { hudInterface } from "./templates/hud-interface";
+import { socialReel } from "./templates/social-reel";
 
 /** Trims authored stress strings to each field's limit, word-safe: stress data
  * must represent the worst *allowed* input, not invalid input. */
@@ -36,6 +49,19 @@ const RAW_TEMPLATES: TemplateDefinition[] = [
   socialQuote,
   eventAnnounce,
   brandIntro,
+  logoDynamic,
+  aiIntro,
+  webShowcase,
+  cinematicLuxury,
+  glassType,
+  liquidMotion,
+  product3d,
+  neonTech,
+  editorial,
+  geoAbstract,
+  boldType,
+  hudInterface,
+  socialReel,
 ];
 
 export const TEMPLATES: TemplateDefinition[] = RAW_TEMPLATES.map((template) => ({

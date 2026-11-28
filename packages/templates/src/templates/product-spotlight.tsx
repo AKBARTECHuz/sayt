@@ -279,7 +279,7 @@ const contentSchema = z
 
 export const productSpotlight: TemplateDefinition = {
   id: "product-spotlight",
-  name: "Mahsulot fokusi",
+  name: "Product Spotlight",
   category: "Mahsulot",
   description:
     "Mahsulot markazda turadi, unga ingichka chiziqlar bilan bogʻlangan uchta xususiyat ochiladi. Narx va chaqiruv alohida sahnada.",
@@ -333,4 +333,11 @@ export const productSpotlight: TemplateDefinition = {
   ],
   Scene: ProductScene,
   transition: "fade",
+  catalog: {
+    categories: ["popular", "product"],
+    tier: "premium",
+    version: "1.0.0",
+    defaultFontId: "manrope",
+    presets: ["Spotlight", "Callout chiziqlar", "Narx yorlig'i"],
+  },
 };

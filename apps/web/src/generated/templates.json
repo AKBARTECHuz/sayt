@@ -1,7 +1,7 @@
 [
   {
     "id": "kinetic-type",
-    "name": "Kinetik tipografiya",
+    "name": "Kinetic Typography",
     "category": "Tipografiya",
     "description": "Soʻzlar navbatma-navbat mask ochilishi bilan chiqadi, kalit soʻz accent rangda taʼkidlanadi. Katta kontrastli shrift, 4 sahna, ovozsiz ham tushunarli.",
     "tags": [
@@ -115,11 +115,32 @@
       "accent": "#7C5CFF"
     },
     "renderCost": "unmeasured",
-    "transitionFrames": 10
+    "transitionFrames": 10,
+    "catalog": {
+      "categories": [
+        "trending",
+        "popular",
+        "typography",
+        "social"
+      ],
+      "tier": "free",
+      "version": "1.0.0",
+      "defaultFontId": "inter",
+      "presets": [
+        "Mask reveal",
+        "So'zma-so'z stagger",
+        "Accent ajratish"
+      ]
+    },
+    "media": {
+      "poster": "/previews/kinetic-type.webp",
+      "preview": null,
+      "hd": null
+    }
   },
   {
     "id": "promo-burst",
-    "name": "Flash sale",
+    "name": "Flash Sale Burst",
     "category": "Promo",
     "description": "Chegirma foizi noldan sanab chiqadi, atrofida tezkor geometrik shakllar portlaydi. Muddati cheklangan belgisi va kuchli chaqiruv bilan.",
     "tags": [
@@ -230,11 +251,31 @@
       "accent": "#FF4D6D"
     },
     "renderCost": "unmeasured",
-    "transitionFrames": 12
+    "transitionFrames": 12,
+    "catalog": {
+      "categories": [
+        "popular",
+        "product",
+        "social"
+      ],
+      "tier": "free",
+      "version": "1.0.0",
+      "defaultFontId": "montserrat",
+      "presets": [
+        "Count-up",
+        "Geometrik portlash",
+        "Pulse CTA"
+      ]
+    },
+    "media": {
+      "poster": "/previews/promo-burst.webp",
+      "preview": null,
+      "hd": null
+    }
   },
   {
     "id": "product-spotlight",
-    "name": "Mahsulot fokusi",
+    "name": "Product Spotlight",
     "category": "Mahsulot",
     "description": "Mahsulot markazda turadi, unga ingichka chiziqlar bilan bogʻlangan uchta xususiyat ochiladi. Narx va chaqiruv alohida sahnada.",
     "tags": [
@@ -352,11 +393,30 @@
       "accent": "#D8FF4F"
     },
     "renderCost": "unmeasured",
-    "transitionFrames": 10
+    "transitionFrames": 10,
+    "catalog": {
+      "categories": [
+        "popular",
+        "product"
+      ],
+      "tier": "premium",
+      "version": "1.0.0",
+      "defaultFontId": "manrope",
+      "presets": [
+        "Spotlight",
+        "Callout chiziqlar",
+        "Narx yorlig'i"
+      ]
+    },
+    "media": {
+      "poster": "/previews/product-spotlight.webp",
+      "preview": null,
+      "hd": null
+    }
   },
   {
     "id": "app-showcase",
-    "name": "Ilova namoyishi",
+    "name": "App Showcase",
     "category": "Mahsulot",
     "description": "Kod bilan chizilgan neytral telefon ramkasi ichida ekranlar almashadi, yonida faol xususiyat taʼkidlanadi. Dashboard, roʻyxat va oʻsish ekranlari.",
     "tags": [
@@ -484,11 +544,31 @@
       "accent": "#5B8CFF"
     },
     "renderCost": "unmeasured",
-    "transitionFrames": 12
+    "transitionFrames": 12,
+    "catalog": {
+      "categories": [
+        "product",
+        "tech",
+        "business"
+      ],
+      "tier": "free",
+      "version": "1.0.0",
+      "defaultFontId": "inter",
+      "presets": [
+        "Telefon ramkasi",
+        "Ekran almashinuvi",
+        "Feature ro'yxat"
+      ]
+    },
+    "media": {
+      "poster": "/previews/app-showcase.webp",
+      "preview": null,
+      "hd": null
+    }
   },
   {
     "id": "logo-reveal",
-    "name": "Toza chiziq ochilishi",
+    "name": "Clean Line Logo Reveal",
     "category": "Logo reveal",
     "description": "Yupqa chiziqlar chizilib, logo shapkasi yon tomondan ochiladi va tagline paydo boʻladi. Yorugʻ fon, minimal va sokin.",
     "tags": [
@@ -576,11 +656,31 @@
       "accent": "#E4572E"
     },
     "renderCost": "unmeasured",
-    "transitionFrames": 10
+    "transitionFrames": 10,
+    "catalog": {
+      "categories": [
+        "popular",
+        "logo",
+        "intro-outro"
+      ],
+      "tier": "free",
+      "version": "1.0.0",
+      "defaultFontId": "inter",
+      "presets": [
+        "Chiziq chizish",
+        "Mask ochilish",
+        "Tagline fade"
+      ]
+    },
+    "media": {
+      "poster": "/previews/logo-reveal.webp",
+      "preview": null,
+      "hd": null
+    }
   },
   {
     "id": "corporate-clean",
-    "name": "Korporativ toza",
+    "name": "Minimal Corporate",
     "category": "Korporativ",
     "description": "Split joylashuv, missiya matni va uchta qadriyat. Nozik grid chiziqlar, sokin va ishonchli harakat — investor va hamkorlar uchun.",
     "tags": [
@@ -699,11 +799,29 @@
       "accent": "#1F4ED8"
     },
     "renderCost": "unmeasured",
-    "transitionFrames": 10
+    "transitionFrames": 10,
+    "catalog": {
+      "categories": [
+        "business"
+      ],
+      "tier": "free",
+      "version": "1.0.0",
+      "defaultFontId": "manrope",
+      "presets": [
+        "Split layout",
+        "Grid chiziqlar",
+        "Sokin kirish"
+      ]
+    },
+    "media": {
+      "poster": "/previews/corporate-clean.webp",
+      "preview": null,
+      "hd": null
+    }
   },
   {
     "id": "stats-impact",
-    "name": "Raqamlar taʼsiri",
+    "name": "Stats & Numbers",
     "category": "Korporativ",
     "description": "Raqamlar noldan sanab chiqadi, progress barlar va ustunli diagramma oʻsadi. Natijalarni bir qarashda koʻrsatadigan sokin, ishonchli ritm.",
     "tags": [
@@ -831,11 +949,30 @@
       "accent": "#2DD4BF"
     },
     "renderCost": "unmeasured",
-    "transitionFrames": 12
+    "transitionFrames": 12,
+    "catalog": {
+      "categories": [
+        "business",
+        "popular"
+      ],
+      "tier": "premium",
+      "version": "1.0.0",
+      "defaultFontId": "inter",
+      "presets": [
+        "Count-up",
+        "O'suvchi diagramma",
+        "Progress bar"
+      ]
+    },
+    "media": {
+      "poster": "/previews/stats-impact.webp",
+      "preview": null,
+      "hd": null
+    }
   },
   {
     "id": "social-quote",
-    "name": "Iqtibos kartochkasi",
+    "name": "Quote Card Reel",
     "category": "Social",
     "description": "Iqtibos yoki maslahat kartochkasi: katta matn, muallif va manzil. Reels va TikTok uchun swipe oʻtishlar bilan.",
     "tags": [
@@ -924,11 +1061,30 @@
       "accent": "#FFB86B"
     },
     "renderCost": "unmeasured",
-    "transitionFrames": 12
+    "transitionFrames": 12,
+    "catalog": {
+      "categories": [
+        "social",
+        "typography"
+      ],
+      "tier": "free",
+      "version": "1.0.0",
+      "defaultFontId": "onest",
+      "presets": [
+        "Kartochka swipe",
+        "Iqtibos belgisi",
+        "Muallif"
+      ]
+    },
+    "media": {
+      "poster": "/previews/social-quote.webp",
+      "preview": null,
+      "hd": null
+    }
   },
   {
     "id": "event-announce",
-    "name": "Tadbir eʼloni",
+    "name": "Event Announcement",
     "category": "Tadbir",
     "description": "Sana, joy va spikerlar ketma-ket ochiladi, oxirida kunlar sanogʻi va roʻyxatdan oʻtish chaqiruvi. Konferensiya va uchrashuvlar uchun.",
     "tags": [
@@ -1058,11 +1214,30 @@
       "accent": "#FF7A45"
     },
     "renderCost": "unmeasured",
-    "transitionFrames": 12
+    "transitionFrames": 12,
+    "catalog": {
+      "categories": [
+        "business",
+        "social"
+      ],
+      "tier": "free",
+      "version": "1.0.0",
+      "defaultFontId": "unbounded",
+      "presets": [
+        "Sana bloki",
+        "Kunlar sanog'i",
+        "Spikerlar ro'yxati"
+      ]
+    },
+    "media": {
+      "poster": "/previews/event-announce.webp",
+      "preview": null,
+      "hd": null
+    }
   },
   {
     "id": "brand-intro",
-    "name": "Gradient brend kirish",
+    "name": "Gradient Brand Intro",
     "category": "Promo",
     "description": "Yumshoq harakatlanuvchi gradient ustida sarlavha va subtitle. YouTube intro/outro va reklama roliklari uchun sokin, premium ritm.",
     "tags": [
@@ -1150,6 +1325,1572 @@
       "accent": "#6BE3C9"
     },
     "renderCost": "unmeasured",
-    "transitionFrames": 10
+    "transitionFrames": 10,
+    "catalog": {
+      "categories": [
+        "popular",
+        "cinematic",
+        "logo",
+        "intro-outro"
+      ],
+      "tier": "free",
+      "version": "1.0.0",
+      "defaultFontId": "manrope",
+      "presets": [
+        "Gradient drift",
+        "Line mask",
+        "Pill CTA"
+      ]
+    },
+    "media": {
+      "poster": "/previews/brand-intro.webp",
+      "preview": null,
+      "hd": null
+    }
+  },
+  {
+    "id": "logo-dynamic",
+    "name": "Dynamic Logo Reveal",
+    "category": "Logo reveal",
+    "description": "Qora studiyada yorug'lik yoylari ochiladi, belgi 3D aylanib chrome yuzada paydo bo'ladi, keyin wordmark mask'dan ko'tariladi — oxirgi so'z brend rangida porlaydi, tagline keng tracking bilan yig'iladi.",
+    "tags": [
+      "logo",
+      "reveal",
+      "chrome",
+      "brand",
+      "intro"
+    ],
+    "formats": [
+      "16:9",
+      "9:16",
+      "1:1",
+      "4:5"
+    ],
+    "defaultDurationSec": 7,
+    "minDurationSec": 4,
+    "maxDurationSec": 24,
+    "scenes": [
+      {
+        "id": "logo-dynamic-1",
+        "label": "1-sahna — belgi",
+        "defaultSec": 2.6
+      },
+      {
+        "id": "logo-dynamic-2",
+        "label": "2-sahna — wordmark",
+        "defaultSec": 4.4
+      }
+    ],
+    "fields": [
+      {
+        "key": "brand",
+        "label": "Wordmark (oxirgi so'z rangli)",
+        "type": "text",
+        "role": "display",
+        "maxLength": 16,
+        "required": true
+      },
+      {
+        "key": "tagline",
+        "label": "Tagline",
+        "type": "text",
+        "role": "caption",
+        "maxLength": 32,
+        "required": true
+      }
+    ],
+    "demoData": {
+      "brand": "FREUS AI",
+      "tagline": "Create beyond limits"
+    },
+    "stressData": {
+      "brand": "ЎЗБЕК BRAND AI",
+      "tagline": "Eng uzun tagline matni shu yerda"
+    },
+    "thumbnailFrame": 120,
+    "theme": {
+      "primary": "#030305",
+      "secondary": "#111318",
+      "accent": "#2F6BFF"
+    },
+    "renderCost": "unmeasured",
+    "transitionFrames": 10,
+    "catalog": {
+      "categories": [
+        "logo",
+        "intro-outro",
+        "cinematic",
+        "trending",
+        "new"
+      ],
+      "tier": "free",
+      "version": "1.0.0",
+      "defaultFontId": "montserrat",
+      "presets": [
+        "3D belgi aylanishi",
+        "Chrome wordmark",
+        "Yorug'lik yoylari",
+        "Tracking tagline"
+      ]
+    },
+    "media": {
+      "poster": "/previews/logo-dynamic.webp",
+      "preview": null,
+      "hd": null
+    }
+  },
+  {
+    "id": "ai-intro",
+    "name": "AI Technology Intro",
+    "category": "Texnologiya",
+    "description": "Porlovchi shar ustida wordmark harflari blur'dan chiqadi, 000→100 loader sanaydi, UI kartochkalar 3D orbitada aylanadi. Keyin osmon fonida sarlavha va pastda ulkan gradient wordmark.",
+    "tags": [
+      "ai",
+      "intro",
+      "3d",
+      "loader",
+      "wordmark"
+    ],
+    "formats": [
+      "16:9",
+      "9:16",
+      "1:1",
+      "4:5"
+    ],
+    "defaultDurationSec": 14.1,
+    "minDurationSec": 5,
+    "maxDurationSec": 24,
+    "scenes": [
+      {
+        "id": "ai-intro-1",
+        "label": "1-sahna — wordmark + loader",
+        "defaultSec": 3.6
+      },
+      {
+        "id": "ai-intro-2",
+        "label": "2-sahna — sarlavha",
+        "defaultSec": 6.9
+      },
+      {
+        "id": "ai-intro-3",
+        "label": "3-sahna — wordmark final",
+        "defaultSec": 3.6
+      }
+    ],
+    "fields": [
+      {
+        "key": "brand",
+        "label": "Brend nomi",
+        "type": "text",
+        "role": "display",
+        "maxLength": 14,
+        "required": true
+      },
+      {
+        "key": "kicker",
+        "label": "Yuqori yozuv",
+        "type": "text",
+        "role": "caption",
+        "maxLength": 32,
+        "required": true
+      },
+      {
+        "key": "title",
+        "label": "Sarlavha",
+        "type": "text",
+        "role": "heading",
+        "maxLength": 40,
+        "required": true
+      },
+      {
+        "key": "subtitle",
+        "label": "Tavsif",
+        "type": "text",
+        "role": "body",
+        "maxLength": 90,
+        "required": true
+      },
+      {
+        "key": "cta",
+        "label": "Chaqiruv",
+        "type": "text",
+        "role": "body",
+        "maxLength": 22,
+        "required": true
+      }
+    ],
+    "demoData": {
+      "brand": "Novara",
+      "kicker": "Sun'iy intellekt platformasi",
+      "title": "Gʻoyadan videogacha bir daqiqada",
+      "subtitle": "Matnni yozing — AI sahnalarni rejalashtiradi, siz esa har bir detalni boshqarasiz.",
+      "cta": "Bepul sinab ko'rish"
+    },
+    "stressData": {
+      "brand": "Ўзбекистон AI",
+      "kicker": "Eng uzun yuqori yozuv matni shu",
+      "title": "Oʻzbekiston uchun eng uzun sarlavha",
+      "subtitle": "Uzoq tavsif: har bir so'z o'qiladi, hech narsa kesilmaydi va xavfsiz hududdan tashqariga",
+      "cta": "Hoziroq bepul boshlang"
+    },
+    "thumbnailFrame": 70,
+    "theme": {
+      "primary": "#050B22",
+      "secondary": "#2F6FD6",
+      "accent": "#7FD3FF"
+    },
+    "renderCost": "unmeasured",
+    "transitionFrames": 10,
+    "catalog": {
+      "categories": [
+        "trending",
+        "tech",
+        "logo",
+        "intro-outro",
+        "3d",
+        "cinematic",
+        "new"
+      ],
+      "tier": "premium",
+      "version": "1.0.0",
+      "defaultFontId": "manrope",
+      "presets": [
+        "Harfma-harf blur",
+        "3D orbit kartochkalar",
+        "000→100 loader",
+        "Gradient wordmark"
+      ]
+    },
+    "media": {
+      "poster": "/previews/ai-intro.webp",
+      "preview": null,
+      "hd": null
+    }
+  },
+  {
+    "id": "web-showcase",
+    "name": "Website Showcase",
+    "category": "Mahsulot",
+    "description": "Studiya fonida noutbuk mockup'i: loader bilan ochiladi, sayt hero bo'limi blur'dan chiqadi, sahifa silliq scroll bo'ladi va footer'dagi ulkan gradient wordmark bilan yakunlanadi.",
+    "tags": [
+      "website",
+      "laptop",
+      "mockup",
+      "scroll",
+      "saas"
+    ],
+    "formats": [
+      "16:9",
+      "1:1"
+    ],
+    "defaultDurationSec": 12.8,
+    "minDurationSec": 5,
+    "maxDurationSec": 24,
+    "scenes": [
+      {
+        "id": "web-showcase-1",
+        "label": "1-sahna — loader",
+        "defaultSec": 3.2
+      },
+      {
+        "id": "web-showcase-2",
+        "label": "2-sahna — hero + scroll",
+        "defaultSec": 6
+      },
+      {
+        "id": "web-showcase-3",
+        "label": "3-sahna — footer",
+        "defaultSec": 3.6
+      }
+    ],
+    "fields": [
+      {
+        "key": "brand",
+        "label": "Brend nomi",
+        "type": "text",
+        "role": "display",
+        "maxLength": 12,
+        "required": true
+      },
+      {
+        "key": "title",
+        "label": "Hero sarlavha",
+        "type": "text",
+        "role": "heading",
+        "maxLength": 44,
+        "required": true
+      },
+      {
+        "key": "subtitle",
+        "label": "Hero matni",
+        "type": "text",
+        "role": "body",
+        "maxLength": 80,
+        "required": true
+      },
+      {
+        "key": "cta",
+        "label": "Tugma",
+        "type": "text",
+        "role": "body",
+        "maxLength": 20,
+        "required": true
+      },
+      {
+        "key": "closing",
+        "label": "Yakuniy sarlavha",
+        "type": "text",
+        "role": "heading",
+        "maxLength": 36,
+        "required": true
+      }
+    ],
+    "demoData": {
+      "brand": "Wellio",
+      "title": "Tanangizni his qiling. Fikringiz tiniq.",
+      "subtitle": "Shaxsiy sogʻlomlik rejasi — har kuni kichik, lekin aniq qadamlar.",
+      "cta": "Boshlash",
+      "closing": "Bugun birinchi qadam"
+    },
+    "stressData": {
+      "brand": "Ўзбек Web",
+      "title": "Oʻzbekiston uchun eng uzun hero sarlavha",
+      "subtitle": "Uzoq hero matni: har bir so'z o'qiladi va ekran chegarasidan hech qachon",
+      "cta": "Hoziroq boshlash",
+      "closing": "Eng uzun yakuniy sarlavha matni"
+    },
+    "thumbnailFrame": 150,
+    "theme": {
+      "primary": "#0A1430",
+      "secondary": "#E9EEF8",
+      "accent": "#5AA9FF"
+    },
+    "renderCost": "unmeasured",
+    "transitionFrames": 10,
+    "catalog": {
+      "categories": [
+        "trending",
+        "product",
+        "business",
+        "tech",
+        "3d",
+        "new"
+      ],
+      "tier": "premium",
+      "version": "1.0.0",
+      "defaultFontId": "inter",
+      "presets": [
+        "Noutbuk mockup",
+        "Silliq scroll",
+        "Blur reveal",
+        "Footer wordmark"
+      ]
+    },
+    "media": {
+      "poster": "/previews/web-showcase.webp",
+      "preview": null,
+      "hd": null
+    }
+  },
+  {
+    "id": "cinematic-luxury",
+    "name": "Cinematic Luxury",
+    "category": "Kino sarlavha",
+    "description": "Letterbox chiziqlari ochiladi, oltin chang zarralari suzadi, sarlavha keng tracking'dan yig'ilib keladi va ustidan yorug'lik o'tadi. Premyera, trailer va premium brendlar uchun.",
+    "tags": [
+      "cinematic",
+      "trailer",
+      "gold",
+      "luxury",
+      "title"
+    ],
+    "formats": [
+      "16:9",
+      "9:16",
+      "1:1",
+      "4:5"
+    ],
+    "defaultDurationSec": 11.6,
+    "minDurationSec": 5,
+    "maxDurationSec": 24,
+    "scenes": [
+      {
+        "id": "cinematic-luxury-1",
+        "label": "1-sahna — sarlavha",
+        "defaultSec": 4
+      },
+      {
+        "id": "cinematic-luxury-2",
+        "label": "2-sahna — tagline",
+        "defaultSec": 4
+      },
+      {
+        "id": "cinematic-luxury-3",
+        "label": "3-sahna — premyera",
+        "defaultSec": 3.6
+      }
+    ],
+    "fields": [
+      {
+        "key": "kicker",
+        "label": "Yuqori yozuv",
+        "type": "text",
+        "role": "caption",
+        "maxLength": 30,
+        "required": true
+      },
+      {
+        "key": "title",
+        "label": "Sarlavha",
+        "type": "text",
+        "role": "display",
+        "maxLength": 26,
+        "required": true
+      },
+      {
+        "key": "tagline",
+        "label": "Tagline",
+        "type": "text",
+        "role": "heading",
+        "maxLength": 64,
+        "required": true
+      },
+      {
+        "key": "credit",
+        "label": "Premyera / sana",
+        "type": "text",
+        "role": "caption",
+        "maxLength": 32,
+        "required": true
+      }
+    ],
+    "demoData": {
+      "kicker": "FREUS Studio taqdim etadi",
+      "title": "Oltin Soat",
+      "tagline": "Har bir lahza — abadiyatning bir boʻlagi.",
+      "credit": "Premyera · 2027"
+    },
+    "stressData": {
+      "kicker": "Eng uzun yuqori yozuv matni",
+      "title": "Ўзбекистон: Олтин Соат",
+      "tagline": "Uzoq tagline: har bir so'z o'qiladi, oltin nur ostida hech",
+      "credit": "Premyera · 2027-yil, Toshkent"
+    },
+    "thumbnailFrame": 70,
+    "theme": {
+      "primary": "#0A0806",
+      "secondary": "#2A1E12",
+      "accent": "#D9B26B"
+    },
+    "renderCost": "unmeasured",
+    "transitionFrames": 10,
+    "catalog": {
+      "categories": [
+        "cinematic",
+        "typography",
+        "intro-outro",
+        "premium",
+        "new"
+      ],
+      "tier": "premium",
+      "version": "1.0.0",
+      "defaultFontId": "manrope",
+      "presets": [
+        "Letterbox",
+        "Tracking reveal",
+        "Oltin light sweep",
+        "Chang zarralari"
+      ]
+    },
+    "media": {
+      "poster": "/previews/cinematic-luxury.webp",
+      "preview": null,
+      "hd": null
+    }
+  },
+  {
+    "id": "glass-type",
+    "name": "Glass Typography",
+    "category": "Tipografiya",
+    "description": "Yorqin gradient dog'lar ustida muzdek shisha panel 3D burchakdan suzib keladi, ustidan yorug'lik o'tadi, matn blur'dan tiniqlashadi.",
+    "tags": [
+      "glass",
+      "glassmorphism",
+      "gradient",
+      "typography"
+    ],
+    "formats": [
+      "16:9",
+      "9:16",
+      "1:1",
+      "4:5"
+    ],
+    "defaultDurationSec": 11,
+    "minDurationSec": 5,
+    "maxDurationSec": 24,
+    "scenes": [
+      {
+        "id": "glass-type-1",
+        "label": "1-sahna — sarlavha",
+        "defaultSec": 3.6
+      },
+      {
+        "id": "glass-type-2",
+        "label": "2-sahna — tavsif",
+        "defaultSec": 4
+      },
+      {
+        "id": "glass-type-3",
+        "label": "3-sahna — chaqiruv",
+        "defaultSec": 3.4
+      }
+    ],
+    "fields": [
+      {
+        "key": "kicker",
+        "label": "Yuqori yozuv",
+        "type": "text",
+        "role": "caption",
+        "maxLength": 30,
+        "required": true
+      },
+      {
+        "key": "title",
+        "label": "Sarlavha",
+        "type": "text",
+        "role": "display",
+        "maxLength": 32,
+        "required": true
+      },
+      {
+        "key": "subtitle",
+        "label": "Tavsif",
+        "type": "text",
+        "role": "heading",
+        "maxLength": 70,
+        "required": true
+      },
+      {
+        "key": "cta",
+        "label": "Chaqiruv",
+        "type": "text",
+        "role": "body",
+        "maxLength": 22,
+        "required": true
+      }
+    ],
+    "demoData": {
+      "kicker": "Yangi kolleksiya",
+      "title": "Shaffof gʻoyalar",
+      "subtitle": "Dizayn — bu koʻrinmas narsani koʻrinadigan qilish.",
+      "cta": "Kolleksiyani ko'rish"
+    },
+    "stressData": {
+      "kicker": "Eng uzun yuqori yozuv matni",
+      "title": "Ўзбекистон: шаффоф гʻоялар",
+      "subtitle": "Uzoq tavsif: shisha panel ichida har bir so'z o'qiladi va kesilmaydi.",
+      "cta": "Hoziroq ko'rib chiqing"
+    },
+    "thumbnailFrame": 60,
+    "theme": {
+      "primary": "#0D0B1E",
+      "secondary": "#2F5BFF",
+      "accent": "#FF4FA3"
+    },
+    "renderCost": "unmeasured",
+    "transitionFrames": 12,
+    "catalog": {
+      "categories": [
+        "trending",
+        "typography",
+        "cinematic",
+        "new"
+      ],
+      "tier": "free",
+      "version": "1.0.0",
+      "defaultFontId": "onest",
+      "presets": [
+        "Glassmorphism",
+        "3D panel kirishi",
+        "Light sweep",
+        "Gradient dog'lar"
+      ]
+    },
+    "media": {
+      "poster": "/previews/glass-type.webp",
+      "preview": null,
+      "hd": null
+    }
+  },
+  {
+    "id": "liquid-motion",
+    "name": "Liquid Motion",
+    "category": "Promo",
+    "description": "Suyuq gradient shakllar bir-biriga quyilib, cho'zilib harakatlanadi (gooey effekt). Markazdagi matn tinch qoladi — moda, musiqa va lifestyle brendlari uchun.",
+    "tags": [
+      "liquid",
+      "blob",
+      "gooey",
+      "gradient",
+      "fashion"
+    ],
+    "formats": [
+      "16:9",
+      "9:16",
+      "1:1",
+      "4:5"
+    ],
+    "defaultDurationSec": 11.5,
+    "minDurationSec": 5,
+    "maxDurationSec": 24,
+    "scenes": [
+      {
+        "id": "liquid-motion-1",
+        "label": "1-sahna — sarlavha",
+        "defaultSec": 3.6
+      },
+      {
+        "id": "liquid-motion-2",
+        "label": "2-sahna — tavsif",
+        "defaultSec": 4.5
+      },
+      {
+        "id": "liquid-motion-3",
+        "label": "3-sahna — chaqiruv",
+        "defaultSec": 3.4
+      }
+    ],
+    "fields": [
+      {
+        "key": "title",
+        "label": "Sarlavha",
+        "type": "text",
+        "role": "display",
+        "maxLength": 28,
+        "required": true
+      },
+      {
+        "key": "kicker",
+        "label": "Yuqori yozuv",
+        "type": "text",
+        "role": "caption",
+        "maxLength": 30,
+        "required": true
+      },
+      {
+        "key": "subtitle",
+        "label": "Tavsif",
+        "type": "text",
+        "role": "heading",
+        "maxLength": 64,
+        "required": true
+      },
+      {
+        "key": "cta",
+        "label": "Chaqiruv",
+        "type": "text",
+        "role": "body",
+        "maxLength": 22,
+        "required": true
+      }
+    ],
+    "demoData": {
+      "title": "Oqim bilan",
+      "kicker": "Yozgi kolleksiya · 2027",
+      "subtitle": "Rang, shakl va harakat — bir nafasda.",
+      "cta": "Kolleksiya"
+    },
+    "stressData": {
+      "title": "Ўзбекистон оқими",
+      "kicker": "Eng uzun yuqori yozuv matni",
+      "subtitle": "Uzoq tavsif: suyuq shakllar orasida har bir so'z aniq o'qiladi.",
+      "cta": "Hoziroq ko'rib chiqing"
+    },
+    "thumbnailFrame": 60,
+    "theme": {
+      "primary": "#0B0614",
+      "secondary": "#6B4BFF",
+      "accent": "#FF5C8A"
+    },
+    "renderCost": "unmeasured",
+    "transitionFrames": 10,
+    "catalog": {
+      "categories": [
+        "trending",
+        "social",
+        "3d",
+        "new"
+      ],
+      "tier": "free",
+      "version": "1.0.0",
+      "defaultFontId": "unbounded",
+      "presets": [
+        "Gooey blob",
+        "Shakl morf",
+        "Mask reveal",
+        "Pill CTA"
+      ]
+    },
+    "media": {
+      "poster": "/previews/liquid-motion.webp",
+      "preview": null,
+      "hd": null
+    }
+  },
+  {
+    "id": "product-3d",
+    "name": "3D Product Showcase",
+    "category": "Mahsulot",
+    "description": "Haqiqiy 3D qadoq projektor nuri ostida aylanadi, polda soya va perspektiv chiziqlar. Yonida kolleksiya, nom, xususiyat va narx paydo bo'ladi.",
+    "tags": [
+      "3d",
+      "product",
+      "packaging",
+      "ecommerce",
+      "ad"
+    ],
+    "formats": [
+      "16:9",
+      "9:16",
+      "1:1",
+      "4:5"
+    ],
+    "defaultDurationSec": 11,
+    "minDurationSec": 5,
+    "maxDurationSec": 24,
+    "scenes": [
+      {
+        "id": "product-3d-1",
+        "label": "1-sahna — mahsulot",
+        "defaultSec": 3.8
+      },
+      {
+        "id": "product-3d-2",
+        "label": "2-sahna — xususiyat",
+        "defaultSec": 3.8
+      },
+      {
+        "id": "product-3d-3",
+        "label": "3-sahna — narx",
+        "defaultSec": 3.4
+      }
+    ],
+    "fields": [
+      {
+        "key": "brand",
+        "label": "Qadoqdagi brend",
+        "type": "text",
+        "role": "caption",
+        "maxLength": 12,
+        "required": true
+      },
+      {
+        "key": "collection",
+        "label": "Kolleksiya",
+        "type": "text",
+        "role": "caption",
+        "maxLength": 28,
+        "required": true
+      },
+      {
+        "key": "title",
+        "label": "Mahsulot nomi",
+        "type": "text",
+        "role": "heading",
+        "maxLength": 30,
+        "required": true
+      },
+      {
+        "key": "feature",
+        "label": "Asosiy xususiyat",
+        "type": "text",
+        "role": "heading",
+        "maxLength": 60,
+        "required": true
+      },
+      {
+        "key": "price",
+        "label": "Narx",
+        "type": "text",
+        "role": "heading",
+        "maxLength": 18,
+        "required": true
+      },
+      {
+        "key": "cta",
+        "label": "Chaqiruv",
+        "type": "text",
+        "role": "body",
+        "maxLength": 20,
+        "required": true
+      }
+    ],
+    "demoData": {
+      "brand": "AURO",
+      "collection": "Limited edition",
+      "title": "Auro Cold Brew",
+      "feature": "12 soat sovuq damlangan, shakarsiz.",
+      "price": "39 000 soʻm",
+      "cta": "Buyurtma berish"
+    },
+    "stressData": {
+      "brand": "ЎЗБЕК",
+      "collection": "Eng uzun kolleksiya nomi",
+      "title": "Ўзбек мевали ичимлик Pro",
+      "feature": "Uzoq xususiyat: 3D qadoq yonida bu matn ham to'liq o'qiladi.",
+      "price": "1 299 000 soʻm",
+      "cta": "Hoziroq buyurtma"
+    },
+    "thumbnailFrame": 60,
+    "theme": {
+      "primary": "#0A0C12",
+      "secondary": "#24324F",
+      "accent": "#FF7A2F"
+    },
+    "renderCost": "unmeasured",
+    "transitionFrames": 10,
+    "catalog": {
+      "categories": [
+        "product",
+        "3d",
+        "popular",
+        "new"
+      ],
+      "tier": "premium",
+      "version": "1.0.0",
+      "defaultFontId": "montserrat",
+      "presets": [
+        "CSS 3D qadoq",
+        "Spotlight",
+        "Perspektiv pol",
+        "Mask reveal"
+      ]
+    },
+    "media": {
+      "poster": "/previews/product-3d.webp",
+      "preview": null,
+      "hd": null
+    }
+  },
+  {
+    "id": "neon-tech",
+    "name": "Neon Technology",
+    "category": "Texnologiya",
+    "description": "Perspektiv neon pol oldinga oqadi, ufq porlaydi, neon ramka chizilib chiqadi va sarlavha glitch bilan paydo bo'ladi. Gaming, tech launch va kiber mavzular uchun.",
+    "tags": [
+      "neon",
+      "synthwave",
+      "glitch",
+      "tech",
+      "gaming"
+    ],
+    "formats": [
+      "16:9",
+      "9:16",
+      "1:1",
+      "4:5"
+    ],
+    "defaultDurationSec": 11,
+    "minDurationSec": 5,
+    "maxDurationSec": 24,
+    "scenes": [
+      {
+        "id": "neon-tech-1",
+        "label": "1-sahna — sarlavha",
+        "defaultSec": 3.6
+      },
+      {
+        "id": "neon-tech-2",
+        "label": "2-sahna — tavsif",
+        "defaultSec": 4
+      },
+      {
+        "id": "neon-tech-3",
+        "label": "3-sahna — chaqiruv",
+        "defaultSec": 3.4
+      }
+    ],
+    "fields": [
+      {
+        "key": "kicker",
+        "label": "Tizim yozuvi",
+        "type": "text",
+        "role": "caption",
+        "maxLength": 28,
+        "required": true
+      },
+      {
+        "key": "title",
+        "label": "Sarlavha",
+        "type": "text",
+        "role": "display",
+        "maxLength": 24,
+        "required": true
+      },
+      {
+        "key": "subtitle",
+        "label": "Tavsif",
+        "type": "text",
+        "role": "body",
+        "maxLength": 80,
+        "required": true
+      },
+      {
+        "key": "cta",
+        "label": "Chaqiruv",
+        "type": "text",
+        "role": "body",
+        "maxLength": 20,
+        "required": true
+      }
+    ],
+    "demoData": {
+      "kicker": "> tizim ishga tushdi",
+      "title": "NEON PULSE",
+      "subtitle": "Kelajak tezligida ishlaydigan avlod platformasi bilan tanishing.",
+      "cta": "Kirish"
+    },
+    "stressData": {
+      "kicker": "> eng uzun tizim yozuvi",
+      "title": "ЎЗБЕК НЕОН ПУЛЬС",
+      "subtitle": "Uzoq tavsif: neon ramka ichida har bir so'z aniq va to'liq o'qiladi.",
+      "cta": "Hoziroq kirish"
+    },
+    "thumbnailFrame": 60,
+    "theme": {
+      "primary": "#05030D",
+      "secondary": "#FF2BD6",
+      "accent": "#22E5FF"
+    },
+    "renderCost": "unmeasured",
+    "transitionFrames": 12,
+    "catalog": {
+      "categories": [
+        "tech",
+        "trending",
+        "intro-outro",
+        "new"
+      ],
+      "tier": "free",
+      "version": "1.0.0",
+      "defaultFontId": "unbounded",
+      "presets": [
+        "Synthwave pol",
+        "Neon stroke",
+        "Glitch reveal",
+        "Scanlines"
+      ]
+    },
+    "media": {
+      "poster": "/previews/neon-tech.webp",
+      "preview": null,
+      "hd": null
+    }
+  },
+  {
+    "id": "editorial",
+    "name": "Modern Editorial",
+    "category": "Tipografiya",
+    "description": "Jurnal sahifasi kabi: masthead chizig'i chiziladi, rangli bloklar wipe bilan ochiladi, katta sarlavha qatorma-qator mask'dan chiqadi. Brend hikoyasi va maqolalar uchun.",
+    "tags": [
+      "editorial",
+      "magazine",
+      "grid",
+      "typography",
+      "story"
+    ],
+    "formats": [
+      "16:9",
+      "9:16",
+      "1:1",
+      "4:5"
+    ],
+    "defaultDurationSec": 12.9,
+    "minDurationSec": 5,
+    "maxDurationSec": 24,
+    "scenes": [
+      {
+        "id": "editorial-1",
+        "label": "1-sahna — sarlavha",
+        "defaultSec": 3.8
+      },
+      {
+        "id": "editorial-2",
+        "label": "2-sahna — matn",
+        "defaultSec": 5.7
+      },
+      {
+        "id": "editorial-3",
+        "label": "3-sahna — chaqiruv",
+        "defaultSec": 3.4
+      }
+    ],
+    "fields": [
+      {
+        "key": "issue",
+        "label": "Nashr belgisi",
+        "type": "text",
+        "role": "caption",
+        "maxLength": 24,
+        "required": true
+      },
+      {
+        "key": "kicker",
+        "label": "Ruknn nomi",
+        "type": "text",
+        "role": "caption",
+        "maxLength": 26,
+        "required": true
+      },
+      {
+        "key": "title",
+        "label": "Sarlavha",
+        "type": "text",
+        "role": "display",
+        "maxLength": 34,
+        "required": true
+      },
+      {
+        "key": "body",
+        "label": "Matn",
+        "type": "text",
+        "role": "body",
+        "maxLength": 96,
+        "required": true
+      },
+      {
+        "key": "byline",
+        "label": "Muallif",
+        "type": "text",
+        "role": "caption",
+        "maxLength": 30,
+        "required": true
+      },
+      {
+        "key": "cta",
+        "label": "Chaqiruv",
+        "type": "text",
+        "role": "body",
+        "maxLength": 20,
+        "required": true
+      }
+    ],
+    "demoData": {
+      "issue": "FREUS Journal",
+      "kicker": "Dizayn · Intervyu",
+      "title": "Oddiylik — eng qiyin san'at",
+      "body": "Yaxshi dizayn koʻzga tashlanmaydi. U ishlaydi, tushunarli boʻladi va qadri oshib boradi.",
+      "byline": "Muallif: Dilnoza Karimova",
+      "cta": "Maqolani o'qish"
+    },
+    "stressData": {
+      "issue": "Eng uzun nashr belgisi",
+      "kicker": "Eng uzun rukn nomi matni",
+      "title": "Ўзбекистон: оддийлик — энг қийин",
+      "body": "Uzoq matn: jurnal ustunida har bir so'z o'qiladi, qatorlar kesilmaydi va xavfsiz hududdan",
+      "byline": "Muallif: Eng uzun ism familiya",
+      "cta": "Maqolani o'qing"
+    },
+    "thumbnailFrame": 60,
+    "theme": {
+      "primary": "#F2EEE6",
+      "secondary": "#1F3A5F",
+      "accent": "#C8553D"
+    },
+    "renderCost": "unmeasured",
+    "transitionFrames": 12,
+    "catalog": {
+      "categories": [
+        "typography",
+        "business",
+        "cinematic",
+        "new"
+      ],
+      "tier": "free",
+      "version": "1.0.0",
+      "defaultFontId": "onest",
+      "presets": [
+        "Masthead",
+        "Wipe bloklar",
+        "Qatorma-qator mask",
+        "Ustun grid"
+      ]
+    },
+    "media": {
+      "poster": "/previews/editorial.webp",
+      "preview": null,
+      "hd": null
+    }
+  },
+  {
+    "id": "geo-abstract",
+    "name": "Abstract Geometry",
+    "category": "Korporativ",
+    "description": "Bauhaus ruhidagi grid: doira, uchburchak, chorak va halqalar diagonal to'lqin bilan aylanib joyiga tushadi, yonidagi panelda aniq tipografiya.",
+    "tags": [
+      "geometry",
+      "bauhaus",
+      "grid",
+      "shapes",
+      "brand"
+    ],
+    "formats": [
+      "16:9",
+      "9:16",
+      "1:1",
+      "4:5"
+    ],
+    "defaultDurationSec": 11,
+    "minDurationSec": 5,
+    "maxDurationSec": 24,
+    "scenes": [
+      {
+        "id": "geo-abstract-1",
+        "label": "1-sahna — sarlavha",
+        "defaultSec": 3.6
+      },
+      {
+        "id": "geo-abstract-2",
+        "label": "2-sahna — tavsif",
+        "defaultSec": 4
+      },
+      {
+        "id": "geo-abstract-3",
+        "label": "3-sahna — chaqiruv",
+        "defaultSec": 3.4
+      }
+    ],
+    "fields": [
+      {
+        "key": "kicker",
+        "label": "Yuqori yozuv",
+        "type": "text",
+        "role": "caption",
+        "maxLength": 26,
+        "required": true
+      },
+      {
+        "key": "title",
+        "label": "Sarlavha",
+        "type": "text",
+        "role": "heading",
+        "maxLength": 34,
+        "required": true
+      },
+      {
+        "key": "subtitle",
+        "label": "Tavsif",
+        "type": "text",
+        "role": "body",
+        "maxLength": 84,
+        "required": true
+      },
+      {
+        "key": "cta",
+        "label": "Chaqiruv",
+        "type": "text",
+        "role": "body",
+        "maxLength": 20,
+        "required": true
+      }
+    ],
+    "demoData": {
+      "kicker": "Brend tizimi",
+      "title": "Shakl — bu xabar",
+      "subtitle": "Aniq geometriya brendingizni har qanday ekranda tanilarli qiladi.",
+      "cta": "Batafsil"
+    },
+    "stressData": {
+      "kicker": "Eng uzun yuqori yozuv",
+      "title": "Ўзбекистон: шакл — бу хабар",
+      "subtitle": "Uzoq tavsif: panel ichida har bir so'z o'qiladi va geometriya bilan to'qnashmaydi.",
+      "cta": "Batafsil ko'rish"
+    },
+    "thumbnailFrame": 60,
+    "theme": {
+      "primary": "#14161C",
+      "secondary": "#2D5BFF",
+      "accent": "#FFB020"
+    },
+    "renderCost": "unmeasured",
+    "transitionFrames": 12,
+    "catalog": {
+      "categories": [
+        "business",
+        "logo",
+        "3d",
+        "new"
+      ],
+      "tier": "free",
+      "version": "1.0.0",
+      "defaultFontId": "montserrat",
+      "presets": [
+        "Bauhaus grid",
+        "Diagonal stagger",
+        "Aylanma kirish",
+        "Panel slide"
+      ]
+    },
+    "media": {
+      "poster": "/previews/geo-abstract.webp",
+      "preview": null,
+      "hd": null
+    }
+  },
+  {
+    "id": "bold-type",
+    "name": "Bold Typography",
+    "category": "Tipografiya",
+    "description": "Har sahnada bitta ulkan so'z: zarb bilan kirib keladi, orqasida kontur aks-sadolari suzadi, fon rangi sahnadan-sahnaga keskin almashadi. Reels va reklama uchun.",
+    "tags": [
+      "bold",
+      "typography",
+      "punch",
+      "reels",
+      "kinetic"
+    ],
+    "formats": [
+      "16:9",
+      "9:16",
+      "1:1",
+      "4:5"
+    ],
+    "defaultDurationSec": 8,
+    "minDurationSec": 4,
+    "maxDurationSec": 24,
+    "scenes": [
+      {
+        "id": "bold-type-1",
+        "label": "1-sahna — 1-so'z",
+        "defaultSec": 2
+      },
+      {
+        "id": "bold-type-2",
+        "label": "2-sahna — 2-so'z",
+        "defaultSec": 3
+      },
+      {
+        "id": "bold-type-3",
+        "label": "3-sahna — 3-so'z + CTA",
+        "defaultSec": 3
+      }
+    ],
+    "fields": [
+      {
+        "key": "word1",
+        "label": "1-so'z",
+        "type": "text",
+        "role": "display",
+        "maxLength": 12,
+        "required": true
+      },
+      {
+        "key": "word2",
+        "label": "2-so'z",
+        "type": "text",
+        "role": "display",
+        "maxLength": 12,
+        "required": true
+      },
+      {
+        "key": "tagline",
+        "label": "Izoh",
+        "type": "text",
+        "role": "body",
+        "maxLength": 48,
+        "required": true
+      },
+      {
+        "key": "word3",
+        "label": "3-so'z",
+        "type": "text",
+        "role": "display",
+        "maxLength": 12,
+        "required": true
+      },
+      {
+        "key": "cta",
+        "label": "Chaqiruv",
+        "type": "text",
+        "role": "body",
+        "maxLength": 20,
+        "required": true
+      }
+    ],
+    "demoData": {
+      "word1": "KATTA",
+      "word2": "JASUR",
+      "tagline": "Shunchaki koʻrinmang — esda qoling.",
+      "word3": "SEN",
+      "cta": "Boshlash"
+    },
+    "stressData": {
+      "word1": "ЎЗБЕКИСТОН",
+      "word2": "МУСТАҚИЛЛИК",
+      "tagline": "Uzoq izoh: katta so'z ostida ham to'liq",
+      "word3": "ҒАЛАБАЛАР",
+      "cta": "Hoziroq boshlash"
+    },
+    "thumbnailFrame": 40,
+    "theme": {
+      "primary": "#0A0A0A",
+      "secondary": "#2445FF",
+      "accent": "#FFE14D"
+    },
+    "renderCost": "unmeasured",
+    "transitionFrames": 12,
+    "catalog": {
+      "categories": [
+        "typography",
+        "social",
+        "trending",
+        "new"
+      ],
+      "tier": "free",
+      "version": "1.0.0",
+      "defaultFontId": "unbounded",
+      "presets": [
+        "Punch-in",
+        "Kontur aks-sado",
+        "Rang almashinuvi",
+        "Bitta so'z — bitta sahna"
+      ]
+    },
+    "media": {
+      "poster": "/previews/bold-type.webp",
+      "preview": null,
+      "hd": null
+    }
+  },
+  {
+    "id": "hud-interface",
+    "name": "Futuristic Interface",
+    "category": "Texnologiya",
+    "description": "Aylanuvchi konsentrik halqalar, radar sweep, telemetriya raqamlari va burchak qavslari ichida sarlavha terilib chiqadi. Tech launch, AI va gaming intro uchun.",
+    "tags": [
+      "hud",
+      "interface",
+      "sci-fi",
+      "radar",
+      "tech"
+    ],
+    "formats": [
+      "16:9",
+      "9:16",
+      "1:1",
+      "4:5"
+    ],
+    "defaultDurationSec": 11,
+    "minDurationSec": 5,
+    "maxDurationSec": 24,
+    "scenes": [
+      {
+        "id": "hud-interface-1",
+        "label": "1-sahna — sarlavha",
+        "defaultSec": 3.6
+      },
+      {
+        "id": "hud-interface-2",
+        "label": "2-sahna — tavsif",
+        "defaultSec": 4
+      },
+      {
+        "id": "hud-interface-3",
+        "label": "3-sahna — chaqiruv",
+        "defaultSec": 3.4
+      }
+    ],
+    "fields": [
+      {
+        "key": "status",
+        "label": "Holat yozuvi",
+        "type": "text",
+        "role": "caption",
+        "maxLength": 26,
+        "required": true
+      },
+      {
+        "key": "title",
+        "label": "Sarlavha",
+        "type": "text",
+        "role": "heading",
+        "maxLength": 26,
+        "required": true
+      },
+      {
+        "key": "subtitle",
+        "label": "Tavsif",
+        "type": "text",
+        "role": "body",
+        "maxLength": 76,
+        "required": true
+      },
+      {
+        "key": "cta",
+        "label": "Chaqiruv",
+        "type": "text",
+        "role": "body",
+        "maxLength": 20,
+        "required": true
+      }
+    ],
+    "demoData": {
+      "status": "Tizim faol · v2.7",
+      "title": "ORION AI",
+      "subtitle": "Real vaqtda tahlil, bashorat va qaror qabul qiluvchi yadro.",
+      "cta": "Ishga tushirish"
+    },
+    "stressData": {
+      "status": "Eng uzun holat yozuvi",
+      "title": "ЎЗБЕК ОРИОН AI",
+      "subtitle": "Uzoq tavsif: halqalar orasida har bir so'z aniq o'qiladi va kesilmaydi.",
+      "cta": "Hoziroq ishga"
+    },
+    "thumbnailFrame": 60,
+    "theme": {
+      "primary": "#03080C",
+      "secondary": "#0B2733",
+      "accent": "#3DF5C8"
+    },
+    "renderCost": "unmeasured",
+    "transitionFrames": 10,
+    "catalog": {
+      "categories": [
+        "tech",
+        "intro-outro",
+        "3d",
+        "premium",
+        "new"
+      ],
+      "tier": "premium",
+      "version": "1.0.0",
+      "defaultFontId": "unbounded",
+      "presets": [
+        "Konsentrik halqalar",
+        "Radar sweep",
+        "Typewriter",
+        "Telemetriya"
+      ]
+    },
+    "media": {
+      "poster": "/previews/hud-interface.webp",
+      "preview": null,
+      "hd": null
+    }
+  },
+  {
+    "id": "social-reel",
+    "name": "Social Media Promo",
+    "category": "Social",
+    "description": "Stories uslubidagi progress chiziqlari, sakrovchi stikerlar va so'zma-so'z yonadigan (karaoke) subtitr. Reels, Shorts va TikTok uchun tayyor ritm.",
+    "tags": [
+      "reels",
+      "stories",
+      "tiktok",
+      "captions",
+      "social"
+    ],
+    "formats": [
+      "9:16",
+      "4:5",
+      "1:1",
+      "16:9"
+    ],
+    "defaultDurationSec": 10.4,
+    "minDurationSec": 5,
+    "maxDurationSec": 24,
+    "scenes": [
+      {
+        "id": "social-reel-1",
+        "label": "1-sahna — hook",
+        "defaultSec": 3
+      },
+      {
+        "id": "social-reel-2",
+        "label": "2-sahna — subtitr",
+        "defaultSec": 4.4
+      },
+      {
+        "id": "social-reel-3",
+        "label": "3-sahna — chaqiruv",
+        "defaultSec": 3
+      }
+    ],
+    "fields": [
+      {
+        "key": "handle",
+        "label": "Akkaunt",
+        "type": "text",
+        "role": "caption",
+        "maxLength": 22,
+        "required": true
+      },
+      {
+        "key": "title",
+        "label": "Hook sarlavha",
+        "type": "text",
+        "role": "display",
+        "maxLength": 30,
+        "required": true
+      },
+      {
+        "key": "caption",
+        "label": "Subtitr",
+        "type": "text",
+        "role": "heading",
+        "maxLength": 70,
+        "required": true
+      },
+      {
+        "key": "cta",
+        "label": "Chaqiruv",
+        "type": "text",
+        "role": "body",
+        "maxLength": 22,
+        "required": true
+      }
+    ],
+    "demoData": {
+      "handle": "@freus.ai",
+      "title": "3 soniyada e'tibor",
+      "caption": "Birinchi kadr — eng muhim kadr. Uni kuchli qiling.",
+      "cta": "Obuna bo'ling"
+    },
+    "stressData": {
+      "handle": "@eng.uzun.akkaunt.nomi",
+      "title": "Ўзбекистон: 3 сонияда эътибор",
+      "caption": "Uzoq subtitr: har bir so'z navbat bilan yonadi va hech biri",
+      "cta": "Hoziroq obuna bo'ling"
+    },
+    "thumbnailFrame": 50,
+    "theme": {
+      "primary": "#120A2A",
+      "secondary": "#FF3D7F",
+      "accent": "#FFD23F"
+    },
+    "renderCost": "unmeasured",
+    "transitionFrames": 12,
+    "catalog": {
+      "categories": [
+        "social",
+        "trending",
+        "popular",
+        "new"
+      ],
+      "tier": "free",
+      "version": "1.0.0",
+      "defaultFontId": "rubik",
+      "presets": [
+        "Stories progress",
+        "Karaoke subtitr",
+        "Sakrovchi stikerlar",
+        "Pill CTA"
+      ]
+    },
+    "media": {
+      "poster": "/previews/social-reel.webp",
+      "preview": null,
+      "hd": null
+    }
   }
 ]

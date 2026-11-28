@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Play, X } from "lucide-react";
 import type { FormatId } from "@freus/templates";
 import { VideoPlayer } from "@/components/VideoPlayer";
-import { formatSeconds, thumbnailSrc, totalFramesOf } from "@/lib/templates";
+import { formatSeconds, totalFramesOf } from "@/lib/templates";
 import { t } from "@/lib/i18n";
 import type { TemplateMeta } from "@/lib/types";
 
@@ -53,7 +53,7 @@ export function QaGrid({ templates }: { templates: TemplateMeta[] }) {
               </span>
             </div>
             <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-              {FORMATS.map((format) => {
+              {template.formats.map((format) => {
                 const content = source === "demo" ? template.demoData : template.stressData;
                 const durations = template.scenes.map((scene) => scene.defaultSec);
                 return (
@@ -65,12 +65,9 @@ export function QaGrid({ templates }: { templates: TemplateMeta[] }) {
                       aria-label={`${template.name} ${format} — jonli koʻrish`}
                     >
                       <div style={{ aspectRatio: format === "9:16" ? "9 / 16" : format === "16:9" ? "16 / 9" : format === "1:1" ? "1 / 1" : "4 / 5" }}>
-                        <img
-                          src={thumbnailSrc(template.id, format)}
-                          alt=""
-                          loading="lazy"
-                          className="h-full w-full object-cover"
-                        />
+                        <div className="grid h-full w-full place-items-center bg-black text-[11px] text-faint">
+                          Jonli koʻrish uchun bosing
+                        </div>
                       </div>
                       <span className="absolute inset-0 grid place-items-center bg-black/0 transition group-hover:bg-black/35">
                         <span className="grid h-10 w-10 place-items-center rounded-full bg-white/90 text-black opacity-0 transition group-hover:opacity-100">

@@ -6,10 +6,6 @@ export function formatSlug(format: string): string {
   return format.replace(":", "x");
 }
 
-export function thumbnailSrc(id: string, format: string): string {
-  return `/thumbnails/${id}-${formatSlug(format)}.webp`;
-}
-
 export function sceneFramesOf(durations: number[]): number[] {
   return durations.map((sec) => Math.max(1, Math.round(sec * 30)));
 }
