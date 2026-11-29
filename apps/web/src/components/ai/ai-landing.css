@@ -62,12 +62,20 @@ body.menu-open {
 .section-one {
   position: relative;
   overflow: hidden;
+  overflow: clip; /* clip, not a scroll container: the sticky composer keeps working */
 }
 .ribbon-backdrop {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100dvh;
   z-index: 0;
   pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+.ai-page.chatting .ribbon-backdrop {
+  opacity: 0;
 }
 .ribbon-backdrop .hero-gl {
   position: absolute;
@@ -948,5 +956,249 @@ body.menu-open {
   }
   .section-one .ai-chip.ai-chip-pill {
     height: 32px;
+  }
+}
+
+/* ============================== CHAT ============================== */
+.ai-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.composer-dock {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.usage-line {
+  margin: 10px 0 0;
+  min-height: 1.4em;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 16px;
+  font-size: 12px;
+  color: #6b6b6d;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+.usage-line .hint {
+  color: #ffd400;
+}
+.usage-line .listening {
+  color: #ffd400;
+  animation: ai-pulse 1.4s ease-in-out infinite;
+}
+@keyframes ai-pulse {
+  50% { opacity: 0.45; }
+}
+.mic[data-live="true"],
+.ib-mic[data-live="true"] {
+  color: #ffd400;
+  animation: ai-pulse 1.4s ease-in-out infinite;
+}
+
+.ai-hero[data-mode="chat"] {
+  justify-content: flex-end;
+  align-items: stretch;
+  text-align: left;
+  padding-top: 18px;
+  padding-bottom: 0;
+}
+.thread {
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 12px;
+}
+.thread-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 12px;
+  color: #7d7d7d;
+}
+.thread-top button {
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 999px;
+  padding: 5px 12px !important;
+  font-size: 12px;
+  color: #d4d4d4;
+  transition: background 0.18s ease;
+}
+.thread-top button:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+.thread .msg {
+  gap: 10px;
+}
+.thread .bubble {
+  font-size: 15px;
+  line-height: 1.55;
+  max-width: 82%;
+  font-family: var(--font-inter), "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
+}
+.thread .msg-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 86%;
+  min-width: 0;
+}
+.thread .msg-col .bubble {
+  max-width: 100%;
+}
+.bubble .pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.bubble[data-error="true"] {
+  background: rgba(255, 107, 129, 0.08);
+  border: 1px solid rgba(255, 107, 129, 0.25);
+  color: #ffc2cc;
+}
+.msg-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-left: 4px;
+  font-size: 12px;
+  color: #6b6b6d;
+  font-variant-numeric: tabular-nums;
+}
+.msg-meta button {
+  color: #ffd400 !important;
+  font-weight: 500;
+}
+.msg-meta button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.typing {
+  display: inline-flex;
+  gap: 5px;
+  padding: 4px 0;
+}
+.typing i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #9e9e9e;
+  animation: ai-typing 1s ease-in-out infinite;
+}
+.typing i:nth-child(2) { animation-delay: 0.15s; }
+.typing i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes ai-typing {
+  0%, 100% { opacity: 0.3; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-3px); }
+}
+.ai-hero[data-mode="chat"] .composer-dock {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  padding: 14px 0 calc(16px + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, rgba(12, 12, 12, 0), #0c0c0c 30%);
+}
+.ai-hero[data-mode="chat"] .composer {
+  margin-top: 0;
+}
+
+/* Phones: the input sits at the bottom of the screen, like ChatGPT and Claude. */
+@media (max-width: 680px) {
+  .ai-hero[data-mode="empty"] {
+    justify-content: flex-start;
+    padding-bottom: 0;
+  }
+  .ai-hero[data-mode="empty"] .ai-intro {
+    flex: 1;
+    justify-content: center;
+    padding-bottom: 12px;
+  }
+  .ai-hero .composer-dock {
+    position: sticky;
+    bottom: 0;
+    z-index: 3;
+    padding: 10px 0 calc(12px + env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, rgba(12, 12, 12, 0), #0c0c0c 28%);
+  }
+  .ai-hero .composer {
+    margin-top: 0;
+  }
+  .thread .bubble {
+    font-size: 14.5px;
+  }
+  .thread .msg-col {
+    max-width: 88%;
+  }
+}
+
+.ai-videos-empty {
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: #8b8b8d;
+  font-family: var(--font-inter), "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
+}
+.ai-videos-empty p {
+  margin: 0;
+  font-size: 15px;
+}
+
+/* Thread look: user messages in a soft pill on the right, AI replies as plain text. */
+.thread .msg {
+  align-items: flex-start;
+}
+.thread .avatar.user {
+  display: none;
+}
+.thread .msg.user .bubble {
+  background: #1d1d1f;
+  color: #f2f2f2;
+  border-radius: 18px;
+  padding: 0.6em 1em;
+  max-width: 78%;
+}
+.thread .msg.ai .bubble {
+  background: transparent;
+  color: #ececec;
+  padding: 0.15em 0;
+  border-radius: 0;
+}
+.thread .msg.ai .bubble[data-error="true"] {
+  background: rgba(255, 107, 129, 0.08);
+  padding: 0.6em 0.9em;
+  border-radius: 12px;
+}
+.thread .avatar.ai {
+  margin-top: 2px;
+  width: 26px;
+  height: 26px;
+}
+.thread .msg-meta {
+  padding-left: 0;
+}
+@media (max-width: 680px) {
+  .thread-top span {
+    font-size: 11.5px;
+  }
+  .thread-top button {
+    white-space: nowrap;
+  }
+  .thread .msg.user .bubble {
+    max-width: 88%;
   }
 }

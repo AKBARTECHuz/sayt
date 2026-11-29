@@ -11,6 +11,7 @@ import {
   type ModeId,
 } from "@/lib/studio";
 import type { TemplateMeta } from "@/lib/types";
+import { AI_LIMIT, OFF_TOPIC_REPLY, clientKey, gatewayErrorMessage, takeAiSlot } from "@/lib/ai-limit";
 
 /**
  * AI director: turns a brief into an ordered storyboard of template clips with
@@ -34,24 +35,23 @@ const requestSchema = z.object({
   format: z.enum(["9:16", "16:9", "1:1", "4:5"]),
   durationSec: z.union([z.literal(15), z.literal(30), z.literal(60), z.literal(90)]),
   templateIds: z.array(z.string().max(40)).max(23).optional().default([]),
+  /** "Make it look like this video": the client's chosen reference template. */
+  styleId: z.string().max(40).nullable().optional(),
 });
 
-/* ---------- tiny per-instance rate limit (protects the Gateway budget) ---------- */
-const WINDOW_MS = 10 * 60 * 1000;
-const LIMIT = 8;
-const hits = new Map<string, number[]>();
-
-function limited(key: string): boolean {
-  const now = Date.now();
-  const recent = (hits.get(key) ?? []).filter((at) => now - at < WINDOW_MS);
-  if (recent.length >= LIMIT) {
-    hits.set(key, recent);
-    return true;
-  }
-  recent.push(now);
-  hits.set(key, recent);
-  if (hits.size > 5000) hits.clear();
-  return false;
+/** The reference template first, then the templates closest to it in look. */
+function stylePool(styleId: string, format: string): string[] {
+  const reference = TEMPLATE_META.find((t) => t.id === styleId);
+  if (!reference) return [];
+  const score = (t: TemplateMeta) =>
+    (t.category === reference.category ? 3 : 0) + t.tags.filter((tag) => reference.tags.includes(tag)).length;
+  const close = TEMPLATE_META.filter((t) => t.id !== styleId && t.formats.includes(format as TemplateMeta["formats"][number]))
+    .map((t) => ({ id: t.id, score: score(t) }))
+    .filter((t) => t.score > 0)
+    .sort((x, y) => y.score - x.score)
+    .slice(0, 5)
+    .map((t) => t.id);
+  return [styleId, ...close];
 }
 
 /* ---------- helpers ---------- */
@@ -101,22 +101,25 @@ function systemPrompt(language: keyof typeof LANGUAGE_NAME, clipRange: [number, 
     "   If a field asks for something the brief does not give (price, date, website, handle, speaker), write a short neutral line that still fits the label (for example a call to action) and use no digits in it.",
     "   Pick templates with numeric fields (statistics, discounts, countdowns) or event details only when the brief contains those exact facts; copy numbers exactly.",
     "5. Use the brand name exactly as given for brand / company / app name fields.",
-    "6. Story structure: a strong opening (hook or brand), then value, benefits or proof, and a clear call to action at the end. Do not repeat the same template unless the catalog is too small.",
+    "6. Story structure: a strong opening (hook or brand), then value, benefits or proof, and a clear call to action at the end. Do not repeat the same template unless the catalog is too small or the client chose a look-and-feel reference.",
     `7. The video is about ${duration} seconds: use between ${clipRange[0]} and ${clipRange[1]} clips.`,
     "8. 'purpose': one short line in Uzbek about the clip's role, e.g. “Kirish: brendni tanishtirish”.",
     "9. 'title': a short project title in Uzbek.",
     "10. For each clip, fill every field of that template using the exact field keys. Values are strings (write numbers as digits).",
+    "11. Scope: only briefs for a video (an ad, product, brand, logo, event, social post, presentation and similar). If the brief is not a request for a video — for example a general question, homework, code, or anything unrelated — set onTopic to false and return an empty clips array.",
   ].join("\n");
 }
 
 function outputSchema(ids: string[]) {
   return jsonSchema<{
+    onTopic: boolean;
     title: string;
     clips: { templateId: string; purpose: string; fields: { key: string; value: string }[] }[];
   }>({
     type: "object",
     additionalProperties: false,
     properties: {
+      onTopic: { type: "boolean" },
       title: { type: "string" },
       clips: {
         type: "array",
@@ -140,16 +143,16 @@ function outputSchema(ids: string[]) {
         },
       },
     },
-    required: ["title", "clips"],
+    required: ["onTopic", "title", "clips"],
   });
 }
 
 export async function POST(request: Request) {
-  const ip = (request.headers.get("x-forwarded-for") ?? "").split(",")[0]?.trim() || "local";
-  if (limited(ip)) {
+  const remaining = takeAiSlot(clientKey(request));
+  if (remaining < 0) {
     return Response.json(
-      { error: "Juda koʻp soʻrov yuborildi. 10 daqiqadan keyin qayta urinib koʻring." },
-      { status: 429 },
+      { error: "Juda koʻp soʻrov yuborildi. 10 daqiqadan keyin qayta urinib koʻring.", code: "rate_limited" },
+      { status: 429, headers: { "X-RateLimit-Limit": String(AI_LIMIT), "X-RateLimit-Remaining": "0" } },
     );
   }
 
@@ -161,7 +164,11 @@ export async function POST(request: Request) {
   }
 
   const mode = MODE_BY_ID[body.mode as ModeId];
-  let pool = body.templateIds.length > 0 ? body.templateIds : mode.templates;
+  const reference = body.styleId ? TEMPLATE_META.find((t) => t.id === body.styleId && t.formats.includes(body.format)) : undefined;
+  if (body.styleId && !reference) {
+    return Response.json({ error: "Tanlangan video bu formatni qoʻllamaydi. Boshqa format tanlang." }, { status: 400 });
+  }
+  let pool = reference ? stylePool(reference.id, body.format) : body.templateIds.length > 0 ? body.templateIds : mode.templates;
   if (body.mode === "logo" && body.style && body.templateIds.length === 0) {
     pool = LOGO_STYLES.find((s) => s.id === body.style)?.templates ?? pool;
   }
@@ -178,6 +185,9 @@ export async function POST(request: Request) {
     `Mode: ${mode.title} — ${mode.description}`,
     body.mode === "logo" && body.style ? `Logo style: ${body.style}` : null,
     `Format: ${body.format}. Target length: ${duration} s.`,
+    reference
+      ? `Look-and-feel reference chosen by the client: “${reference.name}” (${reference.id}). Open the video with this template and use it more than any other; the other catalog templates are close to it in style.`
+      : null,
     `Brand name: ${body.brandName || "(not given)"}`,
     `Website or handle: ${body.website || "(not given)"}`,
     "",
@@ -202,23 +212,21 @@ export async function POST(request: Request) {
       abortSignal: AbortSignal.timeout(55_000),
     });
   } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    console.error("[storyboard] gateway error:", message);
-    const setup = /credit card|billing|payment|auth|token|api key|401|403|unauthor/i.test(message);
-    return Response.json(
-      {
-        error: setup
-          ? "AI xizmati hali faollashtirilmagan. Hozircha 2-bosqichda shablonlarni “+” bilan qoʻlda qoʻshib, matnini oʻzingiz yozishingiz mumkin."
-          : "AI hozir javob bermadi. Birozdan keyin qayta urinib koʻring.",
-        code: setup ? "ai_not_enabled" : "ai_unavailable",
-      },
-      { status: setup ? 503 : 502 },
-    );
+    const failure = gatewayErrorMessage(error);
+    return Response.json({ error: failure.error, code: failure.code }, { status: failure.status });
   }
 
-  const plan = (result as unknown as { output?: { title?: string; clips?: unknown[] } }).output;
+  const plan = (result as unknown as { output?: { onTopic?: boolean; title?: string; clips?: unknown[] } }).output;
+  const usage = {
+    input: result.usage?.inputTokens ?? 0,
+    output: result.usage?.outputTokens ?? 0,
+    total: result.usage?.totalTokens ?? 0,
+  };
   if (!plan || !Array.isArray(plan.clips)) {
-    return Response.json({ error: "AI javobini oʻqib boʻlmadi. Qayta urinib koʻring." }, { status: 502 });
+    return Response.json({ error: "AI javobini oʻqib boʻlmadi. Qayta urinib koʻring.", usage }, { status: 502 });
+  }
+  if (plan.onTopic === false) {
+    return Response.json({ error: OFF_TOPIC_REPLY, code: "off_topic", usage }, { status: 422 });
   }
 
   /* ---------- validate the plan against the real templates ---------- */
@@ -270,7 +278,7 @@ export async function POST(request: Request) {
 
   if (clips.length === 0) {
     return Response.json(
-      { error: "AI mos sahna tuza olmadi. Matnni batafsilroq yozing yoki boshqa usulni tanlang.", notes },
+      { error: "AI mos sahna tuza olmadi. Matnni batafsilroq yozing yoki boshqa shablonni tanlang.", notes, usage },
       { status: 422 },
     );
   }
@@ -280,5 +288,6 @@ export async function POST(request: Request) {
     clips,
     notes,
     model: MODEL,
-  });
+    usage,
+  }, { headers: { "X-RateLimit-Limit": String(AI_LIMIT), "X-RateLimit-Remaining": String(remaining) } });
 }

@@ -1,0 +1,176 @@
+/* Viewfinder scanner shown while a video is being prepared. */
+.scan-frame {
+  --scan: #3b9bff;
+  --scan-soft: rgba(59, 155, 255, 0.16);
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 12px;
+  background:
+    radial-gradient(70% 60% at 50% 45%, rgba(47, 107, 255, 0.14), rgba(47, 107, 255, 0) 70%),
+    #05080f;
+  box-shadow: inset 0 0 0 1px rgba(59, 155, 255, 0.14);
+  font-family: var(--font-inter), "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
+  isolation: isolate;
+}
+
+/* faint measuring grid */
+.scan-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(59, 155, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 155, 255, 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: center;
+  mask-image: radial-gradient(75% 70% at 50% 50%, #000 40%, transparent 100%);
+}
+
+/* the sweeping beam: a bright line with a fading trail behind it */
+.scan-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 34%;
+  background: linear-gradient(180deg, rgba(59, 155, 255, 0) 0%, rgba(59, 155, 255, 0.06) 55%, rgba(59, 155, 255, 0.22) 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  animation: scan-sweep 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  will-change: transform;
+}
+/* the bright line itself, with its glow */
+.scan-beam::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(124, 196, 255, 0), #9fd3ff 20%, #e6f4ff 50%, #9fd3ff 80%, rgba(124, 196, 255, 0));
+  box-shadow: 0 0 12px 2px rgba(59, 155, 255, 0.9), 0 0 32px 6px rgba(59, 155, 255, 0.35);
+}
+/* Down with the bright edge leading, then flipped so the edge leads on the way up.
+   Percentages are of the beam's own height (34% of the frame). */
+@keyframes scan-sweep {
+  0% { transform: translateY(-91%); }
+  50% { transform: translateY(185%); }
+  50.01% { transform: translateY(285%) scaleY(-1); }
+  100% { transform: translateY(9%) scaleY(-1); }
+}
+
+/* four corner brackets */
+.scan-corner {
+  position: absolute;
+  width: clamp(22px, 9%, 40px);
+  aspect-ratio: 1;
+  border: 0 solid var(--scan);
+  filter: drop-shadow(0 0 6px rgba(59, 155, 255, 0.7));
+  animation: scan-breathe 2.6s ease-in-out infinite;
+}
+.scan-corner.tl { top: 12px; left: 12px; border-top-width: 2px; border-left-width: 2px; border-top-left-radius: 6px; }
+.scan-corner.tr { top: 12px; right: 12px; border-top-width: 2px; border-right-width: 2px; border-top-right-radius: 6px; }
+.scan-corner.bl { bottom: 12px; left: 12px; border-bottom-width: 2px; border-left-width: 2px; border-bottom-left-radius: 6px; }
+.scan-corner.br { bottom: 12px; right: 12px; border-bottom-width: 2px; border-right-width: 2px; border-bottom-right-radius: 6px; }
+@keyframes scan-breathe {
+  50% { opacity: 0.55; }
+}
+
+/* readouts */
+.scan-tag,
+.scan-format,
+.scan-label {
+  position: absolute;
+  z-index: 2;
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(166, 210, 255, 0.85);
+  font-variant-numeric: tabular-nums;
+}
+.scan-tag {
+  top: 22px;
+  left: 26px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.scan-tag i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff3b4e;
+  box-shadow: 0 0 8px rgba(255, 59, 78, 0.9);
+  animation: scan-breathe 1.2s ease-in-out infinite;
+}
+.scan-format {
+  top: 22px;
+  right: 26px;
+}
+.scan-label {
+  left: 26px;
+  bottom: 26px;
+  max-width: 58%;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-size: 12.5px;
+  color: #d7e9ff;
+}
+.scan-percent {
+  position: absolute;
+  z-index: 2;
+  right: 24px;
+  bottom: 18px;
+  font-size: clamp(30px, 9cqi, 56px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 22px rgba(59, 155, 255, 0.65);
+}
+.scan-frame {
+  container-type: inline-size;
+}
+.scan-percent small {
+  font-size: 0.45em;
+  margin-left: 2px;
+  color: rgba(166, 210, 255, 0.9);
+  font-weight: 500;
+}
+.scan-track {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgba(59, 155, 255, 0.12);
+}
+.scan-track span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #2f6bff, #7cc4ff);
+  transform-origin: left center;
+  transition: transform 0.2s linear;
+  box-shadow: 0 0 10px rgba(59, 155, 255, 0.8);
+}
+
+@media (max-width: 480px) {
+  .scan-tag { top: 18px; left: 20px; }
+  .scan-format { top: 18px; right: 20px; }
+  .scan-label { left: 20px; bottom: 20px; font-size: 11.5px; }
+  .scan-percent { right: 18px; bottom: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scan-beam {
+    animation: none;
+    transform: translateY(60%);
+  }
+  .scan-corner,
+  .scan-tag i {
+    animation: none;
+  }
+}

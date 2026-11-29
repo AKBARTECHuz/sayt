@@ -5,16 +5,18 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { RibbonHero } from "@/components/catalog/RibbonHero";
+import { formatTokens, onUsage, readUsage, recordUsage, type DailyUsage } from "@/lib/ai-usage";
 
 /**
- * FREUS AI — AI section: hero composer + "how the director thinks" chat panel.
- * The composer is real: text (typed or dictated) and an optional logo go to the
- * studio, which runs the AI director on arrival.
+ * FREUS AI home: a video & motion chat (ChatGPT-style) over the 3D ribbon,
+ * plus a sample-conversation section. The assistant only talks about video;
+ * any plan can be sent to the studio, which builds the video.
  */
 
 const REVEAL = "cubic-bezier(0.16, 1, 0.3, 1)";
 const LIFT = "cubic-bezier(0.22, 1, 0.36, 1)";
-const STUDIO_KEY = "freus-studio-v1";
+const STUDIO_KEY = "freus-studio-v2";
+const OFF_TOPIC_START = "Men faqat video va motion dizayn";
 
 const NAV = [
   { href: "#features", label: "Imkoniyatlar" },
@@ -23,13 +25,32 @@ const NAV = [
   { href: "/templates", label: "Shablonlar" },
 ];
 
+const EXAMPLES = [
+  "Choyxonam uchun 30 soniyalik Instagram reklama kerak…",
+  "Yangi mahsulotimiz uchun 3D taqdimot videosi…",
+  "Kompaniyamiz logotipi uchun kinematik intro…",
+  "Haftalik aksiya haqida Reels: 20% chegirma…",
+  "Onlayn kursimiz uchun YouTube reklama…",
+];
+
+interface ChatMessage {
+  id: string;
+  role: "user" | "assistant";
+  content: string;
+  pending?: boolean;
+  error?: boolean;
+  tokens?: number;
+}
+
+type SpeechResult = { isFinal: boolean; 0: { transcript: string } };
 type Recognition = {
   lang: string;
   interimResults: boolean;
   continuous: boolean;
-  onresult: ((event: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
+  maxAlternatives: number;
+  onresult: ((event: { resultIndex: number; results: ArrayLike<SpeechResult> }) => void) | null;
   onend: (() => void) | null;
-  onerror: (() => void) | null;
+  onerror: ((event: { error?: string }) => void) | null;
   start: () => void;
   stop: () => void;
 };
@@ -40,6 +61,14 @@ function getRecognition(): Recognition | null {
   const Ctor = w.SpeechRecognition ?? w.webkitSpeechRecognition;
   return Ctor ? new Ctor() : null;
 }
+
+const uid = () => Math.random().toString(36).slice(2, 10);
+const joinSpeech = (base: string, said: string) => {
+  const clean = said.replace(/\s+/g, " ").trim();
+  if (!clean) return base;
+  const head = base.trim();
+  return head ? `${head} ${clean}` : clean.charAt(0).toUpperCase() + clean.slice(1);
+};
 
 /* ---------------- icons (inline SVG only) ---------------- */
 const PlusIcon = () => (
@@ -61,6 +90,11 @@ const MicIcon = ({ filled = false }: { filled?: boolean }) => (
 const ArrowUp = ({ color }: { color: string }) => (
   <svg viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M12 19V5M6 11l6-6 6 6" />
+  </svg>
+);
+const StopIcon = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <rect x="7" y="7" width="10" height="10" rx="2" fill="#fafafa" />
   </svg>
 );
 const UserIcon = () => (
@@ -97,7 +131,10 @@ export function AiLanding({ children }: { children?: React.ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const s2 = useRef<HTMLElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const threadEnd = useRef<HTMLDivElement>(null);
   const recRef = useRef<Recognition | null>(null);
+  const abortRef = useRef<AbortController | null>(null);
   const [menu, setMenu] = useState(false);
   const [text, setText] = useState("");
   const [deep, setDeep] = useState(false);
@@ -106,6 +143,17 @@ export function AiLanding({ children }: { children?: React.ReactNode }) {
   const [micOk, setMicOk] = useState(true);
   const [listening, setListening] = useState<null | "hero" | "chat">(null);
   const [chatText, setChatText] = useState("");
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [sending, setSending] = useState(false);
+  const [usage, setUsage] = useState<DailyUsage | null>(null);
+  const [placeholder, setPlaceholder] = useState("Video haqida yozing…");
+  const [focused, setFocused] = useState(false);
+  /* Entrance flags live in React state: an imperative classList change would be
+     undone the next time React writes className (e.g. when the chat starts). */
+  const [introDone, setIntroDone] = useState(false);
+  const [featuresDone, setFeaturesDone] = useState(false);
+  const [heroReady, setHeroReady] = useState(false);
+  const chatting = messages.length > 0;
 
   /* ---------- entrance choreography ---------- */
   useEffect(() => {
@@ -113,7 +161,8 @@ export function AiLanding({ children }: { children?: React.ReactNode }) {
     if (!page) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
-      page.classList.remove("entrance", "entrance-s2");
+      setIntroDone(true);
+      setFeaturesDone(true);
       return;
     }
     const D = window.matchMedia("(max-width: 680px)").matches ? 0.7 : 1;
@@ -121,7 +170,7 @@ export function AiLanding({ children }: { children?: React.ReactNode }) {
     const qa = (sel: string) => Array.from(page.querySelectorAll(sel));
     let cancelled = false;
     const s1: Animation[] = [];
-    const failsafe = window.setTimeout(() => page.classList.remove("entrance"), 3500);
+    const failsafe = window.setTimeout(() => setIntroDone(true), 3500);
 
     const runHero = () => {
       if (cancelled) return;
@@ -164,19 +213,20 @@ export function AiLanding({ children }: { children?: React.ReactNode }) {
             { duration: 800, delay: 940, easing: REVEAL, fill: "both" },
           ),
         );
-      qa(".section-one .strip li").forEach((el, i) => push(lift(el, 12, 1080 + i * 60)));
+      push(lift(q(".section-one .usage-line"), 12, 1080));
       Promise.all(s1.map((a) => a.finished))
         .catch(() => undefined)
         .then(() => {
           if (cancelled) return;
           window.clearTimeout(failsafe);
-          page.classList.remove("entrance");
-          s1.forEach((a) => a.cancel());
+          page.classList.remove("entrance"); // sync, so cancelling the fills cannot flash
           page.classList.add("hero-ready");
+          setIntroDone(true);
+          setHeroReady(true);
+          s1.forEach((a) => a.cancel());
         });
     };
 
-    // Wait for the font (or 400 ms) so the headline never swaps mid-tween.
     let started = false;
     const go = () => {
       if (started) return;
@@ -186,7 +236,6 @@ export function AiLanding({ children }: { children?: React.ReactNode }) {
     const fontTimer = window.setTimeout(go, 400);
     document.fonts?.ready.then(go).catch(go);
 
-    /* section two: once, when 20% into view */
     const section = s2.current;
     const s2Anims: Animation[] = [];
     let observer: IntersectionObserver | null = null;
@@ -228,6 +277,7 @@ export function AiLanding({ children }: { children?: React.ReactNode }) {
             .catch(() => undefined)
             .then(() => {
               page.classList.remove("entrance-s2");
+              setFeaturesDone(true);
               s2Anims.forEach((a) => a.cancel());
             });
         },
@@ -259,35 +309,100 @@ export function AiLanding({ children }: { children?: React.ReactNode }) {
     };
   }, [menu]);
 
-  useEffect(() => setMicOk(Boolean(getRecognition())), []);
+  /* ---------- usage, mic support ---------- */
+  useEffect(() => {
+    setMicOk(Boolean(getRecognition()));
+    setUsage(readUsage());
+    return onUsage(() => setUsage(readUsage()));
+  }, []);
 
-  /* ---------- actions ---------- */
+  /* ---------- typing placeholder ---------- */
+  useEffect(() => {
+    if (text || focused || chatting) {
+      setPlaceholder(chatting ? "Javob yozing yoki aniqlashtiring…" : "Video haqida yozing…");
+      return;
+    }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setPlaceholder(EXAMPLES[0] ?? "");
+      return;
+    }
+    let example = 0;
+    let chars = 0;
+    let deleting = false;
+    let timer = 0;
+    const tick = () => {
+      const current = EXAMPLES.at(example % EXAMPLES.length) ?? "";
+      if (!deleting) {
+        chars += 1;
+        setPlaceholder(current.slice(0, chars));
+        if (chars >= current.length) {
+          deleting = true;
+          timer = window.setTimeout(tick, 1700);
+          return;
+        }
+        timer = window.setTimeout(tick, 42);
+      } else {
+        chars -= 2;
+        setPlaceholder(current.slice(0, Math.max(0, chars)));
+        if (chars <= 0) {
+          deleting = false;
+          chars = 0;
+          example += 1;
+          timer = window.setTimeout(tick, 380);
+          return;
+        }
+        timer = window.setTimeout(tick, 18);
+      }
+    };
+    timer = window.setTimeout(tick, 1400);
+    return () => window.clearTimeout(timer);
+  }, [text, focused, chatting]);
+
+  /* ---------- keep the newest message in view ---------- */
+  useEffect(() => {
+    if (!chatting) return;
+    threadEnd.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+  }, [messages, chatting]);
+
+  /* ---------- dictation: writes every phrase as it is spoken ---------- */
   const toggleMic = (target: "hero" | "chat") => {
     if (listening) {
       recRef.current?.stop();
+      setListening(null);
       return;
     }
     const rec = getRecognition();
     if (!rec) {
       setMicOk(false);
+      setHint("Bu brauzer ovozli kiritishni qoʻllamaydi. Chrome yoki Edge'da oching.");
       return;
     }
     rec.lang = "uz-UZ";
-    rec.interimResults = false;
-    rec.continuous = false;
+    rec.continuous = true;
+    rec.interimResults = true;
+    rec.maxAlternatives = 1;
+    const base = target === "hero" ? text : chatText;
+    let finals = "";
     rec.onresult = (event) => {
-      const said = Array.from(event.results)
-        .map((r) => r[0]?.transcript ?? "")
-        .join(" ")
-        .trim();
-      if (!said) return;
-      if (target === "hero") setText((t) => (t ? `${t.trim()} ${said}` : said));
-      else setChatText((t) => (t ? `${t.trim()} ${said}` : said));
+      let interim = "";
+      for (let i = event.resultIndex; i < event.results.length; i += 1) {
+        const result = event.results[i];
+        if (!result) continue;
+        if (result.isFinal) finals += `${result[0].transcript} `;
+        else interim += result[0].transcript;
+      }
+      const value = joinSpeech(base, `${finals}${interim}`);
+      if (target === "hero") setText(value);
+      else setChatText(value);
     };
     rec.onend = () => setListening(null);
-    rec.onerror = () => setListening(null);
+    rec.onerror = (event) => {
+      setListening(null);
+      if (event?.error === "not-allowed") setHint("Mikrofonga ruxsat berilmadi. Brauzer sozlamalarida ruxsat bering.");
+    };
     recRef.current = rec;
     setListening(target);
+    setHint("");
     rec.start();
   };
 
@@ -309,11 +424,91 @@ export function AiLanding({ children }: { children?: React.ReactNode }) {
     }
   };
 
+  /* ---------- chat ---------- */
+  const sendChat = useCallback(
+    async (raw: string) => {
+      const content = raw.trim();
+      if (!content || sending) return;
+      if (listening) {
+        recRef.current?.stop();
+        setListening(null);
+      }
+      const userMsg: ChatMessage = { id: uid(), role: "user", content };
+      const reply: ChatMessage = { id: uid(), role: "assistant", content: "", pending: true };
+      const history = [...messages.filter((m) => !m.error && !m.pending), userMsg].map((m) => ({ role: m.role, content: m.content }));
+      setMessages((list) => [...list, userMsg, reply]);
+      setText("");
+      setChatText("");
+      setHint("");
+      setSending(true);
+      const controller = new AbortController();
+      abortRef.current = controller;
+      const patch = (update: Partial<ChatMessage>) =>
+        setMessages((list) => list.map((m) => (m.id === reply.id ? { ...m, ...update } : m)));
+      try {
+        const response = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ messages: history }),
+          signal: controller.signal,
+        });
+        if (!response.ok || !response.body) {
+          const data = (await response.json().catch(() => ({}))) as { error?: string };
+          patch({ content: data.error ?? "AI javob bermadi.", pending: false, error: true });
+          return;
+        }
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = "";
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          patch({ content: buffer.split("\u0000")[0] ?? "" });
+        }
+        const [answer, meta] = buffer.split("\u0000");
+        let tokens = 0;
+        let failed: string | null = null;
+        if (meta?.startsWith("USAGE ")) {
+          try {
+            tokens = (JSON.parse(meta.slice(6)) as { total?: number }).total ?? 0;
+          } catch {
+            /* ignore */
+          }
+        } else if (meta?.startsWith("ERROR ")) {
+          try {
+            failed = (JSON.parse(meta.slice(6)) as { error?: string }).error ?? "AI javob bermadi.";
+          } catch {
+            failed = "AI javob bermadi.";
+          }
+        }
+        if (failed) patch({ content: answer?.trim() ? `${answer.trim()}\n\n${failed}` : failed, pending: false, error: true });
+        else {
+          patch({ content: (answer ?? "").trim(), pending: false, tokens });
+          recordUsage(tokens, response);
+        }
+      } catch (error) {
+        const aborted = error instanceof DOMException && error.name === "AbortError";
+        setMessages((list) =>
+          list.map((m) =>
+            m.id === reply.id
+              ? { ...m, pending: false, error: !aborted || !m.content, content: m.content || (aborted ? "Toʻxtatildi." : "Internet aloqasini tekshiring.") }
+              : m,
+          ),
+        );
+      } finally {
+        setSending(false);
+        abortRef.current = null;
+      }
+    },
+    [messages, sending, listening],
+  );
+
   const sendToStudio = useCallback(
     (brief: string) => {
       const clean = brief.trim();
       if (clean.length < 8) {
-        setHint("Kamida bitta toʻliq jumla yozing — masalan, biznesingiz va video maqsadi.");
+        setHint("Kamida bitta toʻliq jumla yozing — biznesingiz va video maqsadi.");
         return;
       }
       try {
@@ -323,27 +518,58 @@ export function AiLanding({ children }: { children?: React.ReactNode }) {
           STUDIO_KEY,
           JSON.stringify({
             ...current,
-            mode: "text",
             prompt: clean.slice(0, 1200),
             durationSec: deep ? 60 : 30,
+            clips: [],
             ...(logo ? { logo: logo.dataUrl } : {}),
           }),
         );
       } catch {
-        /* storage blocked: the studio still opens with the brief in the URL-less state */
+        /* storage blocked */
       }
       router.push("/yaratish?ai=1");
     },
     [deep, logo, router],
   );
 
+  const briefFromChat = () => {
+    // Skip questions the AI declined as off-topic: they are not part of the brief.
+    const users = messages
+      .filter((m, i) => m.role === "user" && !messages[i + 1]?.content.startsWith(OFF_TOPIC_START))
+      .map((m) => m.content);
+    const plan = [...messages].reverse().find((m) => m.role === "assistant" && !m.error && !m.content.startsWith(OFF_TOPIC_START));
+    const parts = [users.join("\n")];
+    if (plan?.content) parts.push(`Kelishilgan reja:\n${plan.content}`);
+    return parts.join("\n\n").slice(0, 1200);
+  };
+
+  const newChat = () => {
+    abortRef.current?.abort();
+    setMessages([]);
+    setText("");
+    setHint("");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const submitHero = () => {
+    if (text.trim().length < 2) {
+      setHint("Avval video haqida bir-ikki soʻz yozing.");
+      textareaRef.current?.focus();
+      return;
+    }
+    void sendChat(text);
+  };
+
   return (
-    <div ref={root} className="ai-page entrance entrance-s2">
+    <div
+      ref={root}
+      className={`ai-page${introDone ? "" : " entrance"}${featuresDone ? "" : " entrance-s2"}${heroReady ? " hero-ready" : ""}${chatting ? " chatting" : ""}`}
+    >
       <noscript>
         <style>{`.ai-page [data-enter],.ai-page .hl-line{opacity:1!important}`}</style>
       </noscript>
 
-      {/* ============================== SECTION 1 ============================== */}
+      {/* ============================== SECTION 1 — CHAT ============================== */}
       <section className="section-one" id="home">
         <RibbonHero backdrop />
         <div className="ai-shell">
@@ -355,7 +581,7 @@ export function AiLanding({ children }: { children?: React.ReactNode }) {
                 FREUS <b>AI</b>
               </span>
             </Link>
-            <nav aria-label="AI boʻlimi">
+            <nav aria-label="Asosiy">
               <ul className="nav-links">
                 {NAV.map((item) => (
                   <li key={item.href}>
@@ -386,135 +612,180 @@ export function AiLanding({ children }: { children?: React.ReactNode }) {
             </div>
           </header>
 
-          <div className="ai-hero">
-            <h1>
-              <span className="hl-mask">
-                <span className="hl-line">Gʻoyangizni yozing.</span>
-              </span>
-              <span className="hl-mask">
-                <span className="hl-line">Videoni AI tuzadi</span>
-              </span>
-            </h1>
-            <p className="ai-sub" data-enter>
-              Ssenariy, sahna va brend uslubini tuzadigan AI rejissyor —{" "}
-              <br />
-              shunchaki javob emas, tayyor video rejasi.
-            </p>
-
-            <div className="composer-shell" data-enter>
-              <form
-                className="composer"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  sendToStudio(text);
-                }}
-              >
-                <span className="composer-glow" aria-hidden="true" data-enter />
-                <label htmlFor="ai-brief" className="sr-only">
-                  Video uchun brief
-                </label>
-                <textarea
-                  id="ai-brief"
-                  rows={2}
-                  maxLength={1200}
-                  value={text}
-                  placeholder="Biznesingiz, mahsulotingiz yoki gʻoyangiz haqida yozing…"
-                  onChange={(e) => {
-                    setText(e.target.value);
-                    if (hint) setHint("");
-                  }}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" && !e.shiftKey) {
-                      e.preventDefault();
-                      sendToStudio(text);
-                    }
-                  }}
-                  data-enter
-                />
-                <div className="controls">
-                  <button type="button" className="ai-chip ai-chip-round" aria-label="Logo biriktirish" title="Logo biriktirish" onClick={() => fileRef.current?.click()} data-enter>
-                    <PlusIcon />
-                  </button>
-                  <input ref={fileRef} type="file" accept="image/png,image/webp,image/jpeg,image/svg+xml" className="sr-only" tabIndex={-1} onChange={(e) => void onFile(e.target.files?.[0])} />
-                  {logo ? (
-                    <span className="attach-thumb">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={logo.dataUrl} alt="" />
-                      <button type="button" aria-label="Logoni olib tashlash" onClick={() => setLogo(null)}>
-                        ×
-                      </button>
-                    </span>
-                  ) : null}
-                  <button
-                    type="button"
-                    className="ai-chip ai-chip-pill"
-                    aria-pressed={deep}
-                    title="60 soniyalik, koʻproq sahnali batafsil video"
-                    onClick={() => setDeep((d) => !d)}
-                    data-enter
-                  >
-                    <BulbIcon />
-                    Chuqur reja
-                    <span className="pill-meta">· 60 s</span>
-                  </button>
-                  <span className="controls-spacer" />
-                  <button
-                    type="button"
-                    className="mic"
-                    aria-label={listening === "hero" ? "Tinglashni toʻxtatish" : "Ovoz bilan yozish"}
-                    title={micOk ? "Ovoz bilan yozish" : "Brauzeringiz ovozli kiritishni qoʻllamaydi"}
-                    disabled={!micOk}
-                    data-live={listening === "hero"}
-                    onClick={() => toggleMic("hero")}
-                    data-enter
-                  >
-                    <MicIcon />
-                  </button>
-                  <button type="submit" className="send" aria-label="Studiyaga yuborish" data-enter>
-                    <span className="send-inner">
-                      <ArrowUp color="#fafafa" />
-                    </span>
+          <div className="ai-hero" data-mode={chatting ? "chat" : "empty"}>
+            {chatting ? (
+              <div className="thread" aria-live="polite">
+                <div className="thread-top">
+                  <span>FREUS AI · video va motion boʻyicha suhbat</span>
+                  <button type="button" onClick={newChat}>
+                    Yangi suhbat
                   </button>
                 </div>
-              </form>
-            </div>
-            <p className="composer-hint" role="status">
-              {hint}
-            </p>
-          </div>
+                {messages.map((m) =>
+                  m.role === "user" ? (
+                    <div key={m.id} className="msg user">
+                      <div className="bubble">
+                        <p className="pre">{m.content}</p>
+                      </div>
+                      <span className="avatar user">
+                        <UserIcon />
+                      </span>
+                    </div>
+                  ) : (
+                    <div key={m.id} className="msg ai">
+                      <span className="avatar ai" aria-hidden="true" />
+                      <div className="msg-col">
+                        <div className="bubble" data-error={m.error ? "true" : undefined}>
+                          {m.content ? (
+                            <p className="pre">{m.content}</p>
+                          ) : (
+                            <span className="typing" aria-label="AI yozmoqda">
+                              <i />
+                              <i />
+                              <i />
+                            </span>
+                          )}
+                        </div>
+                        {!m.pending && !m.error ? (
+                          <div className="msg-meta">
+                            {m.tokens ? <span>{formatTokens(m.tokens)} token</span> : null}
+                            {!m.content.startsWith(OFF_TOPIC_START) ? (
+                              <button type="button" onClick={() => sendToStudio(briefFromChat())}>
+                                Studiyada yaratish →
+                              </button>
+                            ) : null}
+                          </div>
+                        ) : null}
+                      </div>
+                    </div>
+                  ),
+                )}
+                <div ref={threadEnd} />
+              </div>
+            ) : (
+              <div className="ai-intro">
+                <h1>
+                  <span className="hl-mask">
+                    <span className="hl-line">Gʻoyangizni yozing.</span>
+                  </span>
+                  <span className="hl-mask">
+                    <span className="hl-line">Videoni AI tuzadi</span>
+                  </span>
+                </h1>
+                <p className="ai-sub" data-enter>
+                  Reklama, logo animatsiya, Reels va taqdimot videolari uchun AI rejissyor —{" "}
+                  <br />
+                  faqat video va motion dizayn boʻyicha.
+                </p>
+              </div>
+            )}
 
-          <ul className="strip" aria-label="FREUS AI imkoniyatlari">
-            <li data-enter>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-                <rect x="3" y="3" width="7.5" height="7.5" rx="2" />
-                <rect x="13.5" y="3" width="7.5" height="7.5" rx="2" />
-                <rect x="3" y="13.5" width="7.5" height="7.5" rx="2" />
-                <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" />
-              </svg>
-              23 ta shablon
-            </li>
-            <li data-enter>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-                <rect x="2.5" y="6" width="12" height="8" rx="1.5" />
-                <rect x="16.5" y="3" width="5" height="9" rx="1.2" />
-                <rect x="9" y="16" width="6" height="6" rx="1.2" />
-              </svg>
-              4 format
-            </li>
-            <li data-enter>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18" />
-              </svg>
-              3 til
-            </li>
-            <li data-enter>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
-                <path d="M12 2.5l2.4 6.1 6.1 2.4-6.1 2.4L12 19.5l-2.4-6.1-6.1-2.4 6.1-2.4L12 2.5Z" />
-              </svg>
-              AI rejissyor
-            </li>
-          </ul>
+            <div className="composer-dock">
+              <div className="composer-shell" data-enter>
+                <form
+                  className="composer"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    submitHero();
+                  }}
+                >
+                  <span className="composer-glow" aria-hidden="true" data-enter />
+                  <label htmlFor="ai-brief" className="sr-only">
+                    AI&apos;ga xabar
+                  </label>
+                  <textarea
+                    id="ai-brief"
+                    ref={textareaRef}
+                    rows={2}
+                    maxLength={1200}
+                    value={text}
+                    placeholder={placeholder}
+                    onFocus={() => setFocused(true)}
+                    onBlur={() => setFocused(false)}
+                    onChange={(e) => {
+                      setText(e.target.value);
+                      if (hint) setHint("");
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" && !e.shiftKey) {
+                        e.preventDefault();
+                        submitHero();
+                      }
+                    }}
+                    data-enter
+                  />
+                  <div className="controls">
+                    <button type="button" className="ai-chip ai-chip-round" aria-label="Logo biriktirish" title="Logo biriktirish" onClick={() => fileRef.current?.click()} data-enter>
+                      <PlusIcon />
+                    </button>
+                    <input ref={fileRef} type="file" accept="image/png,image/webp,image/jpeg,image/svg+xml" className="sr-only" tabIndex={-1} onChange={(e) => void onFile(e.target.files?.[0])} />
+                    {logo ? (
+                      <span className="attach-thumb">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={logo.dataUrl} alt="" />
+                        <button type="button" aria-label="Logoni olib tashlash" onClick={() => setLogo(null)}>
+                          ×
+                        </button>
+                      </span>
+                    ) : null}
+                    <button
+                      type="button"
+                      className="ai-chip ai-chip-pill"
+                      aria-pressed={deep}
+                      title="60 soniyalik, koʻproq sahnali batafsil video"
+                      onClick={() => setDeep((d) => !d)}
+                      data-enter
+                    >
+                      <BulbIcon />
+                      Chuqur reja
+                      <span className="pill-meta">· 60 s</span>
+                    </button>
+                    <span className="controls-spacer" />
+                    <button
+                      type="button"
+                      className="mic"
+                      aria-label={listening === "hero" ? "Tinglashni toʻxtatish" : "Ovoz bilan yozish (oʻzbekcha)"}
+                      title={micOk ? "Ovoz bilan yozish (oʻzbekcha)" : "Brauzeringiz ovozli kiritishni qoʻllamaydi"}
+                      disabled={!micOk}
+                      data-live={listening === "hero"}
+                      onClick={() => toggleMic("hero")}
+                      data-enter
+                    >
+                      <MicIcon />
+                    </button>
+                    {sending ? (
+                      <button type="button" className="send" aria-label="Javobni toʻxtatish" onClick={() => abortRef.current?.abort()} data-enter>
+                        <span className="send-inner">
+                          <StopIcon />
+                        </span>
+                      </button>
+                    ) : (
+                      <button type="submit" className="send" aria-label="Yuborish" data-enter>
+                        <span className="send-inner">
+                          <ArrowUp color="#fafafa" />
+                        </span>
+                      </button>
+                    )}
+                  </div>
+                </form>
+              </div>
+              <p className="usage-line" aria-live="polite" data-enter>
+                {listening === "hero" ? (
+                  <span className="listening">● Tinglanmoqda — gapiring, matn inputga yoziladi</span>
+                ) : hint ? (
+                  <span className="hint">{hint}</span>
+                ) : (
+                  <>
+                    <span>Bugun: {usage?.requests ?? 0} soʻrov</span>
+                    <span>{formatTokens(usage?.tokens ?? 0)} token</span>
+                    <span>
+                      Limit: {usage?.remaining ?? usage?.limit ?? 8}/{usage?.limit ?? 8} · 10 daqiqa
+                    </span>
+                  </>
+                )}
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -537,7 +808,7 @@ export function AiLanding({ children }: { children?: React.ReactNode }) {
         </div>
       </div>
 
-      {/* ============================== SECTION 2 ============================== */}
+      {/* ============================== SECTION 2 — FEATURES ============================== */}
       <section ref={s2} className="section-two" id="features" aria-labelledby="features-title">
         <div className="s2-wrap">
           <h2 id="features-title">
@@ -549,9 +820,9 @@ export function AiLanding({ children }: { children?: React.ReactNode }) {
             </span>
           </h2>
           <p className="s2-sub" data-enter>
-            Gʻoyani oddiy soʻzlar bilan yozing. Sahna, format va uslubni AI tanlaydi —{" "}
+            Gʻoyani oddiy soʻzlar bilan yozing — AI sahnalar, vaqt va formatni rejalashtiradi.{" "}
             <br />
-            siz esa har bir detalni boshqarasiz.
+            Mavzudan chetga chiqmaydi: faqat videongiz haqida.
           </p>
 
           <div className="ai-panel" data-enter>
@@ -571,18 +842,18 @@ export function AiLanding({ children }: { children?: React.ReactNode }) {
               <div className="msg ai" data-enter>
                 <span className="avatar ai" aria-hidden="true" />
                 <div className="bubble">
-                  <p>Videoni uch qismga boʻlaman:</p>
+                  <p>Uch sahnali reja taklif qilaman:</p>
                   <div className="gap" />
-                  <p>• Kirish: brend va kayfiyat</p>
-                  <p>• Menyu va asosiy taom</p>
-                  <p>• Manzil va chaqiruv</p>
+                  <p>1. Kirish — 8 s: brend nomi va kayfiyat</p>
+                  <p>2. Menyu — 12 s: palov va koʻk choy</p>
+                  <p>3. Chaqiruv — 10 s: manzil va buyurtma</p>
                   <div className="gap" />
-                  <p>Format 9:16 boʻlsinmi yoki 1:1?</p>
+                  <p>Format: 9:16 (Reels). Logo va brend ranglarini yuborasizmi?</p>
                 </div>
               </div>
               <div className="msg user" data-enter>
                 <div className="bubble">
-                  <p>9:16. Brend ranglarimiz — toʻq yashil va oltin.</p>
+                  <p>Logoni yukladim. Ranglarimiz — toʻq yashil va oltin.</p>
                 </div>
                 <span className="avatar user">
                   <UserIcon />
@@ -591,16 +862,22 @@ export function AiLanding({ children }: { children?: React.ReactNode }) {
               <div className="msg ai" data-enter>
                 <span className="avatar ai" aria-hidden="true" />
                 <div className="bubble">
-                  <p>Ranglarni barcha sahnalarga qulfladim va har bir matnni oʻqish vaqtiga moslab joylashtirdim. Narx yoki manzilni yozsangiz, chaqiruv sahnasiga qoʻshaman.</p>
+                  <p>Ranglar barcha sahnalarga qulflandi, har bir yozuv oʻqish vaqtiga moslandi. «Studiyada yaratish» tugmasini bosing — video shu rejada tuziladi.</p>
                 </div>
               </div>
               <div className="msg user" data-enter>
                 <div className="bubble">
-                  <p>Endi shu videoning kirillcha versiyasini ham tayyorla.</p>
+                  <p>Aytgancha, ertaga ob-havo qanday boʻladi?</p>
                 </div>
                 <span className="avatar user">
                   <UserIcon />
                 </span>
+              </div>
+              <div className="msg ai" data-enter>
+                <span className="avatar ai" aria-hidden="true" />
+                <div className="bubble">
+                  <p>Men faqat video va motion dizayn boʻyicha yordam beraman. Videoning kirillcha versiyasini ham tayyorlaymi?</p>
+                </div>
               </div>
 
               <form
@@ -608,12 +885,10 @@ export function AiLanding({ children }: { children?: React.ReactNode }) {
                 data-enter
                 onSubmit={(e) => {
                   e.preventDefault();
-                  if (chatText.trim().length < 8) {
-                    setHint("Kamida bitta toʻliq jumla yozing.");
-                    document.getElementById("ai-brief")?.scrollIntoView({ behavior: "smooth", block: "center" });
-                    return;
-                  }
-                  sendToStudio(chatText);
+                  const value = chatText.trim();
+                  if (!value) return;
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                  void sendChat(value);
                 }}
               >
                 <label htmlFor="ai-chat-input" className="sr-only">
@@ -625,11 +900,12 @@ export function AiLanding({ children }: { children?: React.ReactNode }) {
                   className="ib-mic"
                   aria-label={listening === "chat" ? "Tinglashni toʻxtatish" : "Ovoz bilan yozish"}
                   disabled={!micOk}
+                  data-live={listening === "chat"}
                   onClick={() => toggleMic("chat")}
                 >
                   <MicIcon filled />
                 </button>
-                <button type="submit" className="ib-send" aria-label="Studiyaga yuborish">
+                <button type="submit" className="ib-send" aria-label="Yuborish">
                   <ArrowUp color="#ffffff" />
                 </button>
               </form>
