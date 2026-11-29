@@ -10,6 +10,7 @@ import { sceneFrames, transitionFrames } from "./plan";
 import { getTemplate } from "./registry";
 import type { FontId, FormatId, RenderProps, TemplateDefinition } from "./types";
 import { FORMATS } from "./formats";
+import { MotionLayer } from "./motion-layer";
 
 function useFont(fontId: FontId): boolean {
   const [ready, setReady] = useState(isFontLoaded(fontId));
@@ -94,15 +95,17 @@ export const TemplateVideo: React.FC<TemplateVideoProps> = (props) => {
               durationInFrames={durationInFrames}
               name={scene.label}
             >
-              <Scene
-                layout={layout}
-                content={content}
-                theme={props.theme}
-                logo={props.logo}
-                fontFamily={family}
-                sceneIndex={index}
-                sceneDurationInFrames={durationInFrames}
-              />
+              <MotionLayer level={props.motion} durationInFrames={durationInFrames}>
+                <Scene
+                  layout={layout}
+                  content={content}
+                  theme={props.theme}
+                  logo={props.logo}
+                  fontFamily={family}
+                  sceneIndex={index}
+                  sceneDurationInFrames={durationInFrames}
+                />
+              </MotionLayer>
             </TransitionSeries.Sequence>,
           ];
           if (index < def.scenes.length - 1) {
@@ -118,6 +121,14 @@ export const TemplateVideo: React.FC<TemplateVideoProps> = (props) => {
     </AbsoluteFill>
   );
 };
+
+/** Length of one template clip in frames (scene transitions overlap). */
+export function templateFrames(def: TemplateDefinition, durations: number[]): number {
+  const valid = durations.length === def.scenes.length ? durations : def.scenes.map((s) => s.defaultSec);
+  const frames = sceneFrames(valid);
+  const overlap = transitionFrames(def.transition) * Math.max(0, frames.length - 1);
+  return Math.max(1, frames.reduce((a, b) => a + b, 0) - overlap);
+}
 
 /** Shared calculateMetadata for the renderer composition. */
 export function calculateTemplateMetadata(

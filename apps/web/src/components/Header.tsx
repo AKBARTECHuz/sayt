@@ -88,7 +88,7 @@ export function Header() {
             {mobileSearch ? <X size={20} /> : <Search size={20} />}
           </button>
           <Link
-            href="/#shablonlar"
+            href="/yaratish"
             className="btn ml-1"
             data-variant="primary"
             data-size="sm"

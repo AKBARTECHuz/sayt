@@ -13,6 +13,7 @@
     "./registry": "./src/registry.ts",
     "./types": "./src/types.ts",
     "./TemplateVideo": "./src/TemplateVideo.tsx",
+    "./ProjectVideo": "./src/ProjectVideo.tsx",
     "./*": "./src/*"
   },
   "scripts": {

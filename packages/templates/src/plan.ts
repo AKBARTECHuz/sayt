@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { wordCount } from "./layout";
-import { formatSchema, fontIdSchema, themeSchema } from "./types";
+import { formatSchema, fontIdSchema, motionSchema, themeSchema } from "./types";
 import type { RenderProps, TemplateDefinition } from "./types";
 
 export const FPS = 30;
@@ -78,6 +78,7 @@ export const renderPropsSchema = z
     fontId: fontIdSchema,
     logo: z.string().nullable(),
     sceneDurations: z.array(z.number().positive()).min(1),
+    motion: motionSchema.optional(),
   })
   .strict();
 

@@ -45,6 +45,11 @@ export type FontId =
   | "onest"
   | "unbounded";
 
+/** How energetic the motion feels; "smooth" is the template as designed. */
+export type MotionLevel = "subtle" | "smooth" | "dynamic" | "cinematic" | "extreme";
+
+export const MOTION_LEVELS: MotionLevel[] = ["subtle", "smooth", "dynamic", "cinematic", "extreme"];
+
 export interface RenderProps {
   templateId: string;
   format: FormatId;
@@ -53,6 +58,7 @@ export interface RenderProps {
   fontId: FontId;
   logo: string | null;
   sceneDurations: number[];
+  motion?: MotionLevel;
 }
 
 export interface Box {
@@ -114,6 +120,8 @@ export const themeSchema = z
   .strict();
 
 export const formatSchema = z.enum(["9:16", "16:9", "1:1", "4:5"]);
+
+export const motionSchema = z.enum(["subtle", "smooth", "dynamic", "cinematic", "extreme"]);
 
 export const fontIdSchema = z.enum([
   "inter",
