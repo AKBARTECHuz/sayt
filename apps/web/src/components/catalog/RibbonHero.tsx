@@ -342,14 +342,14 @@ void main(){
           </span>
         </h1>
         <p className="hero-sub">
-          Reklama, mahsulot taqdimoti va ijtimoiy tarmoqlar uchun professional videolar — tayyor shablon, sizning brendingiz, bir necha daqiqa.
+          Reklama, mahsulot taqdimoti va ijtimoiy tarmoqlar uchun professional videolar — gʻoyani yozing, AI videoni tuzadi.
         </p>
         <div className="hero-actions">
-          <a href="#shablonlar" className="btn" data-variant="primary" style={{ height: 50, paddingInline: 24, fontSize: 15 }}>
-            Shablonni tanlang <ArrowDown size={17} aria-hidden />
+          <a href="/yaratish" className="btn" data-variant="primary" style={{ height: 50, paddingInline: 24, fontSize: 15 }}>
+            Video yaratish <ArrowRight size={17} aria-hidden />
           </a>
-          <a href="/templates" className="btn" style={{ height: 50, paddingInline: 22, fontSize: 15 }}>
-            Barcha shablonlar <ArrowRight size={17} aria-hidden />
+          <a href="#videolar" className="btn" style={{ height: 50, paddingInline: 22, fontSize: 15 }}>
+            Videolar <ArrowDown size={17} aria-hidden />
           </a>
         </div>
       </div>

@@ -57,6 +57,8 @@ const INITIAL: StudioState = {
 const STORAGE_KEY = "freus-studio-v2";
 const LEGACY_KEY = "freus-studio-v1";
 
+const NO_TEMPLATES = "Hozircha shablon yoʻq. Video yaratish uchun avval shablon qoʻshing.";
+
 const STEPS = ["Ssenariy tahlil qilinmoqda", "Sahnalar va vaqt rejalashtirilmoqda", "Matnlar ekranga moslanmoqda", "Video yigʻilmoqda"];
 
 type AiState =
@@ -262,6 +264,10 @@ export function Studio({ templates }: { templates: TemplateMeta[] }) {
   };
 
   const generate = async () => {
+    if (templates.length === 0) {
+      setAi({ status: "error", message: NO_TEMPLATES });
+      return;
+    }
     if (state.prompt.trim().length < 8) {
       setAi({ status: "error", message: "Ssenariyni yozing: biznesingiz va video maqsadi haqida kamida bitta jumla." });
       document.getElementById("ssenariy")?.focus();
@@ -451,7 +457,7 @@ export function Studio({ templates }: { templates: TemplateMeta[] }) {
         <div className="max-w-2xl">
           <p className="text-[13px] font-medium text-[var(--accent)]">Yaratish studiyasi</p>
           <h1 className="mt-1 text-[30px] font-semibold leading-tight tracking-tight md:text-[38px]">{state.title || "Video yaratish"}</h1>
-          <p className="mt-2 text-[15px] text-muted">Namunani tanlang, logoni yuklang va qisqacha yozing — AI maʼlumotlarni tahlil qilib, videoni tuzadi.</p>
+          <p className="mt-2 text-[15px] text-muted">Logoni yuklang va qisqacha yozing — AI maʼlumotlarni tahlil qilib, videoni tuzadi.</p>
         </div>
         <button type="button" className="btn" data-variant="ghost" onClick={startOver}>
           <RotateCcw size={16} /> Yangi loyiha
@@ -468,6 +474,14 @@ export function Studio({ templates }: { templates: TemplateMeta[] }) {
           }}
           aria-label="Video sozlamalari"
         >
+          {templates.length === 0 ? (
+            <div className="rounded-[14px] border border-dashed border-[var(--border-strong)] bg-[var(--surface-2)] p-4" role="status">
+              <p className="text-[14px] font-semibold">Hozircha shablon yoʻq</p>
+              <p className="mt-1 text-[12.5px] leading-relaxed text-muted">
+                Video shablonlar asosida yigʻiladi. Shablon qoʻshilgach, bu yerda «Qaysi videoga oʻxshasin» roʻyxati paydo boʻladi va «Video yaratish» ishlaydi.
+              </p>
+            </div>
+          ) : (
           <Field label="Qaysi videoga oʻxshasin" htmlFor="style" hint={`${templates.length} ta namuna`}>
             <select id="style" className="input" value={state.styleId ?? ""} onChange={(e) => chooseStyle(e.target.value)}>
                 <option value="">AI oʻzi tanlasin</option>
@@ -498,6 +512,7 @@ export function Studio({ templates }: { templates: TemplateMeta[] }) {
               <p className="text-[12px] text-faint">AI ssenariyga qarab {templates.length} ta namunadan eng moslarini tanlaydi.</p>
             )}
           </Field>
+          )}
 
           <Field label="Logo" hint="PNG, WEBP, JPG yoki SVG · 3 MB gacha">
             <div className="flex flex-wrap items-center gap-3">
@@ -568,9 +583,9 @@ export function Studio({ templates }: { templates: TemplateMeta[] }) {
           </Field>
 
           <div>
-            <button type="submit" className="btn w-full" data-variant="primary" style={{ height: 50, fontSize: 15 }} disabled={loading}>
+            <button type="submit" className="btn w-full" data-variant="primary" style={{ height: 50, fontSize: 15 }} disabled={loading || templates.length === 0}>
               {loading ? <LoaderCircle size={17} className="animate-spin" /> : <WandSparkles size={17} />}
-              {loading ? "AI tahlil qilmoqda…" : state.clips.length ? "Videoni qayta yaratish" : "Video yaratish"}
+              {loading ? "AI tahlil qilmoqda…" : templates.length === 0 ? "Avval shablon qoʻshing" : state.clips.length ? "Videoni qayta yaratish" : "Video yaratish"}
             </button>
             {ai.status === "error" ? (
               <p className="mt-3 flex items-start gap-2 text-[13px]" style={{ color: "var(--danger)" }} role="alert">
@@ -602,7 +617,9 @@ export function Studio({ templates }: { templates: TemplateMeta[] }) {
             ) : (
               <div className="flex aspect-video flex-col items-center justify-center gap-2 rounded-[12px] border border-dashed border-[var(--border-strong)] p-6 text-center">
                 <WandSparkles size={22} className="text-muted" />
-                <p className="text-[13px] text-muted">Formani toʻldirib, «Video yaratish»ni bosing — video shu yerda ijro etiladi.</p>
+                <p className="text-[13px] text-muted">
+                  {templates.length === 0 ? "Shablon qoʻshilgach, video shu yerda ijro etiladi." : "Formani toʻldirib, «Video yaratish»ni bosing — video shu yerda ijro etiladi."}
+                </p>
               </div>
             )}
 

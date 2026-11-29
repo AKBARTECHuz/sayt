@@ -28,10 +28,10 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://freus-ai.vercel.app"),
   title: "FREUS AI — sunʼiy intellekt bilan professional motion dizayn",
   description:
-    "Professional motion video shablonlar katalogi: logo animatsiya, kino sarlavhalar, mahsulot reklamasi, reels va 3D. Matn va brendingizni kiriting — 4 formatda tayyor.",
+    "AI rejissyor bilan professional motion videolar: reklama, logo animatsiya, mahsulot taqdimoti va Reels. Gʻoyani yozing — AI videoni tuzadi.",
   openGraph: {
     title: "FREUS AI — chegarasiz yarating",
-    description: "Professional motion design shablonlari va AI video yaratish platformasi.",
+    description: "AI bilan professional motion video yaratish platformasi.",
     type: "website",
   },
 };

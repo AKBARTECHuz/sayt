@@ -8,10 +8,10 @@ export default function NotFound() {
         Sahifa topilmadi
       </h1>
       <p className="mt-3 max-w-md text-sm text-muted">
-        Manzil xato boʻlishi yoki shablon oʻchirilgan boʻlishi mumkin.
+        Manzil xato boʻlishi yoki sahifa oʻchirilgan boʻlishi mumkin.
       </p>
-      <Link href="/templates" className="btn mt-6" data-variant="primary">
-        Shablonlarga qaytish
+      <Link href="/" className="btn mt-6" data-variant="primary">
+        Bosh sahifaga qaytish
       </Link>
     </div>
   );

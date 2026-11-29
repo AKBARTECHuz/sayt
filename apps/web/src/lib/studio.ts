@@ -14,8 +14,6 @@ export interface ModeDef {
   id: ModeId;
   title: string;
   description: string;
-  /** Templates this mode draws from. */
-  templates: string[];
   defaultFormat: FormatId;
   promptLabel: string;
   placeholder: string;
@@ -27,12 +25,6 @@ export const MODES: ModeDef[] = [
     id: "text",
     title: "Matndan video",
     description: "Matn yozasiz — AI uni sahnalarga ajratib, professional motion video tuzadi.",
-    templates: [
-      "logo-dynamic", "ai-intro", "kinetic-type", "glass-type", "cinematic-luxury", "editorial",
-      "bold-type", "product-3d", "product-spotlight", "app-showcase", "web-showcase", "corporate-clean",
-      "stats-impact", "social-quote", "event-announce", "brand-intro", "geo-abstract", "neon-tech",
-      "hud-interface", "liquid-motion", "social-reel", "promo-burst", "logo-reveal",
-    ],
     defaultFormat: "16:9",
     promptLabel: "Video nima haqida?",
     placeholder: "Masalan: Toshkentdagi “Navro‘z” qandolatxonasi. Har kuni yangi pishiriqlar, buyurtma 2 soatda yetkaziladi. Maqsad — yangi mijozlarni Instagram sahifamizga olib kelish.",
@@ -46,7 +38,6 @@ export const MODES: ModeDef[] = [
     id: "product",
     title: "Mahsulot reklamasi",
     description: "Mahsulot nomi, afzalliklari va narxidan reklama videosi.",
-    templates: ["product-3d", "product-spotlight", "promo-burst", "app-showcase", "web-showcase", "logo-dynamic", "brand-intro", "bold-type"],
     defaultFormat: "16:9",
     promptLabel: "Mahsulot haqida yozing",
     placeholder: "Mahsulot nomi, kim uchun, 2–3 asosiy afzallik, narx yoki chegirma (bo‘lsa) va qanday buyurtma qilinadi.",
@@ -56,7 +47,6 @@ export const MODES: ModeDef[] = [
     id: "logo",
     title: "Logo animatsiya",
     description: "Logotipni 3D, shisha, neon yoki kinematik uslubda jonlantirish.",
-    templates: ["logo-dynamic", "logo-reveal", "ai-intro", "neon-tech", "hud-interface", "cinematic-luxury", "brand-intro", "geo-abstract", "glass-type", "liquid-motion"],
     defaultFormat: "16:9",
     promptLabel: "Brend haqida qisqacha",
     placeholder: "Brend nomi, shiori (slogan) va qanday kayfiyat kerakligi: jiddiy, zamonaviy, hashamatli…",
@@ -66,7 +56,6 @@ export const MODES: ModeDef[] = [
     id: "kinetic",
     title: "Kinetik tipografiya",
     description: "Kuchli jumlalarni ritmik, ta’sirli matn animatsiyasiga aylantirish.",
-    templates: ["kinetic-type", "bold-type", "glass-type", "editorial", "social-quote", "cinematic-luxury", "liquid-motion"],
     defaultFormat: "16:9",
     promptLabel: "Qaysi fikrni aytmoqchisiz?",
     placeholder: "Asosiy g‘oya yoki shior, kimga qaratilgan va oxirida nima qilish kerakligi.",
@@ -76,7 +65,6 @@ export const MODES: ModeDef[] = [
     id: "social",
     title: "Reels va Shorts",
     description: "Instagram, TikTok va YouTube Shorts uchun vertikal video.",
-    templates: ["social-reel", "social-quote", "promo-burst", "bold-type", "liquid-motion", "kinetic-type", "event-announce", "product-3d"],
     defaultFormat: "9:16",
     promptLabel: "Post nima haqida?",
     placeholder: "Aksiya, yangilik yoki maslahat — qisqa va aniq. Sahifangiz nomini ham yozing.",
@@ -86,7 +74,6 @@ export const MODES: ModeDef[] = [
     id: "showcase",
     title: "3D namoyish",
     description: "Mahsulot yoki xizmatni 3D kamera harakati bilan ko‘rsatish.",
-    templates: ["product-3d", "ai-intro", "geo-abstract", "hud-interface", "web-showcase", "liquid-motion", "neon-tech"],
     defaultFormat: "16:9",
     promptLabel: "Nimani namoyish qilamiz?",
     placeholder: "Mahsulot, ilova yoki xizmat nomi va uning eng kuchli tomonlari.",
@@ -95,13 +82,6 @@ export const MODES: ModeDef[] = [
 ];
 
 export const MODE_BY_ID = Object.fromEntries(MODES.map((mode) => [mode.id, mode])) as Record<ModeId, ModeDef>;
-
-export const LOGO_STYLES: { id: LogoStyle; label: string; templates: string[] }[] = [
-  { id: "3d", label: "3D", templates: ["ai-intro", "geo-abstract", "hud-interface", "logo-dynamic"] },
-  { id: "glass", label: "Shisha", templates: ["glass-type", "liquid-motion", "logo-dynamic"] },
-  { id: "neon", label: "Neon", templates: ["neon-tech", "hud-interface", "ai-intro"] },
-  { id: "cinematic", label: "Kinematik", templates: ["cinematic-luxury", "logo-dynamic", "brand-intro", "logo-reveal"] },
-];
 
 export const DURATIONS: DurationSec[] = [15, 30, 60, 90];
 

@@ -20,7 +20,7 @@ export default function ErrorState({
         Nimadir notoʻgʻri ketdi
       </h1>
       <p className="mt-3 max-w-md text-sm text-muted">
-        Sahifani qayta yuklab koʻring. Muammo takrorlansa, shablonlar roʻyxatiga qayting.
+        Sahifani qayta yuklab koʻring. Muammo takrorlansa, bosh sahifaga qayting.
       </p>
       <button type="button" className="btn mt-6" data-variant="primary" onClick={reset}>
         Qayta urinish

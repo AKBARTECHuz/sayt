@@ -1,4 +1,14 @@
-# FREUS AI — holat (2026-11-27)
+# FREUS AI — holat
+
+> **2026-11-29:** barcha shablonlar egasining soʻrovi bilan olib tashlandi
+> (`packages/templates/src/templates/`, `/templates`, `/create/[id]`, `/dev/qa`,
+> `public/previews/`). Ular git tarixida saqlanadi. Video tizimi (Remotion asosi,
+> studiya, AI storyboard, render) qoldi; shablon qoʻshish tartibi
+> `packages/templates/src/registry.ts` boshida yozilgan. Shablon yoʻqligida studiya
+> «Hozircha shablon yoʻq» deydi va API `no_templates` (503) qaytaradi.
+> Quyidagi eski yozuvlar shablonlar olib tashlanishidan oldingi holat haqida.
+
+## Avvalgi holat (2026-11-27)
 
 Bu arxiv **tugallanmagan** ishning snapshot'i. Quyida nima ishlaydi va nima
 ishlamaydi — tekshirilgan holatda yozilgan.

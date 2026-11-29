@@ -20,9 +20,8 @@ const OFF_TOPIC_START = "Men faqat video va motion dizayn";
 
 const NAV = [
   { href: "#features", label: "Imkoniyatlar" },
-  { href: "#shablonlar", label: "Videolar" },
+  { href: "#videolar", label: "Videolar" },
   { href: "/yaratish", label: "Studiya" },
-  { href: "/templates", label: "Shablonlar" },
 ];
 
 const EXAMPLES = [

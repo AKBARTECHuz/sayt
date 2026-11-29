@@ -1,27 +1,16 @@
 import type { FieldDef, TemplateContent, TemplateDefinition } from "./types";
-import { kineticType } from "./templates/kinetic-type";
-import { promoBurst } from "./templates/promo-burst";
-import { productSpotlight } from "./templates/product-spotlight";
-import { appShowcase } from "./templates/app-showcase";
-import { logoReveal } from "./templates/logo-reveal";
-import { corporateClean } from "./templates/corporate-clean";
-import { statsImpact } from "./templates/stats-impact";
-import { socialQuote } from "./templates/social-quote";
-import { eventAnnounce } from "./templates/event-announce";
-import { brandIntro } from "./templates/brand-intro";
-import { aiIntro } from "./templates/ai-intro";
-import { logoDynamic } from "./templates/logo-dynamic";
-import { webShowcase } from "./templates/web-showcase";
-import { cinematicLuxury } from "./templates/cinematic-luxury";
-import { glassType } from "./templates/glass-type";
-import { liquidMotion } from "./templates/liquid-motion";
-import { product3d } from "./templates/product-3d";
-import { neonTech } from "./templates/neon-tech";
-import { editorial } from "./templates/editorial";
-import { geoAbstract } from "./templates/geo-abstract";
-import { boldType } from "./templates/bold-type";
-import { hudInterface } from "./templates/hud-interface";
-import { socialReel } from "./templates/social-reel";
+
+/*
+ * Template registry — currently empty: the site owner adds their own templates.
+ *
+ * To add one:
+ *   1. Create src/templates/<id>.tsx exporting a `TemplateDefinition` (see types.ts).
+ *   2. Import it here and add it to RAW_TEMPLATES.
+ *   3. Run `npm run gen:templates` (also runs on `npm run build`) to refresh
+ *      apps/web/src/generated/templates.json.
+ *   4. Optional poster image: apps/web/public/previews/<id>.webp
+ * The studio, the AI storyboard API and the renderer pick it up automatically.
+ */
 
 /** Trims authored stress strings to each field's limit, word-safe: stress data
  * must represent the worst *allowed* input, not invalid input. */
@@ -38,31 +27,7 @@ function clampToLimits(content: TemplateContent, fields: FieldDef[]): TemplateCo
   return out;
 }
 
-const RAW_TEMPLATES: TemplateDefinition[] = [
-  kineticType,
-  promoBurst,
-  productSpotlight,
-  appShowcase,
-  logoReveal,
-  corporateClean,
-  statsImpact,
-  socialQuote,
-  eventAnnounce,
-  brandIntro,
-  logoDynamic,
-  aiIntro,
-  webShowcase,
-  cinematicLuxury,
-  glassType,
-  liquidMotion,
-  product3d,
-  neonTech,
-  editorial,
-  geoAbstract,
-  boldType,
-  hudInterface,
-  socialReel,
-];
+const RAW_TEMPLATES: TemplateDefinition[] = [];
 
 export const TEMPLATES: TemplateDefinition[] = RAW_TEMPLATES.map((template) => ({
   ...template,
@@ -74,7 +39,5 @@ export const TEMPLATE_IDS = TEMPLATES.map((t) => t.id);
 export function getTemplate(id: string): TemplateDefinition | undefined {
   return TEMPLATES.find((t) => t.id === id);
 }
-
-export const DEFAULT_TEMPLATE = TEMPLATES[0] as TemplateDefinition;
 
 export const CATEGORIES = Array.from(new Set(TEMPLATES.map((t) => t.category)));

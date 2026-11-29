@@ -4,7 +4,6 @@ import { TEMPLATE_META } from "@/lib/template-data";
 import {
   CLIPS_FOR_DURATION,
   DURATIONS,
-  LOGO_STYLES,
   MODE_BY_ID,
   PROMPT_MAX,
   type DurationSec,
@@ -53,6 +52,8 @@ function stylePool(styleId: string, format: string): string[] {
     .map((t) => t.id);
   return [styleId, ...close];
 }
+
+const NO_TEMPLATES = "Hozircha shablon yoʻq. Video yaratish uchun avval shablon qoʻshing.";
 
 /* ---------- helpers ---------- */
 const LANGUAGE_NAME = { uz: "Uzbek (Latin script)", ru: "Russian", en: "English" } as const;
@@ -148,6 +149,10 @@ function outputSchema(ids: string[]) {
 }
 
 export async function POST(request: Request) {
+  // No templates installed yet: answer before spending an AI request.
+  if (TEMPLATE_META.length === 0) {
+    return Response.json({ error: NO_TEMPLATES, code: "no_templates" }, { status: 503 });
+  }
   const remaining = takeAiSlot(clientKey(request));
   if (remaining < 0) {
     return Response.json(
@@ -168,10 +173,7 @@ export async function POST(request: Request) {
   if (body.styleId && !reference) {
     return Response.json({ error: "Tanlangan video bu formatni qoʻllamaydi. Boshqa format tanlang." }, { status: 400 });
   }
-  let pool = reference ? stylePool(reference.id, body.format) : body.templateIds.length > 0 ? body.templateIds : mode.templates;
-  if (body.mode === "logo" && body.style && body.templateIds.length === 0) {
-    pool = LOGO_STYLES.find((s) => s.id === body.style)?.templates ?? pool;
-  }
+  const pool = reference ? stylePool(reference.id, body.format) : body.templateIds.length > 0 ? body.templateIds : TEMPLATE_META.map((t) => t.id);
   const templates = pool
     .map((id) => TEMPLATE_META.find((t) => t.id === id))
     .filter((t): t is TemplateMeta => Boolean(t) && t!.formats.includes(body.format));

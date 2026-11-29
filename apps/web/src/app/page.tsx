@@ -4,7 +4,7 @@ import { AiLanding } from "@/components/ai/AiLanding";
 export default function HomePage() {
   return (
     <AiLanding>
-      <section id="shablonlar" aria-labelledby="videos-title" className="ai-videos">
+      <section id="videolar" aria-labelledby="videos-title" className="ai-videos">
         <div className="container-page">
           <div className="ai-videos-head">
             <h2 id="videos-title">Videolar</h2>
