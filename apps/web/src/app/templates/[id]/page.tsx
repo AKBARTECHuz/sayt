@@ -1,7 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { TEMPLATE_META, getMeta } from "@/lib/template-data";
-import { CatalogProvider } from "@/components/catalog/CatalogContext";
 import { TemplateDetail } from "@/components/catalog/TemplateDetail";
 
 export function generateStaticParams() {
@@ -25,8 +24,8 @@ export default async function TemplatePage({ params }: { params: Promise<{ id: s
   if (!meta) notFound();
   const related = TEMPLATE_META.filter((t) => t.id !== meta.id && t.catalog.categories.some((c) => meta.catalog.categories.includes(c))).slice(0, 8);
   return (
-    <CatalogProvider related={TEMPLATE_META}>
+    <>
       <TemplateDetail template={meta} related={related} />
-    </CatalogProvider>
+    </>
   );
 }

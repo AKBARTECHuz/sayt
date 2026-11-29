@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ROW_BY_ID, formatDuration } from "@/lib/catalog";
 import type { TemplateMeta } from "@/lib/types";
-import { useCatalog } from "./CatalogContext";
 import { LivePreview } from "./LivePreview";
 
 /** One hover preview at a time across the whole page. */
@@ -18,11 +17,9 @@ function setActive(id: string | null) {
 /** YouTube-style video card: big rounded thumbnail, live preview on hover,
  * channel mark, two-line title and a quiet meta line. */
 export function VideoCard({ template, priority = false }: { template: TemplateMeta; priority?: boolean }) {
-  const { open } = useCatalog();
   const [hovering, setHovering] = useState(false);
   const [canHover, setCanHover] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const button = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const media = window.matchMedia("(hover: hover) and (pointer: fine)");
@@ -61,14 +58,12 @@ export function VideoCard({ template, priority = false }: { template: TemplateMe
 
   return (
     <article className="group" onMouseEnter={start} onMouseLeave={stop}>
-      <button
-        ref={button}
-        type="button"
-        onClick={() => open(template, button.current)}
+      <Link
+        href={`/templates/${template.id}`}
         onFocus={start}
         onBlur={stop}
         className="block w-full text-left"
-        aria-label={`${template.name} — koʻrish oynasini ochish`}
+        aria-label={`${template.name} — toʻliq ekranda koʻrish`}
       >
         <div className="media-16x9 overflow-hidden rounded-[12px] bg-[#111216] transition-[border-radius] duration-300 group-hover:rounded-[6px]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -84,15 +79,15 @@ export function VideoCard({ template, priority = false }: { template: TemplateMe
             {formatDuration(template.defaultDurationSec)}
           </span>
         </div>
-      </button>
+      </Link>
       <div className="flex gap-3 pt-3">
-        <button type="button" tabIndex={-1} onClick={() => open(template, button.current)} className="min-w-0 flex-1 text-left">
+        <Link href={`/templates/${template.id}`} tabIndex={-1} className="min-w-0 flex-1 text-left">
           <h3 className="line-clamp-2 text-[16px] font-semibold leading-snug text-text">{template.name}</h3>
           <p className="mt-1 truncate text-[14px] text-muted">FREUS AI · {rowTitle}</p>
           <p className="truncate text-[13px] text-faint">
             {template.formats.length} format · {template.scenes.length} sahna{template.catalog.tier === "free" ? " · Bepul" : ""}
           </p>
-        </button>
+        </Link>
         <Link
           href={`/create/${template.id}`}
           className="btn mt-0.5 shrink-0 self-start hover:!bg-white hover:!text-[#0a0a0b] lg:opacity-0 lg:group-hover:opacity-100 lg:focus:opacity-100"

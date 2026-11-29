@@ -1,11 +1,10 @@
 import { TEMPLATE_META } from "@/lib/template-data";
-import { CatalogProvider } from "@/components/catalog/CatalogContext";
 import { RibbonHero } from "@/components/catalog/RibbonHero";
 import { VideoCard } from "@/components/catalog/VideoCard";
 
 export default function HomePage() {
   return (
-    <CatalogProvider related={TEMPLATE_META}>
+    <>
       <RibbonHero />
       <section id="shablonlar" aria-labelledby="videos-title" className="scroll-mt-20 pb-16 pt-6 md:pt-10">
         <div className="container-page">
@@ -21,6 +20,6 @@ export default function HomePage() {
           </ul>
         </div>
       </section>
-    </CatalogProvider>
+    </>
   );
 }
