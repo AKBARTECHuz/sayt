@@ -622,7 +622,7 @@ select.input {
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(58% 46% at 50% 54%, rgba(5, 5, 7, 0.9) 0%, rgba(5, 5, 7, 0.62) 50%, rgba(5, 5, 7, 0) 84%),
+    radial-gradient(60% 48% at 50% 54%, rgba(5, 5, 7, 0.96) 0%, rgba(5, 5, 7, 0.9) 40%, rgba(5, 5, 7, 0.5) 64%, rgba(5, 5, 7, 0) 88%),
     linear-gradient(180deg, rgba(5, 5, 7, 0) 72%, #050507 100%);
 }
 
@@ -774,11 +774,44 @@ select.input {
   animation-direction: reverse;
 }
 
-.hero-fallback-row img {
-  width: 340px;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
+.hero-fallback-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 360px;
+  aspect-ratio: 2.1 / 1.32;
+  padding: 22px;
   border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(135deg, #0d0f14, #040406);
+  color: #fff;
+}
+
+.hero-fallback-card[data-variant="1"] {
+  background: linear-gradient(135deg, #f4f1ea, #e7e2d8);
+  color: #0b0b0c;
+}
+
+.hero-fallback-card[data-variant="2"] {
+  background: linear-gradient(135deg, #1d4fe0, #0a1a52);
+}
+
+.hero-fallback-card[data-variant="3"] {
+  background: linear-gradient(135deg, #1b1d23, #0f1014);
+}
+
+.hero-fallback-card span {
+  font: 500 11px var(--font-plex-mono), monospace;
+  letter-spacing: 0.14em;
+  opacity: 0.75;
+}
+
+.hero-fallback-card strong {
+  font-family: var(--font-inter-tight), "Inter", sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
 }
 
 @media (max-width: 640px) {

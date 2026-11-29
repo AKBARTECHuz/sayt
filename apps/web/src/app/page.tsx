@@ -1,14 +1,12 @@
 import { TEMPLATE_META } from "@/lib/template-data";
-import { RIBBON_IDS } from "@/lib/catalog";
 import { CatalogProvider } from "@/components/catalog/CatalogContext";
 import { RibbonHero } from "@/components/catalog/RibbonHero";
 import { VideoCard } from "@/components/catalog/VideoCard";
 
 export default function HomePage() {
-  const ribbon = RIBBON_IDS.map((id) => TEMPLATE_META.find((t) => t.id === id)).filter((t): t is (typeof TEMPLATE_META)[number] => Boolean(t));
   return (
     <CatalogProvider related={TEMPLATE_META}>
-      <RibbonHero templates={ribbon} />
+      <RibbonHero />
       <section id="shablonlar" aria-labelledby="videos-title" className="scroll-mt-20 pb-16 pt-6 md:pt-10">
         <div className="container-page">
           <h2 id="videos-title" className="sr-only">

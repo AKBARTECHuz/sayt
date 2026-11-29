@@ -1,35 +1,32 @@
 "use client";
 
 /**
- * Home intro: a continuous 3D ribbon of FREUS templates flowing through space
- * behind a business headline. It plays on load — no scrolling required.
+ * Home intro: a continuous 3D ribbon of message cards — plain, serious ideas
+ * about business and brand — flowing through space behind the headline.
+ * It plays on load — no scrolling required.
  *
  * Geometry follows the "video ribbon" rail: a centripetal Catmull-Rom path
  * that starts small and far away, swings close in a shallow arc, wraps the
  * left edge and runs away along the top. Cards are a two-sided strip (the
- * back face flips uv.x so artwork never mirrors). The strip loops forever;
- * scroll velocity adds speed and the pointer gently steers the camera.
- * Without WebGL a CSS poster wall takes its place.
+ * back face flips uv.x so text never mirrors). Cards are drawn on canvas at
+ * up to 2048 px wide and mipmapped, so they stay crisp near and far. The strip
+ * loops forever; scroll adds speed and the pointer gently steers the camera.
+ * Without WebGL the same cards drift as a tilted HTML wall.
  */
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowRight } from "lucide-react";
-import type { TemplateMeta } from "@/lib/types";
-import { useCatalog } from "./CatalogContext";
+import { HERO_MESSAGES, drawHeroCard, loadCardFonts } from "@/lib/hero-cards";
 
 const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const span = (p: number, a: number, b: number) => clamp((p - a) / (b - a));
 
-export function RibbonHero({ templates }: { templates: TemplateMeta[] }) {
-  const { open } = useCatalog();
+export function RibbonHero() {
   const stage = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const copy = useRef<HTMLDivElement>(null);
-  const name = useRef<HTMLDivElement>(null);
   const [fallback, setFallback] = useState(false);
   const [ready, setReady] = useState(false);
-  const openRef = useRef(open);
-  openRef.current = open;
 
   useEffect(() => {
     // Headline entrance runs even before WebGL is up.
@@ -97,25 +94,35 @@ export function RibbonHero({ templates }: { templates: TemplateMeta[] }) {
       const CARD_H = 1.32;
       const GAP = 0.06;
       const STEP = CARD_W + GAP;
-      const NX = 28;
+      const NX = 40;
       const NY = 3;
-      const loader = new THREE.TextureLoader();
-      const textures = templates.map((template) => {
-        const slot = { tex: null as null | InstanceType<typeof THREE.Texture>, cover: new THREE.Vector2(1, 1), ready: 0, template };
-        loader.load(template.media.poster, (tex) => {
-          tex.colorSpace = THREE.NoColorSpace;
-          tex.minFilter = THREE.LinearFilter;
-          tex.magFilter = THREE.LinearFilter;
-          tex.generateMipmaps = false;
-          tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-          const img = tex.image as HTMLImageElement;
-          const va = img.width / img.height;
-          const ca = CARD_W / CARD_H;
-          slot.cover.set(va > ca ? ca / va : 1, va > ca ? 1 : va / ca);
-          slot.tex = tex;
-          slot.ready = 1;
-        });
-        return slot;
+      const small = window.innerWidth < 768;
+      const TEX_W = small ? 1024 : 2048;
+      const TEX_H = Math.round((TEX_W * CARD_H) / CARD_W);
+      const fonts = await loadCardFonts();
+      const mark = await new Promise<HTMLImageElement | null>((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = "/brand/freus-mark.png";
+      });
+      if (disposed) {
+        renderer.dispose();
+        return;
+      }
+      const maxAniso = renderer.capabilities.getMaxAnisotropy();
+      const textures = HERO_MESSAGES.map((message, index) => {
+        const c = document.createElement("canvas");
+        c.width = TEX_W;
+        c.height = TEX_H;
+        drawHeroCard(c, message, index, fonts, mark);
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.NoColorSpace;
+        tex.generateMipmaps = true;
+        tex.minFilter = THREE.LinearMipmapLinearFilter;
+        tex.magFilter = THREE.LinearFilter;
+        tex.anisotropy = maxAniso;
+        return { tex, cover: new THREE.Vector2(1, 1), ready: 1 };
       });
 
       const vs = `varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
@@ -131,7 +138,7 @@ void main(){
   gl_FragColor=vec4(mix(c,vec3(1.),edge*.14),a*alpha);
 }`;
 
-      // Enough cards to fill the whole rail, cycling through the templates.
+      // Enough cards to fill the whole rail, cycling through the messages.
       const COUNT = Math.ceil(PATH_L / STEP) + 1;
       const LOOP = COUNT * STEP;
       const placeholder = new THREE.DataTexture(new Uint8Array([20, 20, 22, 255]), 1, 1);
@@ -190,38 +197,6 @@ void main(){
         }
       };
       window.addEventListener("scroll", onScroll, { passive: true });
-
-      /* ---------- hover + click on cards ---------- */
-      const raycaster = new THREE.Raycaster();
-      const ndc = new THREE.Vector2();
-      const pick = (clientX: number, clientY: number) => {
-        const box = stageEl.getBoundingClientRect();
-        ndc.set(((clientX - box.left) / box.width) * 2 - 1, -((clientY - box.top) / box.height) * 2 + 1);
-        raycaster.setFromCamera(ndc, camera);
-        const hits = raycaster.intersectObjects(cards.filter((c) => c.mesh.visible).map((c) => c.mesh), false);
-        const mesh = hits[0]?.object;
-        return mesh ? cards.find((c) => c.mesh === mesh) ?? null : null;
-      };
-      const onMove = (e: PointerEvent) => {
-        const overUi = Boolean((e.target as HTMLElement).closest("a,button,h1,p"));
-        const hovered = overUi ? null : pick(e.clientX, e.clientY);
-        stageEl.style.cursor = hovered ? "pointer" : "";
-        const el = name.current;
-        if (!el) return;
-        el.style.opacity = hovered ? "1" : "0";
-        if (hovered) {
-          const box = stageEl.getBoundingClientRect();
-          el.textContent = hovered.slot.template.name;
-          el.style.transform = `translate(${e.clientX - box.left + 14}px,${e.clientY - box.top + 16}px)`;
-        }
-      };
-      const onClick = (e: MouseEvent) => {
-        if ((e.target as HTMLElement).closest("a,button,h1,p")) return;
-        const hit = pick(e.clientX, e.clientY);
-        if (hit) openRef.current(hit.slot.template);
-      };
-      stageEl.addEventListener("pointermove", onMove);
-      stageEl.addEventListener("click", onClick);
 
       /* ---------- pose ---------- */
       const op = new THREE.Vector3();
@@ -296,13 +271,11 @@ void main(){
         window.removeEventListener("resize", resize);
         window.removeEventListener("pointermove", onPointer);
         window.removeEventListener("scroll", onScroll);
-        stageEl.removeEventListener("pointermove", onMove);
-        stageEl.removeEventListener("click", onClick);
         for (const c of cards) {
           c.geo.dispose();
           c.mat.dispose();
         }
-        for (const t of textures) t.tex?.dispose();
+        for (const t of textures) t.tex.dispose();
         placeholder.dispose();
         renderer.dispose();
       };
@@ -312,7 +285,7 @@ void main(){
       disposed = true;
       cleanup();
     };
-  }, [templates]);
+  }, []);
 
   return (
     <section ref={stage} className="hero-stage" aria-labelledby="hero-title" data-ready={ready ? "true" : undefined}>
@@ -321,9 +294,11 @@ void main(){
         <div className="hero-fallback" aria-hidden="true">
           {[0, 1, 2].map((row) => (
             <div key={row} className="hero-fallback-row" data-reverse={row % 2 ? "true" : undefined}>
-              {[...templates, ...templates].map((t, i) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img key={`${t.id}-${i}`} src={t.media.poster} alt="" loading="lazy" />
+              {[...HERO_MESSAGES, ...HERO_MESSAGES].map((m, i) => (
+                <div key={`${m.label}-${i}`} className="hero-fallback-card" data-variant={(i % 4).toString()}>
+                  <span>{`${String((i % HERO_MESSAGES.length) + 1).padStart(2, "0")} · ${m.label.toUpperCase()}`}</span>
+                  <strong>{m.text}</strong>
+                </div>
               ))}
             </div>
           ))}
@@ -350,7 +325,6 @@ void main(){
           </a>
         </div>
       </div>
-      <div ref={name} className="ribbon-name" aria-hidden="true" />
     </section>
   );
 }
