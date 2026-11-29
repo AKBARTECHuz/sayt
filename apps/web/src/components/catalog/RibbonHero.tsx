@@ -21,8 +21,8 @@ const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const span = (p: number, a: number, b: number) => clamp((p - a) / (b - a));
 
-export function RibbonHero() {
-  const stage = useRef<HTMLElement>(null);
+export function RibbonHero({ backdrop = false }: { backdrop?: boolean } = {}) {
+  const stage = useRef<HTMLElement & HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const copy = useRef<HTMLDivElement>(null);
   const [fallback, setFallback] = useState(false);
@@ -37,6 +37,9 @@ export function RibbonHero() {
   useEffect(() => {
     let disposed = false;
     let cleanup = () => {};
+
+    // The backdrop is hidden on phones (CSS); don't spend a WebGL context there.
+    if (backdrop && window.matchMedia("(max-width: 680px)").matches) return;
 
     (async () => {
       const THREE = await import("three");
@@ -285,7 +288,33 @@ void main(){
       disposed = true;
       cleanup();
     };
-  }, []);
+  }, [backdrop]);
+
+  const fallbackWall = fallback ? (
+    <div className="hero-fallback" aria-hidden="true">
+      {[0, 1, 2].map((row) => (
+        <div key={row} className="hero-fallback-row" data-reverse={row % 2 ? "true" : undefined}>
+          {[...HERO_MESSAGES, ...HERO_MESSAGES].map((m, i) => (
+            <div key={`${m.label}-${i}`} className="hero-fallback-card" data-variant={(i % 4).toString()}>
+              <span>{`${String((i % HERO_MESSAGES.length) + 1).padStart(2, "0")} · ${m.label.toUpperCase()}`}</span>
+              <strong>{m.text}</strong>
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  ) : null;
+
+  if (backdrop) {
+    // Background-only ribbon for the AI hero: no copy, no pointer capture.
+    return (
+      <div ref={stage} className="ribbon-backdrop" aria-hidden="true">
+        <canvas ref={canvas} className="hero-gl" />
+        {fallbackWall}
+        <div className="ribbon-backdrop-shade" />
+      </div>
+    );
+  }
 
   return (
     <section ref={stage} className="hero-stage" aria-labelledby="hero-title" data-ready={ready ? "true" : undefined}>

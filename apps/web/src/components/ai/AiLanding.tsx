@@ -4,6 +4,7 @@ import "./ai-landing.css";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { RibbonHero } from "@/components/catalog/RibbonHero";
 
 /**
  * FREUS AI — AI section: hero composer + "how the director thinks" chat panel.
@@ -17,9 +18,9 @@ const STUDIO_KEY = "freus-studio-v1";
 
 const NAV = [
   { href: "#features", label: "Imkoniyatlar" },
-  { href: "/templates", label: "Shablonlar" },
+  { href: "#shablonlar", label: "Videolar" },
   { href: "/yaratish", label: "Studiya" },
-  { href: "/", label: "Bosh sahifa" },
+  { href: "/templates", label: "Shablonlar" },
 ];
 
 type Recognition = {
@@ -91,7 +92,7 @@ function maskLine(el: Element, delay: number): Animation {
   );
 }
 
-export function AiLanding() {
+export function AiLanding({ children }: { children?: React.ReactNode }) {
   const router = useRouter();
   const root = useRef<HTMLDivElement>(null);
   const s2 = useRef<HTMLElement>(null);
@@ -344,6 +345,7 @@ export function AiLanding() {
 
       {/* ============================== SECTION 1 ============================== */}
       <section className="section-one" id="home">
+        <RibbonHero backdrop />
         <div className="ai-shell">
           <header className="ai-topbar">
             <Link href="#home" className="ai-logo" aria-label="FREUS AI — yuqoriga" data-enter>
@@ -634,6 +636,8 @@ export function AiLanding() {
           </div>
         </div>
       </section>
+
+      {children}
     </div>
   );
 }

@@ -57,8 +57,8 @@ export function Header() {
   const [mobileSearch, setMobileSearch] = useState(false);
   const isAll = pathname.startsWith("/templates");
 
-  // The AI section has its own full-screen top bar.
-  if (pathname === "/ai") return null;
+  // The home page (AI section) has its own full-screen top bar.
+  if (pathname === "/" || pathname === "/ai") return null;
 
   return (
     <header className="glass fixed inset-x-0 top-0 z-50 border-b border-border">
@@ -70,9 +70,6 @@ export function Header() {
           </Suspense>
         </div>
         <nav className="ml-auto flex items-center gap-1 md:ml-0" aria-label="Asosiy navigatsiya">
-          <Link href="/ai" className="btn hidden md:inline-flex" data-variant="ghost" data-size="sm">
-            AI chat
-          </Link>
           <Link
             href="/templates"
             className="btn hidden lg:inline-flex"
