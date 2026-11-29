@@ -204,14 +204,15 @@ export async function POST(request: Request) {
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     console.error("[storyboard] gateway error:", message);
-    const auth = /auth|token|key|401|403|unauthor/i.test(message);
+    const setup = /credit card|billing|payment|auth|token|api key|401|403|unauthor/i.test(message);
     return Response.json(
       {
-        error: auth
-          ? "AI xizmati hali ulanmagan (Vercel AI Gateway ruxsati topilmadi)."
+        error: setup
+          ? "AI xizmati hali faollashtirilmagan. Hozircha 2-bosqichda shablonlarni “+” bilan qoʻlda qoʻshib, matnini oʻzingiz yozishingiz mumkin."
           : "AI hozir javob bermadi. Birozdan keyin qayta urinib koʻring.",
+        code: setup ? "ai_not_enabled" : "ai_unavailable",
       },
-      { status: auth ? 503 : 502 },
+      { status: setup ? 503 : 502 },
     );
   }
 
