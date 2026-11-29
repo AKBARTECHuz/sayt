@@ -194,11 +194,19 @@ export function drawHeroCard(
   const markSize = 40 * u;
   const fy = H - pad - markSize;
   if (mark && mark.complete && mark.naturalWidth) {
-    ctx.save();
-    roundRect(ctx, pad, fy, markSize, markSize, markSize / 2);
-    ctx.clip();
-    ctx.drawImage(mark, pad, fy, markSize, markSize);
-    ctx.restore();
+    if (variant === "ivory") {
+      // On a light card the glass mark sits on a deliberate dark badge.
+      const badge = ctx.createRadialGradient(pad + markSize / 2, fy + markSize * 0.35, 0, pad + markSize / 2, fy + markSize / 2, markSize * 0.6);
+      badge.addColorStop(0, "#1a1d26");
+      badge.addColorStop(1, "#08090c");
+      ctx.fillStyle = badge;
+      roundRect(ctx, pad, fy, markSize, markSize, markSize / 2);
+      ctx.fill();
+      const inset = markSize * 0.18;
+      ctx.drawImage(mark, pad + inset, fy + inset, markSize - inset * 2, markSize - inset * 2);
+    } else {
+      ctx.drawImage(mark, pad, fy, markSize, markSize);
+    }
   }
   ctx.font = `500 ${19 * u}px ${fonts.mono}`;
   ctx.fillStyle = palette.soft;
