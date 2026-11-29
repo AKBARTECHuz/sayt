@@ -51,6 +51,7 @@ export async function POST(request: Request) {
     return Response.json({ error: "Oxirgi xabar foydalanuvchidan boʻlishi kerak.", code: "bad_request" }, { status: 400 });
   }
 
+  let streamError: unknown = null;
   const result = streamText({
     model: MODEL,
     system: SYSTEM,
@@ -58,6 +59,10 @@ export async function POST(request: Request) {
     maxOutputTokens: 700,
     temperature: 0.5,
     abortSignal: AbortSignal.timeout(55_000),
+    // textStream ends quietly on provider errors; keep the real cause for the reply.
+    onError: ({ error }) => {
+      streamError = error;
+    },
   });
 
   // Surface setup errors (no Gateway credits, auth) as JSON before streaming starts.
@@ -66,7 +71,11 @@ export async function POST(request: Request) {
   try {
     first = await iterator.next();
   } catch (error) {
-    const failure = gatewayErrorMessage(error);
+    const failure = gatewayErrorMessage(streamError ?? error);
+    return Response.json({ error: failure.error, code: failure.code }, { status: failure.status });
+  }
+  if (first.done && streamError) {
+    const failure = gatewayErrorMessage(streamError);
     return Response.json({ error: failure.error, code: failure.code }, { status: failure.status });
   }
 
@@ -89,7 +98,7 @@ export async function POST(request: Request) {
           ),
         );
       } catch (error) {
-        const failure = gatewayErrorMessage(error);
+        const failure = gatewayErrorMessage(streamError ?? error);
         controller.enqueue(encoder.encode(`\u0000ERROR ${JSON.stringify({ error: failure.error })}`));
       } finally {
         controller.close();
