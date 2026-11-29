@@ -59,7 +59,7 @@ export const DEFAULT_SETTINGS: Settings = {
   replyStyle: "short",
   enterToSend: true,
   showTokens: true,
-  saveChat: true,
+  saveChat: false,
   videoLanguage: "uz",
   videoFormat: "16:9",
   videoDuration: 30,
@@ -91,6 +91,8 @@ export const readSettings = (): Settings => {
   // Older versions stored only the Uzbek script.
   if (settings.uiScript === "cyrl" && !hasKey(SETTINGS_KEY, "uiLanguage")) settings.uiLanguage = "uz-cyrl";
   delete settings.uiScript;
+  // v2: "save chat" became opt-in. Earlier versions stored it with every change.
+  if (!hasKey(SETTINGS_KEY, "v")) settings.saveChat = false;
   return settings;
 };
 
@@ -116,7 +118,7 @@ export function updateProfile(patch: Partial<Profile>) {
 }
 
 export function updateSettings(patch: Partial<Settings>) {
-  write(SETTINGS_KEY, { ...readSettings(), ...patch });
+  write(SETTINGS_KEY, { ...readSettings(), ...patch, v: 2 });
 }
 
 export function signOut() {

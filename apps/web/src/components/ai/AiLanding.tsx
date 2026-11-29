@@ -207,7 +207,7 @@ export function AiLanding({ children }: { children?: React.ReactNode }) {
   useEffect(() => {
     const page = root.current;
     if (!page) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches || readSettings().reduceMotion;
+    const reduce = readSettings().reduceMotion;
     if (reduce) {
       setIntroDone(true);
       setFeaturesDone(true);
@@ -378,7 +378,7 @@ export function AiLanding({ children }: { children?: React.ReactNode }) {
       setPlaceholder(t("Video haqida yozing…"));
       return;
     }
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || settings.reduceMotion) {
+    if (settings.reduceMotion) {
       setPlaceholder(t(EXAMPLES[0] ?? ""));
       return;
     }
@@ -712,7 +712,7 @@ export function AiLanding({ children }: { children?: React.ReactNode }) {
       }
       const go = () => router.push("/yaratish?ai=1");
       const doc = document as Document & { startViewTransition?: (cb: () => Promise<void>) => { finished: Promise<void> } };
-      if (!doc.startViewTransition || readSettings().reduceMotion || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return go();
+      if (!doc.startViewTransition || readSettings().reduceMotion) return go();
       // The composer morphs into the studio form while the studio loads.
       const root = document.documentElement;
       root.classList.add("vt-brief");

@@ -164,16 +164,18 @@
   .scan-percent { right: 18px; bottom: 14px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .scan-beam {
+/* motion is controlled by the site setting (html[data-motion]), not the OS */
+html[data-motion="reduce"] .scan-beam {
     animation: none;
     transform: translateY(60%);
   }
-  .scan-corner,
-  .scan-tag i {
+
+html[data-motion="reduce"] .scan-corner,
+html[data-motion="reduce"] .scan-tag i {
     animation: none;
   }
-}
+
+
 
 /* Viewfinder opening into the finished video. */
 .scan-frame .scan-corner,

@@ -3,11 +3,12 @@
 html:has(.ai-page) {
   scroll-behavior: smooth;
 }
-@media (prefers-reduced-motion: reduce) {
-  html:has(.ai-page) {
+/* motion is controlled by the site setting (html[data-motion]), not the OS */
+html[data-motion="reduce"]:has(.ai-page) {
     scroll-behavior: auto;
   }
-}
+
+
 body.menu-open {
   overflow: hidden;
 }
@@ -86,9 +87,20 @@ body.menu-open {
   opacity: 0.85;
 }
 @media (max-width: 680px) {
-  /* On phones the rail would cross the copy; keep the hero clean. */
+  /* Phones: the ribbon is lifted into the open space above the headline; the copy area stays dark. */
   .ribbon-backdrop {
-    display: none;
+    top: -26dvh;
+  }
+  .ribbon-backdrop-shade {
+    background: linear-gradient(
+      180deg,
+      rgba(12, 12, 12, 0.85) 0%,
+      rgba(12, 12, 12, 0.85) 26%,
+      rgba(12, 12, 12, 0) 36%,
+      rgba(12, 12, 12, 0) 55%,
+      rgba(12, 12, 12, 0.92) 66%,
+      #0c0c0c 80%
+    );
   }
 }
 .ribbon-backdrop .hero-fallback {
@@ -756,30 +768,35 @@ body.menu-open {
 }
 
 /* ============================== ENTRANCE (armed by markup) ============================== */
-@media (prefers-reduced-motion: no-preference) {
-  .ai-page.entrance .section-one [data-enter],
-  .ai-page.entrance .section-one .hl-line {
+/* motion is controlled by the site setting (html[data-motion]), not the OS */
+html:not([data-motion="reduce"]) .ai-page.entrance .section-one [data-enter],
+html:not([data-motion="reduce"]) .ai-page.entrance .section-one .hl-line {
     opacity: 0;
   }
-  .ai-page.entrance .section-one .hl-mask {
+
+html:not([data-motion="reduce"]) .ai-page.entrance .section-one .hl-mask {
     overflow: hidden;
   }
-  .ai-page.entrance-s2 .section-two [data-enter],
-  .ai-page.entrance-s2 .section-two .hl-line {
+
+html:not([data-motion="reduce"]) .ai-page.entrance-s2 .section-two [data-enter],
+html:not([data-motion="reduce"]) .ai-page.entrance-s2 .section-two .hl-line {
     opacity: 0;
   }
-  .ai-page.entrance-s2 .section-two .hl-mask {
+
+html:not([data-motion="reduce"]) .ai-page.entrance-s2 .section-two .hl-mask {
     overflow: hidden;
   }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ai-page *,
-  .ai-page *::before,
-  .ai-page *::after {
+
+
+/* motion is controlled by the site setting (html[data-motion]), not the OS */
+html[data-motion="reduce"] .ai-page *,
+html[data-motion="reduce"] .ai-page *::before,
+html[data-motion="reduce"] .ai-page *::after {
     transition: none !important;
     animation: none !important;
   }
-}
+
+
 
 /* ============================== RESPONSIVE ============================== */
 @media (min-width: 1025px) {
@@ -1354,15 +1371,17 @@ html[data-motion="reduce"] .scan-beam {
 .ai-page.entrance .section-one .hl-line.hl-chars {
   opacity: 1;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .ai-page:not(.chars-go) .hl-chars .ch {
+/* motion is controlled by the site setting (html[data-motion]), not the OS */
+html:not([data-motion="reduce"]) .ai-page:not(.chars-go) .hl-chars .ch {
     opacity: 0;
   }
-  .ai-page.chars-go .hl-chars .ch {
+
+html:not([data-motion="reduce"]) .ai-page.chars-go .hl-chars .ch {
     animation: char-in 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
     animation-delay: calc(260ms + var(--i) * 34ms);
   }
-}
+
+
 @keyframes char-in {
   from { opacity: 0; transform: translate3d(0, 0.55em, 0) rotate(6deg); filter: blur(6px); }
 }
@@ -1374,12 +1393,13 @@ html[data-motion="reduce"] .scan-beam {
   background-clip: text;
   color: transparent;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .ai-page.chars-go .ai-word .ch {
+/* motion is controlled by the site setting (html[data-motion]), not the OS */
+html:not([data-motion="reduce"]) .ai-page.chars-go .ai-word .ch {
     animation: char-in 0.75s cubic-bezier(0.16, 1, 0.3, 1) both, ai-shine 3.4s ease-in-out infinite;
     animation-delay: calc(260ms + var(--i) * 34ms), calc(1.4s + var(--i) * 60ms);
   }
-}
+
+
 @keyframes ai-shine {
   0% { background-position: 100% 0; }
   55%, 100% { background-position: 0% 0; }
@@ -1529,8 +1549,9 @@ html[data-motion="reduce"] .scan-beam {
 html[data-motion="reduce"] .aurora i {
   animation: none !important;
 }
-@media (prefers-reduced-motion: reduce) {
-  .aurora i {
+/* motion is controlled by the site setting (html[data-motion]), not the OS */
+html[data-motion="reduce"] .aurora i {
     animation: none;
   }
-}
+
+

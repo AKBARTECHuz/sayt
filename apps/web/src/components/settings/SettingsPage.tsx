@@ -81,7 +81,7 @@ function Section({ title, desc, children }: { title: string; desc?: string; chil
 function CountUp({ value, format = (n: number) => String(n) }: { value: number; format?: (n: number) => string }) {
   const [shown, setShown] = useState(0);
   useEffect(() => {
-    if (document.documentElement.dataset.motion === "reduce" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (document.documentElement.dataset.motion === "reduce") {
       setShown(value);
       return;
     }
@@ -423,7 +423,7 @@ export function SettingsPage() {
                   ]}
                 />
               </Row>
-              <Row title={t("3D lenta fon")} desc={t("Bosh sahifadagi harakatlanuvchi lenta (kompyuterda).")}>
+              <Row title={t("3D lenta fon")} desc={t("Bosh sahifadagi harakatlanuvchi 3D lenta.")}>
                 <Switch label={t("3D lenta fon")} checked={settings.ribbon} onChange={(v) => setS({ ribbon: v })} />
               </Row>
               <Row title={t("Yozilayotgan misollar")} desc={t("Input ichida misol soʻrovlar oʻzi yozilib turadi.")}>

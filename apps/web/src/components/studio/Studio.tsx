@@ -75,7 +75,7 @@ type AiState =
   | { status: "error"; message: string; notes?: string[] };
 
 const reduceMotion = () =>
-  typeof window !== "undefined" && (window.matchMedia("(prefers-reduced-motion: reduce)").matches || readSettings().reduceMotion);
+  typeof window !== "undefined" && readSettings().reduceMotion;
 
 function fmt(seconds: number) {
   const s = Math.round(seconds);

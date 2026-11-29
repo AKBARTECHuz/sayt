@@ -88,16 +88,17 @@ body {
   outline-offset: 2px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+/* motion is controlled by the site setting (html[data-motion]), not the OS */
+html[data-motion="reduce"] *,
+html[data-motion="reduce"] *::before,
+html[data-motion="reduce"] *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-}
+
+
 
 /* ---------------------------------------------------------------- layout */
 /* Component classes live in a layer so Tailwind utilities (hidden, pl-11,
@@ -826,17 +827,19 @@ select.input {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-line,
-  .hero-kicker,
-  .hero-sub,
-  .hero-actions {
+/* motion is controlled by the site setting (html[data-motion]), not the OS */
+html[data-motion="reduce"] .hero-line,
+html[data-motion="reduce"] .hero-kicker,
+html[data-motion="reduce"] .hero-sub,
+html[data-motion="reduce"] .hero-actions {
     transition: none;
   }
-  .hero-fallback-row {
+
+html[data-motion="reduce"] .hero-fallback-row {
     animation: none;
   }
-}
+
+
 
 .ribbon-name {
   position: absolute;
@@ -938,14 +941,16 @@ select.input {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .marquee {
+/* motion is controlled by the site setting (html[data-motion]), not the OS */
+html[data-motion="reduce"] .marquee {
     overflow-x: auto;
   }
-  .marquee-track {
+
+html[data-motion="reduce"] .marquee-track {
     animation: none;
   }
-}
+
+
 
 .tag {
   display: inline-flex;
@@ -1174,6 +1179,7 @@ select.input {
 html[data-motion="reduce"] .page-enter {
   animation: none;
 }
-@media (prefers-reduced-motion: reduce) {
-  .page-enter { animation: none; }
-}
+/* motion is controlled by the site setting (html[data-motion]), not the OS */
+html[data-motion="reduce"] .page-enter { animation: none; }
+
+

@@ -44,8 +44,6 @@ export function RibbonHero({ backdrop = false, paused = false }: { backdrop?: bo
     let disposed = false;
     let cleanup = () => {};
 
-    // The backdrop is hidden on phones (CSS); don't spend a WebGL context there.
-    if (backdrop && window.matchMedia("(max-width: 680px)").matches) return;
 
     (async () => {
       const THREE = await import("three");
@@ -233,7 +231,7 @@ void main(){
       };
 
       /* ---------- loop (only while on screen) ---------- */
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches || readSettings().reduceMotion;
+      const reduce = readSettings().reduceMotion;
       const CRUISE = 1.25; // rail units per second
       let offset = PATH_L * 0.38; // start with the near arc already filled
       let speed = reduce ? 0 : 9; // whoosh in, then settle to cruise

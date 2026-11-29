@@ -10,7 +10,7 @@ import { Splash } from "@/components/Splash";
 import { PwaSetup } from "@/components/profile/InstallApp";
 
 /* Runs before first paint so a saved light theme or language does not flash. */
-const BOOT = `try{var s=JSON.parse(localStorage.getItem("freus-settings-v1")||"{}"),d=document.documentElement,t=s.theme||"dark";if(t==="system")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";d.dataset.theme=t;d.style.colorScheme=t;d.dataset.motion=s.reduceMotion?"reduce":"full";d.dataset.textSize=s.textSize||"m";var l=s.uiLanguage||(s.uiScript==="cyrl"?"uz-cyrl":"uz");d.lang={uz:"uz","uz-cyrl":"uz-Cyrl",ru:"ru",en:"en"}[l]||"uz";if(!sessionStorage.getItem("freus-splash")&&!s.reduceMotion&&!matchMedia("(prefers-reduced-motion: reduce)").matches){d.dataset.splash="1";sessionStorage.setItem("freus-splash","1")}}catch(e){}`;
+const BOOT = `try{var s=JSON.parse(localStorage.getItem("freus-settings-v1")||"{}"),d=document.documentElement,t=s.theme||"dark";if(t==="system")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";d.dataset.theme=t;d.style.colorScheme=t;d.dataset.motion=s.reduceMotion?"reduce":"full";d.dataset.textSize=s.textSize||"m";var l=s.uiLanguage||(s.uiScript==="cyrl"?"uz-cyrl":"uz");d.lang={uz:"uz","uz-cyrl":"uz-Cyrl",ru:"ru",en:"en"}[l]||"uz";if(!sessionStorage.getItem("freus-splash")&&!s.reduceMotion){d.dataset.splash="1";sessionStorage.setItem("freus-splash","1")}}catch(e){}`;
 
 const inter = Inter({
   subsets: ["latin", "latin-ext", "cyrillic"],
