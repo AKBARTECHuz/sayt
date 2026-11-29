@@ -3,6 +3,7 @@ import { IBM_Plex_Mono, Inter, Inter_Tight } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { PrefsEffects } from "@/components/profile/PrefsEffects";
 
 const inter = Inter({
   subsets: ["latin", "latin-ext", "cyrillic"],
@@ -52,6 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Asosiy kontentga oʻtish
         </a>
+        <PrefsEffects />
         <Header />
         <main id="main" className="min-h-[100dvh] pt-16">
           {children}

@@ -1202,3 +1202,32 @@ body.menu-open {
     max-width: 88%;
   }
 }
+
+/* ============================== PROFILE + SETTINGS HOOKS ============================== */
+.ai-profile {
+  display: inline-flex;
+}
+.overlay-foot .overlay-link {
+  display: block;
+  margin-bottom: 12px;
+  text-align: center;
+  color: #cfcfd2;
+  font-size: 1rem;
+}
+html[data-text-size="s"] .thread .bubble {
+  font-size: 13.5px;
+}
+html[data-text-size="l"] .thread .bubble {
+  font-size: 17.5px;
+}
+html[data-motion="reduce"] .ai-page *,
+html[data-motion="reduce"] .scan-beam,
+html[data-motion="reduce"] .scan-corner {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+html[data-motion="reduce"] .scan-beam {
+  animation: none !important;
+  transform: translateY(60%);
+}

@@ -40,11 +40,48 @@ export function recordUsage(tokens: number, response?: Response): DailyUsage {
   };
   try {
     localStorage.setItem(KEY, JSON.stringify(next));
+    const history = readHistoryMap();
+    history[next.date] = { requests: next.requests, tokens: next.tokens };
+    const keep = Object.keys(history).sort().slice(-60);
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(Object.fromEntries(keep.map((d) => [d, history[d]]))));
   } catch {
     /* ignore */
   }
   window.dispatchEvent(new Event(EVENT));
   return next;
+}
+
+/* ---------- per-day history (last 60 days) ---------- */
+
+const HISTORY_KEY = "freus-usage-history-v1";
+
+export interface DayUsage {
+  date: string;
+  requests: number;
+  tokens: number;
+}
+
+function readHistoryMap(): Record<string, { requests: number; tokens: number }> {
+  try {
+    const raw = localStorage.getItem(HISTORY_KEY);
+    return raw ? (JSON.parse(raw) as Record<string, { requests: number; tokens: number }>) : {};
+  } catch {
+    return {};
+  }
+}
+
+/** The last `days` days, oldest first, including days with no use. */
+export function readHistory(days = 14): DayUsage[] {
+  const map = readHistoryMap();
+  const todayUsage = readUsage();
+  map[todayUsage.date] = { requests: todayUsage.requests, tokens: todayUsage.tokens };
+  const out: DayUsage[] = [];
+  const now = new Date();
+  for (let i = days - 1; i >= 0; i -= 1) {
+    const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - i)).toISOString().slice(0, 10);
+    out.push({ date: d, requests: map[d]?.requests ?? 0, tokens: map[d]?.tokens ?? 0 });
+  }
+  return out;
 }
 
 export function onUsage(listener: () => void): () => void {

@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { RibbonHero } from "@/components/catalog/RibbonHero";
+import { ProfileMenu } from "@/components/profile/ProfileMenu";
+import { CHAT_KEY, readProfile, readSettings, usePrefs } from "@/lib/prefs";
 import { formatTokens, onUsage, readUsage, recordUsage, type DailyUsage } from "@/lib/ai-usage";
 
 /**
@@ -153,12 +155,13 @@ export function AiLanding({ children }: { children?: React.ReactNode }) {
   const [featuresDone, setFeaturesDone] = useState(false);
   const [heroReady, setHeroReady] = useState(false);
   const chatting = messages.length > 0;
+  const { settings } = usePrefs();
 
   /* ---------- entrance choreography ---------- */
   useEffect(() => {
     const page = root.current;
     if (!page) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches || readSettings().reduceMotion;
     if (reduce) {
       setIntroDone(true);
       setFeaturesDone(true);
@@ -185,7 +188,7 @@ export function AiLanding({ children }: { children?: React.ReactNode }) {
         );
       qa(".section-one .nav-links a").forEach((el, i) => push(lift(el, 10, 100 + i * 50)));
       push(lift(q(".section-one .ai-burger"), 10, 160));
-      push(lift(q(".section-one .ai-top-right .ai-start"), 10, 260));
+      push(lift(q(".section-one .ai-top-right .ai-profile"), 10, 260));
       qa(".section-one .hl-line").forEach((el, i) => s1.push(maskLine(el, 200 + i * 90)));
       push(lift(q(".section-one .ai-sub"), 14, 520, 650));
       const shell = q(".section-one .composer-shell");
@@ -321,7 +324,11 @@ export function AiLanding({ children }: { children?: React.ReactNode }) {
       setPlaceholder(chatting ? "Javob yozing yoki aniqlashtiring…" : "Video haqida yozing…");
       return;
     }
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (!settings.typingPlaceholder) {
+      setPlaceholder("Video haqida yozing…");
+      return;
+    }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || settings.reduceMotion) {
       setPlaceholder(EXAMPLES[0] ?? "");
       return;
     }
@@ -355,7 +362,29 @@ export function AiLanding({ children }: { children?: React.ReactNode }) {
     };
     timer = window.setTimeout(tick, 1400);
     return () => window.clearTimeout(timer);
-  }, [text, focused, chatting]);
+  }, [text, focused, chatting, settings.typingPlaceholder, settings.reduceMotion]);
+
+  /* ---------- saved conversation (Settings → Chat → save) ---------- */
+  useEffect(() => {
+    if (!readSettings().saveChat) return;
+    try {
+      const raw = localStorage.getItem(CHAT_KEY);
+      const saved = raw ? (JSON.parse(raw) as ChatMessage[]) : [];
+      if (Array.isArray(saved) && saved.length) setMessages(saved.filter((m) => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string").slice(-40));
+    } catch {
+      /* ignore broken history */
+    }
+  }, []);
+
+  useEffect(() => {
+    if (sending) return;
+    try {
+      if (!settings.saveChat || messages.length === 0) localStorage.removeItem(CHAT_KEY);
+      else localStorage.setItem(CHAT_KEY, JSON.stringify(messages.filter((m) => !m.pending).slice(-40)));
+    } catch {
+      /* storage blocked */
+    }
+  }, [messages, sending, settings.saveChat]);
 
   /* ---------- keep the newest message in view ---------- */
   useEffect(() => {
@@ -376,7 +405,7 @@ export function AiLanding({ children }: { children?: React.ReactNode }) {
       setHint("Bu brauzer ovozli kiritishni qoʻllamaydi. Chrome yoki Edge'da oching.");
       return;
     }
-    rec.lang = "uz-UZ";
+    rec.lang = readSettings().micLanguage;
     rec.continuous = true;
     rec.interimResults = true;
     rec.maxAlternatives = 1;
@@ -448,7 +477,20 @@ export function AiLanding({ children }: { children?: React.ReactNode }) {
         const response = await fetch("/api/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ messages: history }),
+          body: JSON.stringify({
+            messages: history,
+            prefs: (() => {
+              // Read at send time: this callback can outlive a settings change.
+              const now = readSettings();
+              const who = readProfile();
+              return {
+                language: now.aiLanguage,
+                style: now.replyStyle,
+                name: who.name.trim().slice(0, 60),
+                business: who.business.trim().slice(0, 400),
+              };
+            })(),
+          }),
           signal: controller.signal,
         });
         if (!response.ok || !response.body) {
@@ -544,11 +586,26 @@ export function AiLanding({ children }: { children?: React.ReactNode }) {
 
   const newChat = () => {
     abortRef.current?.abort();
+    try {
+      localStorage.removeItem(CHAT_KEY);
+    } catch {
+      /* ignore */
+    }
     setMessages([]);
     setText("");
     setHint("");
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
+
+  const newChatRef = useRef(newChat);
+  useEffect(() => {
+    newChatRef.current = newChat;
+  });
+  useEffect(() => {
+    const onNew = () => newChatRef.current();
+    window.addEventListener("freus-new-chat", onNew);
+    return () => window.removeEventListener("freus-new-chat", onNew);
+  }, []);
 
   const submitHero = () => {
     if (text.trim().length < 2) {
@@ -570,10 +627,10 @@ export function AiLanding({ children }: { children?: React.ReactNode }) {
 
       {/* ============================== SECTION 1 — CHAT ============================== */}
       <section className="section-one" id="home">
-        <RibbonHero backdrop />
+        {settings.ribbon ? <RibbonHero backdrop /> : null}
         <div className="ai-shell">
           <header className="ai-topbar">
-            <Link href="#home" className="ai-logo" aria-label="FREUS AI — yuqoriga" data-enter>
+            <Link href="#home" className="ai-logo" aria-label="FREUS AI — yuqoriga" data-enter data-no-translit>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/brand/freus-mark.png" alt="" width={52} height={52} />
               <span>
@@ -592,9 +649,9 @@ export function AiLanding({ children }: { children?: React.ReactNode }) {
               </ul>
             </nav>
             <div className="ai-top-right">
-              <Link href="/yaratish" className="ai-start" data-enter>
-                Bepul boshlash
-              </Link>
+              <span className="ai-profile" data-enter>
+                <ProfileMenu />
+              </span>
               <button
                 type="button"
                 className="ai-burger"
@@ -615,7 +672,9 @@ export function AiLanding({ children }: { children?: React.ReactNode }) {
             {chatting ? (
               <div className="thread" aria-live="polite">
                 <div className="thread-top">
-                  <span>FREUS AI · video va motion boʻyicha suhbat</span>
+                  <span>
+                    <span data-no-translit>FREUS AI</span> · video va motion boʻyicha suhbat
+                  </span>
                   <button type="button" onClick={newChat}>
                     Yangi suhbat
                   </button>
@@ -623,7 +682,7 @@ export function AiLanding({ children }: { children?: React.ReactNode }) {
                 {messages.map((m) =>
                   m.role === "user" ? (
                     <div key={m.id} className="msg user">
-                      <div className="bubble">
+                      <div className="bubble" data-no-translit>
                         <p className="pre">{m.content}</p>
                       </div>
                       <span className="avatar user">
@@ -636,7 +695,9 @@ export function AiLanding({ children }: { children?: React.ReactNode }) {
                       <div className="msg-col">
                         <div className="bubble" data-error={m.error ? "true" : undefined}>
                           {m.content ? (
-                            <p className="pre">{m.content}</p>
+                            <p className="pre" data-no-translit>
+                              {m.content}
+                            </p>
                           ) : (
                             <span className="typing" aria-label="AI yozmoqda">
                               <i />
@@ -647,7 +708,7 @@ export function AiLanding({ children }: { children?: React.ReactNode }) {
                         </div>
                         {!m.pending && !m.error ? (
                           <div className="msg-meta">
-                            {m.tokens ? <span>{formatTokens(m.tokens)} token</span> : null}
+                            {m.tokens && settings.showTokens ? <span>{formatTokens(m.tokens)} token</span> : null}
                             {!m.content.startsWith(OFF_TOPIC_START) ? (
                               <button type="button" onClick={() => sendToStudio(briefFromChat())}>
                                 Studiyada yaratish →
@@ -706,7 +767,8 @@ export function AiLanding({ children }: { children?: React.ReactNode }) {
                       if (hint) setHint("");
                     }}
                     onKeyDown={(e) => {
-                      if (e.key === "Enter" && !e.shiftKey) {
+                      const modifier = e.ctrlKey || e.metaKey;
+                      if (e.key === "Enter" && !e.shiftKey && (settings.enterToSend || modifier)) {
                         e.preventDefault();
                         submitHero();
                       }
@@ -773,7 +835,7 @@ export function AiLanding({ children }: { children?: React.ReactNode }) {
                   <span className="listening">● Tinglanmoqda — gapiring, matn inputga yoziladi</span>
                 ) : hint ? (
                   <span className="hint">{hint}</span>
-                ) : (
+                ) : !settings.showTokens ? null : (
                   <>
                     <span>Bugun: {usage?.requests ?? 0} soʻrov</span>
                     <span>{formatTokens(usage?.tokens ?? 0)} token</span>
@@ -801,8 +863,11 @@ export function AiLanding({ children }: { children?: React.ReactNode }) {
         </ul>
         <div className="overlay-foot">
           <div className="bar" />
+          <Link href="/sozlamalar" className="overlay-link" onClick={() => setMenu(false)} tabIndex={menu ? 0 : -1}>
+            Sozlamalar
+          </Link>
           <Link href="/yaratish" className="ai-start" onClick={() => setMenu(false)} tabIndex={menu ? 0 : -1}>
-            Bepul boshlash
+            Video yaratish
           </Link>
         </div>
       </div>

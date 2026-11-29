@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Sparkles } from "lucide-react";
 import { Logo } from "./Logo";
+import { ProfileMenu } from "./profile/ProfileMenu";
 
 export function Header() {
   const pathname = usePathname();
@@ -24,6 +25,9 @@ export function Header() {
             <span className="hidden sm:inline">Video yaratish</span>
             <span className="sm:hidden">Yaratish</span>
           </Link>
+          <span className="ml-2">
+            <ProfileMenu />
+          </span>
         </nav>
       </div>
     </header>

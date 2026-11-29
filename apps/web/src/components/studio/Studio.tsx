@@ -19,6 +19,7 @@ import type { FormatId, MotionLevel } from "@freus/templates/types";
 import { LivePreview } from "@/components/catalog/LivePreview";
 import { FormatIcon, Segmented } from "@/components/ui/Segmented";
 import { formatTokens, recordUsage } from "@/lib/ai-usage";
+import { readSettings } from "@/lib/prefs";
 import { DURATIONS, FORMAT_OPTIONS, LANGUAGES, PROMPT_MAX, type DurationSec, type VideoLanguage } from "@/lib/studio";
 import type { TemplateMeta } from "@/lib/types";
 import { cyrillicToLatin, hasCyrillic, latinToCyrillic } from "@/lib/uz-translit";
@@ -72,6 +73,17 @@ function fmt(seconds: number) {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 }
 
+/** A new project, with the defaults from Settings → Studio. */
+function freshState(): StudioState {
+  const prefs = readSettings();
+  return {
+    ...INITIAL,
+    language: LANGUAGES.some((l) => l.value === prefs.videoLanguage) ? prefs.videoLanguage : INITIAL.language,
+    format: FORMAT_OPTIONS.some((f) => f.value === prefs.videoFormat) ? prefs.videoFormat : INITIAL.format,
+    durationSec: DURATIONS.includes(prefs.videoDuration) ? prefs.videoDuration : INITIAL.durationSec,
+  };
+}
+
 function restore(templates: TemplateMeta[]): StudioState {
   const read = (key: string) => {
     try {
@@ -83,13 +95,14 @@ function restore(templates: TemplateMeta[]): StudioState {
   };
   const saved = read(STORAGE_KEY) ?? read(LEGACY_KEY) ?? {};
   const ids = new Set(templates.map((t) => t.id));
+  const defaults = freshState();
   return {
     styleId: typeof saved.styleId === "string" && ids.has(saved.styleId) ? saved.styleId : null,
     prompt: typeof saved.prompt === "string" ? saved.prompt.slice(0, PROMPT_MAX) : "",
-    language: LANGUAGES.some((l) => l.value === saved.language) ? (saved.language as VideoLanguage) : "uz",
+    language: LANGUAGES.some((l) => l.value === saved.language) ? (saved.language as VideoLanguage) : defaults.language,
     logo: typeof saved.logo === "string" ? saved.logo : null,
-    format: FORMAT_OPTIONS.some((f) => f.value === saved.format) ? (saved.format as FormatId) : "16:9",
-    durationSec: DURATIONS.includes(saved.durationSec as DurationSec) ? (saved.durationSec as DurationSec) : 30,
+    format: FORMAT_OPTIONS.some((f) => f.value === saved.format) ? (saved.format as FormatId) : defaults.format,
+    durationSec: DURATIONS.includes(saved.durationSec as DurationSec) ? (saved.durationSec as DurationSec) : defaults.durationSec,
     motion: (saved.motion as MotionLevel) ?? "smooth",
     title: typeof saved.title === "string" ? saved.title : "",
     clips: Array.isArray(saved.clips) ? saved.clips.filter((c) => c && getTemplate(c.templateId)) : [],
@@ -435,7 +448,7 @@ export function Studio({ templates }: { templates: TemplateMeta[] }) {
   };
 
   const startOver = () => {
-    setState({ ...INITIAL });
+    setState(freshState());
     setAi({ status: "idle" });
     setEditOpen(false);
     try {
