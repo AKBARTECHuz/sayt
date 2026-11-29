@@ -332,14 +332,44 @@ body.menu-open {
   width: 46%;
   height: 46%;
 }
-.ai-chip-pill {
-  padding: 0 clamp(12px, 1.4vw, 23px);
-  font-size: clamp(0.9rem, 1.316vw, 1.375rem);
+/* Compact toggle pill: uniform hairline, small type, quiet until switched on. */
+.ai-chip.ai-chip-pill {
+  height: clamp(32px, 2.4vw, 38px);
+  padding: 0 clamp(11px, 0.9vw, 14px);
+  gap: 6px;
+  font-size: clamp(0.8rem, 0.92vw, 0.9rem);
+  font-weight: 500;
+  letter-spacing: 0.005em;
   white-space: nowrap;
+  color: #d4d4d4;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
-.ai-chip-pill svg {
-  width: 1.1em;
-  height: 1.1em;
+.ai-chip.ai-chip-pill::before {
+  display: none;
+}
+.ai-chip.ai-chip-pill svg {
+  width: 14px;
+  height: 14px;
+  opacity: 0.85;
+}
+.ai-chip.ai-chip-pill .pill-meta {
+  color: #7d7d7d;
+  font-weight: 400;
+}
+.ai-chip.ai-chip-pill:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #f2f2f2;
+}
+.ai-chip.ai-chip-pill[aria-pressed="true"] {
+  color: #ffe776;
+  background: rgba(255, 212, 0, 0.08);
+  border-color: rgba(255, 212, 0, 0.45);
+}
+.ai-chip.ai-chip-pill[aria-pressed="true"] .pill-meta {
+  color: rgba(255, 231, 118, 0.7);
 }
 .attach-thumb {
   display: inline-flex;
@@ -790,6 +820,10 @@ body.menu-open {
   .mic {
     width: 44px;
   }
+  .ai-chip.ai-chip-pill {
+    height: 34px;
+    font-size: 0.82rem;
+  }
   .send {
     width: 44px;
     height: 44px;
@@ -808,9 +842,12 @@ body.menu-open {
   }
 }
 @media (max-width: 360px) {
-  .ai-chip-pill {
-    padding: 0 10px;
-    font-size: 0.85rem;
+  .ai-chip.ai-chip-pill {
+    padding: 0 9px;
+    font-size: 0.78rem;
+  }
+  .ai-chip.ai-chip-pill .pill-meta {
+    display: none;
   }
   .controls {
     gap: 6px;

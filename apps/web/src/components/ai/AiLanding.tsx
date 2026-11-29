@@ -455,6 +455,7 @@ export function AiLanding({ children }: { children?: React.ReactNode }) {
                   >
                     <BulbIcon />
                     Chuqur reja
+                    <span className="pill-meta">· 60 s</span>
                   </button>
                   <span className="controls-spacer" />
                   <button
