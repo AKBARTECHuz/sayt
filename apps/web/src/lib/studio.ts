@@ -6,7 +6,7 @@ import type { FormatId, MotionLevel } from "@freus/templates/types";
 
 export type ModeId = "text" | "product" | "logo" | "kinetic" | "social" | "showcase";
 export type LogoStyle = "3d" | "glass" | "neon" | "cinematic";
-export type VideoLanguage = "uz" | "ru" | "en";
+export type VideoLanguage = "uz" | "uz-cyrl" | "ru" | "en";
 export type DurationSec = 15 | 30 | 60 | 90;
 export type Quality = "720p" | "1080p" | "4k";
 
@@ -136,6 +136,7 @@ export const QUALITY_OPTIONS: { value: Quality; label: string; size: string; ava
 
 export const LANGUAGES: { value: VideoLanguage; label: string }[] = [
   { value: "uz", label: "Oʻzbekcha" },
+  { value: "uz-cyrl", label: "Ўзбекча" },
   { value: "ru", label: "Русский" },
   { value: "en", label: "English" },
 ];

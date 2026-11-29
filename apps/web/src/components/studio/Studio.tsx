@@ -50,6 +50,7 @@ import {
   type VideoLanguage,
 } from "@/lib/studio";
 import type { TemplateMeta } from "@/lib/types";
+import { cyrillicToLatin, hasCyrillic, latinToCyrillic } from "@/lib/uz-translit";
 import { ClipList } from "./ClipList";
 import { ProjectPlayer } from "./ProjectPlayer";
 import { checkProject, clipFromTemplate, fitDurations, projectSeconds, uid, type StudioClip } from "./project";
@@ -179,6 +180,7 @@ export function Studio({ templates }: { templates: TemplateMeta[] }) {
   const [prepared, setPrepared] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [activeClip, setActiveClip] = useState<string | null>(null);
+  const [autoRun, setAutoRun] = useState(false);
   const [logoError, setLogoError] = useState<string | null>(null);
   const playerRef = useRef<PlayerRef | null>(null);
   const logoInput = useRef<HTMLInputElement>(null);
@@ -218,6 +220,13 @@ export function Studio({ templates }: { templates: TemplateMeta[] }) {
     }
     replace(restored);
     setHydrated(true);
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("ai") === "1") {
+      params.delete("ai");
+      const query = params.toString();
+      window.history.replaceState(null, "", `${window.location.pathname}${query ? `?${query}` : ""}`);
+      if (restored.prompt.trim().length >= 8) setAutoRun(true);
+    }
   }, [replace, templates]);
 
   useEffect(() => {
@@ -385,6 +394,22 @@ export function Studio({ templates }: { templates: TemplateMeta[] }) {
     else setLogoError("Faylni oʻqib boʻlmadi.");
   };
 
+  const convertContent = (content: Record<string, string | number>, to: "cyrl" | "latn") => {
+    const next: Record<string, string | number> = {};
+    for (const [key, value] of Object.entries(content)) {
+      next[key] = typeof value === "string" ? (to === "cyrl" ? latinToCyrillic(value) : cyrillicToLatin(value)) : value;
+    }
+    return next;
+  };
+
+  const isCyrillic = state.clips.some((c) => Object.values(c.content).some((v) => typeof v === "string" && hasCyrillic(v)));
+
+  const toggleScript = () => {
+    const to = isCyrillic ? "latn" : "cyrl";
+    commit((s) => ({ ...s, clips: s.clips.map((c) => ({ ...c, content: convertContent(c.content, to) })) }));
+    say(to === "cyrl" ? "Barcha sahnalar kirillchaga oʻtkazildi." : "Barcha sahnalar lotinchaga oʻtkazildi.");
+  };
+
   const generate = async () => {
     if (state.prompt.trim().length < 8) {
       setAi({ status: "error", message: "3-bosqichda video nima haqida ekanini yozing (kamida bir jumla)." });
@@ -400,7 +425,7 @@ export function Studio({ templates }: { templates: TemplateMeta[] }) {
           mode: state.mode,
           style: state.mode === "logo" ? state.style : null,
           prompt: state.prompt,
-          language: state.language,
+          language: state.language === "uz-cyrl" ? "uz" : state.language,
           brandName: state.brandName,
           website: state.website,
           format: state.format,
@@ -427,7 +452,8 @@ export function Studio({ templates }: { templates: TemplateMeta[] }) {
           sceneDurations: metaById.get(c.templateId)!.scenes.map((s) => s.defaultSec),
           purpose: c.purpose,
         }));
-      const fitted = fitDurations(clips, state.durationSec).clips;
+      const scripted = state.language === "uz-cyrl" ? clips.map((c) => ({ ...c, content: convertContent(c.content, "cyrl") })) : clips;
+      const fitted = fitDurations(scripted, state.durationSec).clips;
       commit((s) => ({ ...s, title: data.title ?? s.title, clips: fitted }));
       setAi({ status: "done", notes: data.notes });
       if (fitted[0]) setTimeout(() => playerRef.current?.seekTo(0), 50);
@@ -520,6 +546,15 @@ export function Studio({ templates }: { templates: TemplateMeta[] }) {
     }
     say("Yangi loyiha boshlandi.");
   };
+
+  useEffect(() => {
+    if (!autoRun || !hydrated) return;
+    setAutoRun(false);
+    document.getElementById("ai-rejissyor")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    void generate();
+    // generate reads the restored state of this render
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoRun, hydrated]);
 
   const finish = (
     <>
@@ -834,7 +869,7 @@ export function Studio({ templates }: { templates: TemplateMeta[] }) {
             </div>
           </Step>
 
-          <Step n={5} title="AI rejissyor" hint="AI ssenariy yozadi, uni sahnalarga boʻladi, har biriga shablon tanlaydi va matnni vaqtga moslaydi.">
+          <Step n={5} id="ai-rejissyor" title="AI rejissyor" hint="AI ssenariy yozadi, uni sahnalarga boʻladi, har biriga shablon tanlaydi va matnni vaqtga moslaydi.">
             <div className="rounded-[14px] border border-[var(--border)] bg-[var(--surface-2)] p-4">
               <p className="text-[13px] text-muted">
                 {mode.title} · {state.format} · {state.durationSec} s · {MOTION_OPTIONS.find((m) => m.value === state.motion)?.label}
@@ -872,9 +907,14 @@ export function Studio({ templates }: { templates: TemplateMeta[] }) {
             <div className="mt-5 flex items-center justify-between">
               <h3 className="text-[14px] font-semibold">Sahnalar {state.clips.length ? `· ${state.clips.length}` : ""}</h3>
               {state.clips.length ? (
-                <button type="button" className="btn" data-size="sm" data-variant="ghost" onClick={() => refit()}>
-                  Vaqtni avtomatik moslash
-                </button>
+                <span className="flex flex-wrap justify-end gap-1">
+                  <button type="button" className="btn" data-size="sm" data-variant="ghost" onClick={toggleScript} title="Barcha matnlarni oʻzbek lotin ⇄ kirill">
+                    {isCyrillic ? "Lotinchaga oʻtkazish" : "Kirillchaga oʻtkazish"}
+                  </button>
+                  <button type="button" className="btn" data-size="sm" data-variant="ghost" onClick={() => refit()}>
+                    Vaqtni avtomatik moslash
+                  </button>
+                </span>
               ) : null}
             </div>
             {state.clips.length ? (
