@@ -7,6 +7,7 @@ import { minSceneSec } from "@freus/templates/plan";
 import type { FormatId } from "@freus/templates/types";
 import type { TemplateMeta } from "@/lib/types";
 import type { StudioClip } from "./project";
+import { useT } from "@/lib/i18n";
 
 export function ClipList({
   clips,
@@ -35,6 +36,7 @@ export function ClipList({
   onReplace: (id: string, templateId: string) => void;
   onFocus: (id: string) => void;
 }) {
+  const tr = useT();
   const [open, setOpen] = useState<string | null>(null);
   const [drag, setDrag] = useState<number | null>(null);
   const [over, setOver] = useState<number | null>(null);
@@ -86,7 +88,7 @@ export function ClipList({
                 type="button"
                 onClick={() => onFocus(clip.id)}
                 className="relative aspect-video w-[96px] shrink-0 overflow-hidden rounded-[8px] bg-black"
-                aria-label={`${index + 1}-sahnani koʻrish`}
+                aria-label={tr("{n}-sahnani koʻrish", { n: index + 1 })}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={meta.media.poster} alt="" className="h-full w-full object-cover" loading="lazy" />
@@ -94,17 +96,17 @@ export function ClipList({
               </button>
               <button type="button" className="min-w-0 flex-1 text-left" onClick={() => setOpen(expanded ? null : clip.id)} aria-expanded={expanded}>
                 <span className="block truncate text-[14px] font-semibold">{meta.name}</span>
-                <span className="block truncate text-[12px] text-muted">{clip.purpose || "Sahna"}</span>
+                <span className="block truncate text-[12px] text-muted">{clip.purpose || tr("Sahna")}</span>
                 <span className="mt-0.5 flex items-center gap-2 text-[12px] tabular-nums text-faint">
-                  {seconds.toFixed(1)} s · {meta.scenes.length} qism
-                  {issues.has(clip.id) || unsupported ? <span style={{ color: "var(--danger)" }}>· tuzatish kerak</span> : null}
+                  {seconds.toFixed(1)} s · {tr("{n} qism", { n: meta.scenes.length })}
+                  {issues.has(clip.id) || unsupported ? <span style={{ color: "var(--danger)" }}>· {tr("tuzatish kerak")}</span> : null}
                 </span>
               </button>
               <div className="flex shrink-0 items-center gap-0.5">
-                <button type="button" className="btn" data-size="icon" data-variant="ghost" aria-label="Yuqoriga" disabled={index === 0} onClick={() => onMove(index, index - 1)}>
+                <button type="button" className="btn" data-size="icon" data-variant="ghost" aria-label={tr("Yuqoriga")} disabled={index === 0} onClick={() => onMove(index, index - 1)}>
                   <ChevronUp size={16} />
                 </button>
-                <button type="button" className="btn" data-size="icon" data-variant="ghost" aria-label="Pastga" disabled={index === clips.length - 1} onClick={() => onMove(index, index + 1)}>
+                <button type="button" className="btn" data-size="icon" data-variant="ghost" aria-label={tr("Pastga")} disabled={index === clips.length - 1} onClick={() => onMove(index, index + 1)}>
                   <ChevronDown size={16} />
                 </button>
               </div>
@@ -114,7 +116,7 @@ export function ClipList({
               <div className="border-t border-[var(--border)] p-4">
                 <div className="grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end">
                   <label className="flex flex-col gap-1.5">
-                    <span className="text-[12px] text-muted">Shablon</span>
+                    <span className="text-[12px] text-muted">{tr("Shablon")}</span>
                     <select className="input" value={clip.templateId} onChange={(event) => onReplace(clip.id, event.target.value)}>
                       {templates
                         .filter((t) => t.formats.includes(format) || t.id === clip.templateId)
@@ -127,16 +129,16 @@ export function ClipList({
                   </label>
                   <div className="flex gap-2">
                     <button type="button" className="btn" data-size="sm" onClick={() => onDuplicate(clip.id)}>
-                      <Copy size={14} /> Nusxa
+                      <Copy size={14} /> {tr("Nusxa")}
                     </button>
                     <button type="button" className="btn" data-size="sm" onClick={() => onRemove(clip.id)}>
-                      <Trash2 size={14} /> Oʻchirish
+                      <Trash2 size={14} /> {tr("Oʻchirish")}
                     </button>
                   </div>
                 </div>
 
                 <label className="mt-3 flex flex-col gap-1.5">
-                  <span className="text-[12px] text-muted">Sahna vazifasi</span>
+                  <span className="text-[12px] text-muted">{tr("Sahna vazifasi")}</span>
                   <input
                     className="input"
                     value={clip.purpose}
@@ -192,7 +194,7 @@ export function ClipList({
                   })}
                 </div>
 
-                <p className="mt-5 text-[12px] font-semibold">Qismlar vaqti</p>
+                <p className="mt-5 text-[12px] font-semibold">{tr("Qismlar vaqti")}</p>
                 <div className="mt-2 flex flex-col gap-3">
                   {meta.scenes.map((scene, si) => {
                     const value = clip.sceneDurations[si] ?? scene.defaultSec;

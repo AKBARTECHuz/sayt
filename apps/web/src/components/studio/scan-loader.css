@@ -174,3 +174,72 @@
     animation: none;
   }
 }
+
+/* Viewfinder opening into the finished video. */
+.scan-frame .scan-corner,
+.scan-frame .scan-beam,
+.scan-frame .scan-percent,
+.scan-frame .scan-label,
+.scan-frame .scan-tag,
+.scan-frame .scan-format {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+.scan-frame[data-opening] .scan-corner { opacity: 0; }
+.scan-frame[data-opening] .scan-corner.tl { transform: translate(-18px, -18px); }
+.scan-frame[data-opening] .scan-corner.tr { transform: translate(18px, -18px); }
+.scan-frame[data-opening] .scan-corner.bl { transform: translate(-18px, 18px); }
+.scan-frame[data-opening] .scan-corner.br { transform: translate(18px, 18px); }
+.scan-frame[data-opening] .scan-beam,
+.scan-frame[data-opening] .scan-tag,
+.scan-frame[data-opening] .scan-format,
+.scan-frame[data-opening] .scan-label {
+  opacity: 0;
+}
+.scan-frame[data-opening] .scan-percent {
+  opacity: 0;
+  transform: scale(1.25);
+}
+.scan-frame[data-opening] {
+  box-shadow: inset 0 0 0 1px rgba(124, 196, 255, 0.6), 0 0 40px rgba(59, 155, 255, 0.35);
+  transition: box-shadow 0.4s ease;
+}
+.reveal-in {
+  animation: reveal-in 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes reveal-in {
+  from {
+    clip-path: inset(14% 14% 14% 14% round 14px);
+    opacity: 0.3;
+    filter: brightness(1.6) blur(4px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 12px);
+    opacity: 1;
+    filter: none;
+  }
+}
+html[data-motion="reduce"] .reveal-in {
+  animation: none;
+}
+
+/* The result frame keeps its identity across state changes (format, loading, video). */
+.result-frame {
+  view-transition-name: result-frame;
+}
+::view-transition-group(result-frame) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Home composer becomes the studio form. */
+html.vt-brief .composer-shell,
+html.vt-brief .studio-form {
+  view-transition-name: brief;
+}
+::view-transition-group(brief) {
+  animation-duration: 0.6s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.4s;
+}

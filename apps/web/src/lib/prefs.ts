@@ -18,8 +18,12 @@ export interface Profile {
   color: string;
 }
 
+export type UiLanguage = "uz" | "uz-cyrl" | "ru" | "en";
+export type Theme = "dark" | "light" | "system";
+
 export interface Settings {
-  uiScript: "latn" | "cyrl";
+  uiLanguage: UiLanguage;
+  theme: Theme;
   aiLanguage: "auto" | "uz" | "uz-cyrl" | "ru" | "en";
   micLanguage: "uz-UZ" | "ru-RU" | "en-US";
   replyStyle: "short" | "detailed";
@@ -35,12 +39,21 @@ export interface Settings {
   textSize: "s" | "m" | "l";
 }
 
-export const AVATAR_COLORS = ["#2F6BFF", "#8B5CF6", "#10B981", "#F59E0B", "#EF4444", "#EC4899", "#14B8A6", "#64748B"];
+const AVATAR_COLORS = ["#2F6BFF", "#8B5CF6", "#10B981", "#F59E0B", "#EF4444", "#EC4899", "#14B8A6", "#64748B"];
+
+/** Stable avatar colour picked from the name or email. */
+export function avatarColor(profile: Profile): string {
+  const source = (profile.name.trim() || profile.email.trim()).toLowerCase();
+  let hash = 0;
+  for (const ch of source) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+  return AVATAR_COLORS[hash % AVATAR_COLORS.length]!;
+}
 
 export const DEFAULT_PROFILE: Profile = { name: "", email: "", business: "", color: AVATAR_COLORS[0]! };
 
 export const DEFAULT_SETTINGS: Settings = {
-  uiScript: "latn",
+  uiLanguage: "uz",
+  theme: "dark",
   aiLanguage: "auto",
   micLanguage: "uz-UZ",
   replyStyle: "short",
@@ -73,7 +86,21 @@ function readJson<T extends object>(key: string, fallback: T): T {
 }
 
 export const readProfile = () => readJson(PROFILE_KEY, DEFAULT_PROFILE);
-export const readSettings = () => readJson(SETTINGS_KEY, DEFAULT_SETTINGS);
+export const readSettings = (): Settings => {
+  const settings = readJson(SETTINGS_KEY, DEFAULT_SETTINGS) as Settings & { uiScript?: "latn" | "cyrl" };
+  // Older versions stored only the Uzbek script.
+  if (settings.uiScript === "cyrl" && !hasKey(SETTINGS_KEY, "uiLanguage")) settings.uiLanguage = "uz-cyrl";
+  delete settings.uiScript;
+  return settings;
+};
+
+function hasKey(key: string, field: string): boolean {
+  try {
+    return field in (JSON.parse(localStorage.getItem(key) ?? "{}") as object);
+  } catch {
+    return false;
+  }
+}
 
 function write(key: string, value: unknown) {
   try {

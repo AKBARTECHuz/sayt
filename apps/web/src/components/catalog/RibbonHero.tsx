@@ -16,12 +16,18 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { HERO_MESSAGES, drawHeroCard, loadCardFonts } from "@/lib/hero-cards";
+import { readSettings } from "@/lib/prefs";
 
 const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const span = (p: number, a: number, b: number) => clamp((p - a) / (b - a));
 
-export function RibbonHero({ backdrop = false }: { backdrop?: boolean } = {}) {
+export function RibbonHero({ backdrop = false, paused = false }: { backdrop?: boolean; paused?: boolean } = {}) {
+  // While hidden (e.g. during a chat) the ribbon stops rendering to save GPU and battery.
+  const pausedRef = useRef(paused);
+  useEffect(() => {
+    pausedRef.current = paused;
+  }, [paused]);
   const stage = useRef<HTMLElement & HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const copy = useRef<HTMLDivElement>(null);
@@ -194,6 +200,11 @@ void main(){
         lastY = window.scrollY;
         boost = clamp(boost + Math.abs(dy) * 0.02, 0, 6);
         const fade = clamp(window.scrollY / (H * 0.8));
+        if (backdrop) {
+          // Scrolling away: the ribbon dims and recedes.
+          cv.style.opacity = String(1 - fade * 0.9);
+          cv.style.transform = `translate3d(0, ${(-fade * 50).toFixed(1)}px, 0) scale(${(1 - fade * 0.1).toFixed(3)})`;
+        }
         if (copy.current) {
           copy.current.style.opacity = String(1 - fade);
           copy.current.style.transform = `translate3d(0, ${(-fade * 60).toFixed(1)}px, 0)`;
@@ -222,7 +233,7 @@ void main(){
       };
 
       /* ---------- loop (only while on screen) ---------- */
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches || readSettings().reduceMotion;
       const CRUISE = 1.25; // rail units per second
       let offset = PATH_L * 0.38; // start with the near arc already filled
       let speed = reduce ? 0 : 9; // whoosh in, then settle to cruise
@@ -237,7 +248,7 @@ void main(){
       const frame = (now: number) => {
         const dt = Math.min(0.05, (now - last) / 1000);
         last = now;
-        if (visible) {
+        if (visible && !pausedRef.current) {
           const target = reduce ? 0 : CRUISE + boost;
           speed += (target - speed) * (1 - Math.exp(-dt * 1.8));
           boost *= Math.exp(-dt * 2.5);
@@ -245,8 +256,11 @@ void main(){
           const intro = reduce ? 1 : clamp((now - started) / 1400);
           pointer.x += (pointer.tx - pointer.x) * (1 - Math.exp(-dt * 3));
           pointer.y += (pointer.ty - pointer.y) * (1 - Math.exp(-dt * 3));
-          camera.position.set(pointer.x * 0.45, -pointer.y * 0.28, 0);
-          camera.lookAt(pointer.x * 0.9, -pointer.y * 0.5, -12);
+          // The pointer turns the ribbon: camera drifts, looks across and rolls a little.
+          const steer = reduce ? 0 : 1;
+          camera.position.set(pointer.x * 0.7 * steer, -pointer.y * 0.4 * steer, 0);
+          camera.lookAt(pointer.x * 1.4 * steer, -pointer.y * 0.75 * steer, -12);
+          camera.rotateZ(-pointer.x * 0.05 * steer);
           for (const c of cards) {
             let s = (offset + c.i * STEP) % LOOP;
             if (s < 0) s += LOOP;

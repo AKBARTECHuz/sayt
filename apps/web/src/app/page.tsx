@@ -1,21 +1,12 @@
-import Link from "next/link";
 import { AiLanding } from "@/components/ai/AiLanding";
+import { RecentVideos } from "@/components/history/HistoryPage";
 
 export default function HomePage() {
   return (
     <AiLanding>
       <section id="videolar" aria-labelledby="videos-title" className="ai-videos">
         <div className="container-page">
-          <div className="ai-videos-head">
-            <h2 id="videos-title">Videolar</h2>
-            <p>Siz yaratgan videolar shu yerda chiqadi.</p>
-          </div>
-          <div className="ai-videos-empty">
-            <p>Hozircha video yoʻq.</p>
-            <Link href="/yaratish" className="ai-start">
-              Birinchi videoni yaratish
-            </Link>
-          </div>
+          <RecentVideos />
         </div>
       </section>
     </AiLanding>

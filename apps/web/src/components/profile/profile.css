@@ -70,11 +70,11 @@
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.4);
   color: #ececec;
   text-align: left;
-  animation: pf-in 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: pf-in 0.32s cubic-bezier(0.34, 1.4, 0.64, 1);
   transform-origin: top right;
 }
 @keyframes pf-in {
-  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  from { opacity: 0; transform: translateY(-6px) scale(0.95); }
 }
 html[data-motion="reduce"] .pf-menu {
   animation: none;
@@ -203,4 +203,7 @@ html[data-motion="reduce"] .pf-menu {
   .pf-root .pf-chip .pf-chip-caret {
     display: none;
   }
+}
+.pf-menu .pf-item:active {
+  transform: scale(0.98);
 }

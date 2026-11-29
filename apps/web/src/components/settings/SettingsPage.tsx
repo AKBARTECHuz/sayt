@@ -20,7 +20,6 @@ import { Avatar } from "@/components/profile/ProfileMenu";
 import { FormatIcon, Segmented } from "@/components/ui/Segmented";
 import { formatTokens, onUsage, readHistory, readUsage, type DailyUsage, type DayUsage } from "@/lib/ai-usage";
 import {
-  AVATAR_COLORS,
   CHAT_KEY,
   EMAIL_RE,
   clearAllData,
@@ -32,6 +31,8 @@ import {
   type Settings,
 } from "@/lib/prefs";
 import { DURATIONS, FORMAT_OPTIONS, LANGUAGES, type DurationSec } from "@/lib/studio";
+import { useT } from "@/lib/i18n";
+import { InstallButton } from "@/components/profile/InstallApp";
 
 const TABS = [
   { id: "profil", label: "Profil", icon: UserRound },
@@ -76,6 +77,27 @@ function Section({ title, desc, children }: { title: string; desc?: string; chil
   );
 }
 
+/** Counts from 0 to the value once it is shown. */
+function CountUp({ value, format = (n: number) => String(n) }: { value: number; format?: (n: number) => string }) {
+  const [shown, setShown] = useState(0);
+  useEffect(() => {
+    if (document.documentElement.dataset.motion === "reduce" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setShown(value);
+      return;
+    }
+    const start = performance.now();
+    let raf = 0;
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / 800);
+      setShown(Math.round(value * (1 - (1 - t) ** 3)));
+      if (t < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [value]);
+  return <>{format(shown)}</>;
+}
+
 function shortDate(iso: string) {
   const [, m, d] = iso.split("-");
   return `${Number(d)}.${m}`;
@@ -84,6 +106,7 @@ function shortDate(iso: string) {
 /* ---------------- usage chart: tokens per day, single series ---------------- */
 
 function UsageChart({ days }: { days: DayUsage[] }) {
+  const t = useT();
   const [hover, setHover] = useState<number | null>(null);
   const max = Math.max(1, ...days.map((d) => d.tokens));
   const nice = (() => {
@@ -93,11 +116,11 @@ function UsageChart({ days }: { days: DayUsage[] }) {
   })();
   const active = hover !== null ? days[hover] : null;
   return (
-    <figure className="st-chart" aria-label="Soʻnggi 14 kundagi tokenlar">
+    <figure className="st-chart" aria-label={t("Soʻnggi 14 kundagi tokenlar")}>
       <figcaption className="st-chart-cap">
-        <span>Tokenlar · soʻnggi 14 kun</span>
+        <span>{t("Tokenlar · soʻnggi 14 kun")}</span>
         <span className="st-chart-hover" aria-live="polite">
-          {active ? `${shortDate(active.date)} — ${formatTokens(active.tokens)} token, ${active.requests} soʻrov` : ""}
+          {active ? t("{date} — {tokens} token, {n} soʻrov", { date: shortDate(active.date), tokens: formatTokens(active.tokens), n: active.requests }) : ""}
         </span>
       </figcaption>
       <div className="st-chart-plot">
@@ -112,13 +135,13 @@ function UsageChart({ days }: { days: DayUsage[] }) {
               key={d.date}
               type="button"
               className="st-chart-col"
-              aria-label={`${shortDate(d.date)}: ${formatTokens(d.tokens)} token, ${d.requests} soʻrov`}
+              aria-label={t("{date} — {tokens} token, {n} soʻrov", { date: shortDate(d.date), tokens: formatTokens(d.tokens), n: d.requests })}
               onMouseEnter={() => setHover(i)}
               onFocus={() => setHover(i)}
               onBlur={() => setHover(null)}
               data-active={hover === i || undefined}
             >
-              <span className="st-chart-bar" style={{ height: `${(d.tokens / nice) * 100}%` }} data-zero={d.tokens === 0 || undefined} />
+              <span className="st-chart-bar" style={{ height: `${(d.tokens / nice) * 100}%`, "--i": i } as React.CSSProperties} data-zero={d.tokens === 0 || undefined} />
             </button>
           ))}
         </div>
@@ -129,12 +152,12 @@ function UsageChart({ days }: { days: DayUsage[] }) {
         ))}
       </div>
       <table className="sr-only">
-        <caption>Kunlik foydalanish</caption>
+        <caption>{t("Kunlik foydalanish")}</caption>
         <thead>
           <tr>
-            <th>Sana</th>
-            <th>Soʻrov</th>
-            <th>Token</th>
+            <th>{t("Sana")}</th>
+            <th>{t("Soʻrov")}</th>
+            <th>{t("Token")}</th>
           </tr>
         </thead>
         <tbody>
@@ -154,6 +177,7 @@ function UsageChart({ days }: { days: DayUsage[] }) {
 /* ---------------- page ---------------- */
 
 export function SettingsPage() {
+  const t = useT();
   const params = useSearchParams();
   const router = useRouter();
   const { profile, settings } = usePrefs();
@@ -203,27 +227,27 @@ export function SettingsPage() {
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    setNote("Maʼlumotlar fayli yuklab olindi.");
+    setNote(t("Maʼlumotlar fayli yuklab olindi."));
   };
 
   return (
     <div className="container-page pb-24 pt-8 md:pt-12">
       <div className="flex items-end justify-between gap-4">
         <div>
-          <h1 className="text-[28px] font-semibold tracking-tight md:text-[34px]">Sozlamalar</h1>
-          <p className="mt-1 text-[14px] text-muted">Oʻzgarishlar darhol saqlanadi.</p>
+          <h1 className="text-[28px] font-semibold tracking-tight md:text-[34px]">{t("Sozlamalar")}</h1>
+          <p className="mt-1 text-[14px] text-muted">{t("Oʻzgarishlar darhol saqlanadi.")}</p>
         </div>
         <span className="st-saved" data-show={saved || undefined} role="status" aria-live="polite">
           {saved ? (
             <>
-              <Check size={14} aria-hidden /> Saqlandi
+              <Check size={14} aria-hidden /> {t("Saqlandi")}
             </>
           ) : null}
         </span>
       </div>
 
       <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-[220px_minmax(0,1fr)] md:gap-10">
-        <nav className="st-nav" aria-label="Sozlamalar boʻlimlari">
+        <nav className="st-nav" aria-label={t("Sozlamalar boʻlimlari")}>
           {TABS.map(({ id, label, icon: Icon }) => (
             <button
               key={id}
@@ -236,14 +260,14 @@ export function SettingsPage() {
                 router.replace(`/sozlamalar?bolim=${id}`, { scroll: false });
               }}
             >
-              <Icon size={16} aria-hidden /> {label}
+              <Icon size={16} aria-hidden /> {t(label)}
             </button>
           ))}
         </nav>
 
         <div className="min-w-0">
           {tab === "profil" ? (
-            <Section title="Profil" desc="Burchakdagi profil belgisida shu maʼlumotlar koʻrinadi.">
+            <Section title={t("Profil")} desc={t("Burchakdagi profil belgisida shu maʼlumotlar koʻrinadi.")}>
               <div className="st-profile-preview">
                 <Avatar size={52} />
                 <div className="min-w-0">
@@ -251,71 +275,49 @@ export function SettingsPage() {
                     {displayName(profile)}
                   </p>
                   <p className="truncate text-[13px] text-muted" data-no-translit>
-                    {profile.email.trim() || "Email kiritilmagan"}
+                    {profile.email.trim() || t("Email kiritilmagan")}
                   </p>
                 </div>
               </div>
-              <Row title="Ism" desc="Menyuda va AI suhbatida murojaat uchun.">
-                <input className="input st-input" maxLength={60} value={profile.name} placeholder="Masalan: Akbar" onChange={(e) => setP({ name: e.target.value })} autoComplete="name" />
+              <Row title={t("Ism")} desc={t("Menyuda va AI suhbatida murojaat uchun.")}>
+                <input className="input st-input" maxLength={60} value={profile.name} placeholder={t("Masalan: Akbar")} onChange={(e) => setP({ name: e.target.value })} autoComplete="name" />
               </Row>
-              <Row title="Email" desc={emailBad ? "Email notoʻgʻri koʻrinadi — tekshiring." : "Ism boʻlmasa, burchakda email koʻrinadi."}>
+              <Row title={t("Email")} desc={emailBad ? t("Email notoʻgʻri koʻrinadi — tekshiring.") : t("Ism boʻlmasa, burchakda email koʻrinadi.")}>
                 <input
                   className="input st-input"
                   type="email"
                   maxLength={120}
                   value={profile.email}
-                  placeholder="siz@example.uz"
+                  placeholder={t("siz@example.uz")}
                   aria-invalid={emailBad || undefined}
                   onChange={(e) => setP({ email: e.target.value })}
                   autoComplete="email"
                   data-no-translit
                 />
               </Row>
-              <Row title="Avatar rangi">
-                <div className="st-swatches" role="radiogroup" aria-label="Avatar rangi">
-                  {AVATAR_COLORS.map((c) => (
-                    <button key={c} type="button" role="radio" aria-checked={profile.color === c} aria-label={c} className="st-swatch" style={{ background: c }} onClick={() => setP({ color: c })}>
-                      {profile.color === c ? <Check size={14} aria-hidden /> : null}
-                    </button>
-                  ))}
-                </div>
-              </Row>
-              <Row title="Biznesingiz haqida" desc="AI chat videolar rejasini tuzishda shuni hisobga oladi." stack>
+              <Row title={t("Biznesingiz haqida")} desc={t("AI chat videolar rejasini tuzishda shuni hisobga oladi.")} stack>
                 <textarea
                   className="input st-input"
                   rows={3}
                   maxLength={400}
                   value={profile.business}
-                  placeholder="Masalan: “Sharq Choy” choyxonasi, Toshkent. Mijozlar — oilalar va ofis xodimlari. Instagram: @sharqchoy"
+                  placeholder={t("Masalan: “Sharq Choy” choyxonasi, Toshkent. Mijozlar — oilalar va ofis xodimlari. Instagram: @sharqchoy")}
                   onChange={(e) => setP({ business: e.target.value })}
                 />
               </Row>
-              <p className="st-foot">Profil shu brauzerda saqlanadi. Parolli akkaunt va boshqa qurilmalarda kirish server ulangach qoʻshiladi.</p>
+              <p className="st-foot">{t("Profil shu brauzerda saqlanadi. Parolli akkaunt va boshqa qurilmalarda kirish server ulangach qoʻshiladi.")}</p>
             </Section>
           ) : null}
 
           {tab === "til" ? (
-            <Section title="Til">
-              <Row title="Interfeys yozuvi" desc="Sayt matnlari lotin yoki kirill yozuvida." stack>
+            <Section title={t("Til")}>
+              <Row title={t("Interfeys tili")} desc={t("Sayt menyulari, tugmalar va matnlar shu tilda.")} stack>
                 <Segmented
                   size="sm"
-                  label="Interfeys yozuvi"
-                  value={settings.uiScript}
-                  onChange={(v) => setS({ uiScript: v })}
+                  label={t("Interfeys tili")}
+                  value={settings.uiLanguage}
+                  onChange={(v) => setS({ uiLanguage: v })}
                   options={[
-                    { value: "latn", label: "Oʻzbekcha (lotin)" },
-                    { value: "cyrl", label: "Ўзбекча (кирилл)" },
-                  ]}
-                />
-              </Row>
-              <Row title="AI javob tili" desc="«Avto» — AI siz yozgan tilda javob beradi." stack>
-                <Segmented
-                  size="sm"
-                  label="AI javob tili"
-                  value={settings.aiLanguage}
-                  onChange={(v) => setS({ aiLanguage: v })}
-                  options={[
-                    { value: "auto", label: "Avto" },
                     { value: "uz", label: "Oʻzbekcha" },
                     { value: "uz-cyrl", label: "Ўзбекча" },
                     { value: "ru", label: "Русский" },
@@ -323,10 +325,25 @@ export function SettingsPage() {
                   ]}
                 />
               </Row>
-              <Row title="Ovozli kiritish tili" desc="Mikrofon bosilganda nutq shu tilda yoziladi." stack>
+              <Row title={t("AI javob tili")} desc={t("«Avto» — AI siz yozgan tilda javob beradi.")} stack>
                 <Segmented
                   size="sm"
-                  label="Ovozli kiritish tili"
+                  label={t("AI javob tili")}
+                  value={settings.aiLanguage}
+                  onChange={(v) => setS({ aiLanguage: v })}
+                  options={[
+                    { value: "auto", label: t("Avto") },
+                    { value: "uz", label: "Oʻzbekcha" },
+                    { value: "uz-cyrl", label: "Ўзбекча" },
+                    { value: "ru", label: "Русский" },
+                    { value: "en", label: "English" },
+                  ]}
+                />
+              </Row>
+              <Row title={t("Ovozli kiritish tili")} desc={t("Mikrofon bosilganda nutq shu tilda yoziladi.")} stack>
+                <Segmented
+                  size="sm"
+                  label={t("Ovozli kiritish tili")}
                   value={settings.micLanguage}
                   onChange={(v) => setS({ micLanguage: v })}
                   options={[
@@ -340,49 +357,49 @@ export function SettingsPage() {
           ) : null}
 
           {tab === "chat" ? (
-            <Section title="Chat va AI">
-              <Row title="Javob uslubi" desc="Qisqa — 120 soʻzgacha, batafsil — 220 soʻzgacha.">
+            <Section title={t("Chat va AI")}>
+              <Row title={t("Javob uslubi")} desc={t("Qisqa — 120 soʻzgacha, batafsil — 220 soʻzgacha.")}>
                 <Segmented
                   size="sm"
-                  label="Javob uslubi"
+                  label={t("Javob uslubi")}
                   value={settings.replyStyle}
                   onChange={(v) => setS({ replyStyle: v })}
                   options={[
-                    { value: "short", label: "Qisqa" },
-                    { value: "detailed", label: "Batafsil" },
+                    { value: "short", label: t("Qisqa") },
+                    { value: "detailed", label: t("Batafsil") },
                   ]}
                 />
               </Row>
-              <Row title="Enter bilan yuborish" desc="Oʻchirilsa: Enter — yangi qator, Ctrl+Enter — yuborish.">
-                <Switch label="Enter bilan yuborish" checked={settings.enterToSend} onChange={(v) => setS({ enterToSend: v })} />
+              <Row title={t("Enter bilan yuborish")} desc={t("Oʻchirilsa: Enter — yangi qator, Ctrl+Enter — yuborish.")}>
+                <Switch label={t("Enter bilan yuborish")} checked={settings.enterToSend} onChange={(v) => setS({ enterToSend: v })} />
               </Row>
-              <Row title="Token sonini koʻrsatish" desc="Har javob ostida va input tagida sarflangan tokenlar.">
-                <Switch label="Token sonini koʻrsatish" checked={settings.showTokens} onChange={(v) => setS({ showTokens: v })} />
+              <Row title={t("Token sonini koʻrsatish")} desc={t("Har javob ostida va input tagida sarflangan tokenlar.")}>
+                <Switch label={t("Token sonini koʻrsatish")} checked={settings.showTokens} onChange={(v) => setS({ showTokens: v })} />
               </Row>
-              <Row title="Suhbatni saqlash" desc="Sahifa yangilansa ham suhbat qoladi (shu brauzerda).">
-                <Switch label="Suhbatni saqlash" checked={settings.saveChat} onChange={(v) => setS({ saveChat: v })} />
+              <Row title={t("Suhbatni saqlash")} desc={t("Sahifa yangilansa ham suhbat qoladi (shu brauzerda).")}>
+                <Switch label={t("Suhbatni saqlash")} checked={settings.saveChat} onChange={(v) => setS({ saveChat: v })} />
               </Row>
             </Section>
           ) : null}
 
           {tab === "studiya" ? (
-            <Section title="Studiya" desc="Yangi loyiha shu sozlamalar bilan ochiladi.">
-              <Row title="Standart video tili" stack>
-                <Segmented size="sm" label="Standart video tili" value={settings.videoLanguage} onChange={(v) => setS({ videoLanguage: v })} options={LANGUAGES.map((l) => ({ value: l.value, label: l.label }))} />
+            <Section title={t("Studiya")} desc={t("Yangi loyiha shu sozlamalar bilan ochiladi.")}>
+              <Row title={t("Standart video tili")} stack>
+                <Segmented size="sm" label={t("Standart video tili")} value={settings.videoLanguage} onChange={(v) => setS({ videoLanguage: v })} options={LANGUAGES.map((l) => ({ value: l.value, label: l.label }))} />
               </Row>
-              <Row title="Standart format" stack>
+              <Row title={t("Standart format")} stack>
                 <Segmented
-                  label="Standart format"
+                  label={t("Standart format")}
                   stacked
                   value={settings.videoFormat}
                   onChange={(v) => setS({ videoFormat: v as FormatId })}
                   options={FORMAT_OPTIONS.map((f) => ({ value: f.value, label: `${f.label} · ${f.hint}`, icon: <FormatIcon format={f.value} /> }))}
                 />
               </Row>
-              <Row title="Standart davomiylik" stack>
+              <Row title={t("Standart davomiylik")} stack>
                 <Segmented
                   size="sm"
-                  label="Standart davomiylik"
+                  label={t("Standart davomiylik")}
                   value={String(settings.videoDuration) as `${DurationSec}`}
                   onChange={(v) => setS({ videoDuration: Number(v) as DurationSec })}
                   options={DURATIONS.map((d) => ({ value: String(d) as `${DurationSec}`, label: `${d} s` }))}
@@ -392,26 +409,42 @@ export function SettingsPage() {
           ) : null}
 
           {tab === "korinish" ? (
-            <Section title="Koʻrinish">
-              <Row title="3D lenta fon" desc="Bosh sahifadagi harakatlanuvchi lenta (kompyuterda).">
-                <Switch label="3D lenta fon" checked={settings.ribbon} onChange={(v) => setS({ ribbon: v })} />
-              </Row>
-              <Row title="Yozilayotgan misollar" desc="Input ichida misol soʻrovlar oʻzi yozilib turadi.">
-                <Switch label="Yozilayotgan misollar" checked={settings.typingPlaceholder} onChange={(v) => setS({ typingPlaceholder: v })} />
-              </Row>
-              <Row title="Animatsiyalarni kamaytirish" desc="Kirish animatsiyalari va harakatlar oʻchadi.">
-                <Switch label="Animatsiyalarni kamaytirish" checked={settings.reduceMotion} onChange={(v) => setS({ reduceMotion: v })} />
-              </Row>
-              <Row title="Chat matni oʻlchami">
+            <Section title={t("Koʻrinish")}>
+              <Row title={t("Mavzu")} desc={t("«Tizim» — qurilmangiz sozlamasiga qarab.")}>
                 <Segmented
                   size="sm"
-                  label="Chat matni oʻlchami"
+                  label={t("Mavzu")}
+                  value={settings.theme}
+                  onChange={(v) => setS({ theme: v })}
+                  options={[
+                    { value: "dark", label: t("Qorongʻi") },
+                    { value: "light", label: t("Yorugʻ") },
+                    { value: "system", label: t("Tizim") },
+                  ]}
+                />
+              </Row>
+              <Row title={t("3D lenta fon")} desc={t("Bosh sahifadagi harakatlanuvchi lenta (kompyuterda).")}>
+                <Switch label={t("3D lenta fon")} checked={settings.ribbon} onChange={(v) => setS({ ribbon: v })} />
+              </Row>
+              <Row title={t("Yozilayotgan misollar")} desc={t("Input ichida misol soʻrovlar oʻzi yozilib turadi.")}>
+                <Switch label={t("Yozilayotgan misollar")} checked={settings.typingPlaceholder} onChange={(v) => setS({ typingPlaceholder: v })} />
+              </Row>
+              <Row title={t("Animatsiyalarni kamaytirish")} desc={t("Kirish animatsiyalari va harakatlar oʻchadi.")}>
+                <Switch label={t("Animatsiyalarni kamaytirish")} checked={settings.reduceMotion} onChange={(v) => setS({ reduceMotion: v })} />
+              </Row>
+              <Row title={t("Ilova sifatida oʻrnatish")} desc={t("Telefon yoki kompyuterda alohida ilova kabi ochiladi.")}>
+                <InstallButton />
+              </Row>
+              <Row title={t("Chat matni oʻlchami")}>
+                <Segmented
+                  size="sm"
+                  label={t("Chat matni oʻlchami")}
                   value={settings.textSize}
                   onChange={(v) => setS({ textSize: v })}
                   options={[
-                    { value: "s", label: "Kichik" },
-                    { value: "m", label: "Oʻrta" },
-                    { value: "l", label: "Katta" },
+                    { value: "s", label: t("Kichik") },
+                    { value: "m", label: t("Oʻrta") },
+                    { value: "l", label: t("Katta") },
                   ]}
                 />
               </Row>
@@ -419,40 +452,46 @@ export function SettingsPage() {
           ) : null}
 
           {tab === "foydalanish" ? (
-            <Section title="Foydalanish" desc="AI soʻrovlari va sarflangan tokenlar. Hisob shu brauzerda yuritiladi.">
+            <Section title={t("Foydalanish")} desc={t("AI soʻrovlari va sarflangan tokenlar. Hisob shu brauzerda yuritiladi.")}>
               <div className="st-stats">
                 <div className="st-stat">
-                  <span>Bugungi soʻrovlar</span>
-                  <b>{usage?.requests ?? 0}</b>
+                  <span>{t("Bugungi soʻrovlar")}</span>
+                  <b>
+                    <CountUp value={usage?.requests ?? 0} />
+                  </b>
                 </div>
                 <div className="st-stat">
-                  <span>Bugungi tokenlar</span>
-                  <b>{formatTokens(usage?.tokens ?? 0)}</b>
+                  <span>{t("Bugungi tokenlar")}</span>
+                  <b>
+                    <CountUp value={usage?.tokens ?? 0} format={formatTokens} />
+                  </b>
                 </div>
                 <div className="st-stat">
-                  <span>14 kunda tokenlar</span>
-                  <b>{formatTokens(total14)}</b>
+                  <span>{t("14 kunda tokenlar")}</span>
+                  <b>
+                    <CountUp value={total14} format={formatTokens} />
+                  </b>
                 </div>
                 <div className="st-stat">
-                  <span>Limit (10 daqiqa)</span>
+                  <span>{t("Limit (10 daqiqa)")}</span>
                   <b>
                     {usage?.remaining ?? limit}/{limit}
                   </b>
                 </div>
               </div>
               <UsageChart days={history} />
-              <p className="st-foot">Bir qurilmadan 10 daqiqada {limit} tagacha AI soʻrovi yuborish mumkin. Tariflar ulanganda limitlar shu yerda koʻrsatiladi.</p>
+              <p className="st-foot">{t("Bir qurilmadan 10 daqiqada {limit} tagacha AI soʻrovi yuborish mumkin. Tariflar ulanganda limitlar shu yerda koʻrsatiladi.", { limit })}</p>
             </Section>
           ) : null}
 
           {tab === "malumotlar" ? (
-            <Section title="Maʼlumotlar" desc="Profil, sozlamalar, suhbat va loyihalar faqat shu brauzerda saqlanadi.">
-              <Row title="Maʼlumotlarni yuklab olish" desc="Profil, sozlamalar, foydalanish va suhbat — bitta JSON faylda.">
+            <Section title={t("Maʼlumotlar")} desc={t("Profil, sozlamalar, suhbat va loyihalar faqat shu brauzerda saqlanadi.")}>
+              <Row title={t("Maʼlumotlarni yuklab olish")} desc={t("Profil, sozlamalar, foydalanish va suhbat — bitta JSON faylda.")}>
                 <button type="button" className="btn" data-size="sm" onClick={download}>
-                  <Download size={15} aria-hidden /> Yuklab olish
+                  <Download size={15} aria-hidden /> {t("Yuklab olish")}
                 </button>
               </Row>
-              <Row title="Suhbat tarixini oʻchirish" desc="Bosh sahifadagi saqlangan suhbat oʻchadi.">
+              <Row title={t("Suhbat tarixini oʻchirish")} desc={t("Bosh sahifadagi saqlangan suhbat oʻchadi.")}>
                 <button
                   type="button"
                   className="btn"
@@ -464,13 +503,13 @@ export function SettingsPage() {
                       /* ignore */
                     }
                     window.dispatchEvent(new Event("freus-new-chat"));
-                    setNote("Suhbat tarixi oʻchirildi.");
+                    setNote(t("Suhbat tarixi oʻchirildi."));
                   }}
                 >
-                  <Trash2 size={15} aria-hidden /> Oʻchirish
+                  <Trash2 size={15} aria-hidden /> {t("Oʻchirish")}
                 </button>
               </Row>
-              <Row title="Barcha maʼlumotlarni oʻchirish" desc="Profil, sozlamalar, foydalanish, suhbat va studiya loyihasi. Qaytarib boʻlmaydi.">
+              <Row title={t("Barcha maʼlumotlarni oʻchirish")} desc={t("Profil, sozlamalar, foydalanish, suhbat va studiya loyihasi. Qaytarib boʻlmaydi.")}>
                 {confirmAll ? (
                   <span className="flex flex-wrap gap-2">
                     <button
@@ -480,18 +519,18 @@ export function SettingsPage() {
                       onClick={() => {
                         clearAllData();
                         setConfirmAll(false);
-                        setNote("Barcha maʼlumotlar oʻchirildi.");
+                        setNote(t("Barcha maʼlumotlar oʻchirildi."));
                       }}
                     >
-                      Ha, oʻchirilsin
+                      {t("Ha, oʻchirilsin")}
                     </button>
                     <button type="button" className="btn" data-size="sm" data-variant="ghost" onClick={() => setConfirmAll(false)}>
-                      Bekor qilish
+                      {t("Bekor qilish")}
                     </button>
                   </span>
                 ) : (
                   <button type="button" className="btn st-danger" data-size="sm" onClick={() => setConfirmAll(true)}>
-                    <Trash2 size={15} aria-hidden /> Hammasini oʻchirish
+                    <Trash2 size={15} aria-hidden /> {t("Hammasini oʻchirish")}
                   </button>
                 )}
               </Row>

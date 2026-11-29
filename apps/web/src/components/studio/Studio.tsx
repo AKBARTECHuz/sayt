@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import type { PlayerRef } from "@remotion/player";
 import {
   ChevronDown,
@@ -20,6 +21,7 @@ import { LivePreview } from "@/components/catalog/LivePreview";
 import { FormatIcon, Segmented } from "@/components/ui/Segmented";
 import { formatTokens, recordUsage } from "@/lib/ai-usage";
 import { readSettings } from "@/lib/prefs";
+import { newVideoId, saveVideo } from "@/lib/video-history";
 import { DURATIONS, FORMAT_OPTIONS, LANGUAGES, PROMPT_MAX, type DurationSec, type VideoLanguage } from "@/lib/studio";
 import type { TemplateMeta } from "@/lib/types";
 import { cyrillicToLatin, hasCyrillic, latinToCyrillic } from "@/lib/uz-translit";
@@ -27,10 +29,13 @@ import { ClipList } from "./ClipList";
 import { ProjectPlayer } from "./ProjectPlayer";
 import { ScanLoader } from "./ScanLoader";
 import { checkProject, fitDurations, projectSeconds, uid, type StudioClip } from "./project";
+import { useT } from "@/lib/i18n";
 
 /* ------------------------------------------------------------------ state */
 
 interface StudioState {
+  /** Entry in the video history this project belongs to. */
+  historyId: string | null;
   /** Template the video should look like; null lets the AI choose. */
   styleId: string | null;
   prompt: string;
@@ -44,6 +49,7 @@ interface StudioState {
 }
 
 const INITIAL: StudioState = {
+  historyId: null,
   styleId: null,
   prompt: "",
   language: "uz",
@@ -67,6 +73,9 @@ type AiState =
   | { status: "loading"; step: number }
   | { status: "done"; tokens: number; notes?: string[] }
   | { status: "error"; message: string; notes?: string[] };
+
+const reduceMotion = () =>
+  typeof window !== "undefined" && (window.matchMedia("(prefers-reduced-motion: reduce)").matches || readSettings().reduceMotion);
 
 function fmt(seconds: number) {
   const s = Math.round(seconds);
@@ -97,6 +106,7 @@ function restore(templates: TemplateMeta[]): StudioState {
   const ids = new Set(templates.map((t) => t.id));
   const defaults = freshState();
   return {
+    historyId: typeof saved.historyId === "string" ? saved.historyId : null,
     styleId: typeof saved.styleId === "string" && ids.has(saved.styleId) ? saved.styleId : null,
     prompt: typeof saved.prompt === "string" ? saved.prompt.slice(0, PROMPT_MAX) : "",
     language: LANGUAGES.some((l) => l.value === saved.language) ? (saved.language as VideoLanguage) : defaults.language,
@@ -118,6 +128,9 @@ const convertContent = (content: Record<string, string | number>, to: "cyrl" | "
 };
 
 function Field({ label, hint, htmlFor, children }: { label: string; hint?: string; htmlFor?: string; children: React.ReactNode }) {
+  const t = useT();
+  label = t(label);
+  hint = hint === undefined ? undefined : t(hint);
   return (
     <div className="flex flex-col gap-2">
       <div className="flex items-baseline justify-between gap-3">
@@ -145,6 +158,7 @@ export function Studio({ templates }: { templates: TemplateMeta[] }) {
     return [...map.entries()];
   }, [templates]);
 
+  const t = useT();
   const [state, setState] = useState<StudioState>(INITIAL);
   const [hydrated, setHydrated] = useState(false);
   const [ai, setAi] = useState<AiState>({ status: "idle" });
@@ -155,6 +169,8 @@ export function Studio({ templates }: { templates: TemplateMeta[] }) {
   const [logoError, setLogoError] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [progress, setProgressState] = useState(0);
+  const [opening, setOpening] = useState(false);
+  const [revealKey, setRevealKey] = useState(0);
   const progressRef = useRef(0);
   const playerRef = useRef<PlayerRef | null>(null);
   const logoInput = useRef<HTMLInputElement>(null);
@@ -185,6 +201,13 @@ export function Studio({ templates }: { templates: TemplateMeta[] }) {
       requestAnimationFrame(tick);
     });
 
+  /** Runs a state change inside a view transition, so the video frame resizes smoothly. */
+  const morph = (change: () => void) => {
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+    if (!doc.startViewTransition || reduceMotion()) return change();
+    doc.startViewTransition(() => flushSync(change));
+  };
+
   const set = <K extends keyof StudioState>(key: K, value: StudioState[K]) => setState((s) => ({ ...s, [key]: value }));
 
   /* ---------- restore, ?shablon, ?ai, autosave ---------- */
@@ -196,6 +219,7 @@ export function Studio({ templates }: { templates: TemplateMeta[] }) {
     if (meta) restored = { ...restored, styleId: meta.id, format: meta.formats.includes(restored.format) ? restored.format : meta.formats[0]! };
     setState(restored);
     setHydrated(true);
+    window.dispatchEvent(new Event("freus-studio-ready"));
     if (params.get("ai") === "1") {
       params.delete("ai");
       const query = params.toString();
@@ -207,6 +231,21 @@ export function Studio({ templates }: { templates: TemplateMeta[] }) {
   useEffect(() => {
     if (!hydrated) return;
     const timer = setTimeout(() => {
+      if (state.historyId && state.clips.length) {
+        saveVideo({
+          id: state.historyId,
+          title: state.title || state.prompt.slice(0, 60) || "Video",
+          prompt: state.prompt,
+          format: state.format,
+          durationSec: state.durationSec,
+          seconds: Number(projectSeconds(state.clips).toFixed(1)),
+          language: state.language,
+          styleId: state.styleId,
+          motion: state.motion,
+          logo: state.logo,
+          clips: state.clips,
+        });
+      }
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch {
@@ -244,8 +283,8 @@ export function Studio({ templates }: { templates: TemplateMeta[] }) {
   const starts = useMemo(() => clipStarts(state.clips), [state.clips]);
   const seconds = projectSeconds(state.clips);
   const checks = useMemo(
-    () => checkProject({ clips: state.clips, format: state.format, theme: project.theme, targetSec: state.durationSec, metaById }),
-    [state.clips, state.format, project.theme, state.durationSec, metaById],
+    () => checkProject({ clips: state.clips, format: state.format, theme: project.theme, targetSec: state.durationSec, metaById, t }),
+    [state.clips, state.format, project.theme, state.durationSec, metaById, t],
   );
   const problems = checks.filter((c) => c.level !== "ok");
   const issueIds = useMemo(() => new Set(problems.filter((p) => p.level === "error").map((e) => e.clipId).filter(Boolean) as string[]), [problems]);
@@ -340,7 +379,13 @@ export function Studio({ templates }: { templates: TemplateMeta[] }) {
         }));
       const fitted = fitDurations(clips, state.durationSec).clips;
       await finishProgress();
-      setState((s) => ({ ...s, title: data.title ?? s.title, clips: fitted }));
+      // The viewfinder opens (corners spread, beam fades) and the video comes out of it.
+      setOpening(true);
+      await new Promise((r) => window.setTimeout(r, reduceMotion() ? 0 : 520));
+      setOpening(false);
+      setRevealKey((k) => k + 1);
+      // A new generation is a new entry in the history (autosave writes it).
+      setState((s) => ({ ...s, historyId: newVideoId(), title: data.title ?? s.title, clips: fitted }));
       setAi({ status: "done", tokens, notes: data.notes });
       setPlayPending(true);
     } catch {
@@ -468,36 +513,36 @@ export function Studio({ templates }: { templates: TemplateMeta[] }) {
     <div className="container-page pb-20 pt-8 md:pt-12">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="max-w-2xl">
-          <p className="text-[13px] font-medium text-[var(--accent)]">Yaratish studiyasi</p>
-          <h1 className="mt-1 text-[30px] font-semibold leading-tight tracking-tight md:text-[38px]">{state.title || "Video yaratish"}</h1>
-          <p className="mt-2 text-[15px] text-muted">Logoni yuklang va qisqacha yozing — AI maʼlumotlarni tahlil qilib, videoni tuzadi.</p>
+          <p className="text-[13px] font-medium text-[var(--accent)]">{t("Yaratish studiyasi")}</p>
+          <h1 className="mt-1 text-[30px] font-semibold leading-tight tracking-tight md:text-[38px]">{state.title || t("Video yaratish")}</h1>
+          <p className="mt-2 text-[15px] text-muted">{t("Logoni yuklang va qisqacha yozing — AI maʼlumotlarni tahlil qilib, videoni tuzadi.")}</p>
         </div>
         <button type="button" className="btn" data-variant="ghost" onClick={startOver}>
-          <RotateCcw size={16} /> Yangi loyiha
+          <RotateCcw size={16} /> {t("Yangi loyiha")}
         </button>
       </header>
 
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)] lg:items-start">
         {/* ============================================================ form */}
         <form
-          className="card flex min-w-0 flex-col gap-6 p-5 md:p-6"
+          className="studio-form card flex min-w-0 flex-col gap-6 p-5 md:p-6"
           onSubmit={(e) => {
             e.preventDefault();
             void generate();
           }}
-          aria-label="Video sozlamalari"
+          aria-label={t("Video sozlamalari")}
         >
           {templates.length === 0 ? (
             <div className="rounded-[14px] border border-dashed border-[var(--border-strong)] bg-[var(--surface-2)] p-4" role="status">
-              <p className="text-[14px] font-semibold">Hozircha shablon yoʻq</p>
+              <p className="text-[14px] font-semibold">{t("Hozircha shablon yoʻq")}</p>
               <p className="mt-1 text-[12.5px] leading-relaxed text-muted">
-                Video shablonlar asosida yigʻiladi. Shablon qoʻshilgach, bu yerda «Qaysi videoga oʻxshasin» roʻyxati paydo boʻladi va «Video yaratish» ishlaydi.
+                {t("Video shablonlar asosida yigʻiladi. Shablon qoʻshilgach, bu yerda «Qaysi videoga oʻxshasin» roʻyxati paydo boʻladi va «Video yaratish» ishlaydi.")}
               </p>
             </div>
           ) : (
-          <Field label="Qaysi videoga oʻxshasin" htmlFor="style" hint={`${templates.length} ta namuna`}>
+          <Field label="Qaysi videoga oʻxshasin" htmlFor="style" hint={t("{n} ta namuna", { n: templates.length })}>
             <select id="style" className="input" value={state.styleId ?? ""} onChange={(e) => chooseStyle(e.target.value)}>
-                <option value="">AI oʻzi tanlasin</option>
+                <option value="">{t("AI oʻzi tanlasin")}</option>
                 {groups.map(([category, list]) => (
                   <optgroup key={category} label={category}>
                     {list.map((t) => (
@@ -519,7 +564,7 @@ export function Studio({ templates }: { templates: TemplateMeta[] }) {
                 <p className="mt-2.5 text-[12.5px] leading-snug text-muted">
                   <span className="font-medium text-[var(--text)]">{style.name}</span> — {style.description}
                 </p>
-                <p className="mt-1 text-[11.5px] text-faint">Namuna matn bilan koʻrsatilmoqda. Sizning videongizda matn ssenariydan olinadi.</p>
+                <p className="mt-1 text-[11.5px] text-faint">{t("Namuna matn bilan koʻrsatilmoqda. Sizning videongizda matn ssenariydan olinadi.")}</p>
               </div>
             ) : (
               <p className="text-[12px] text-faint">AI ssenariyga qarab {templates.length} ta namunadan eng moslarini tanlaydi.</p>
@@ -530,24 +575,24 @@ export function Studio({ templates }: { templates: TemplateMeta[] }) {
           <Field label="Logo" hint="PNG, WEBP, JPG yoki SVG · 3 MB gacha">
             <div className="flex flex-wrap items-center gap-3">
               <button type="button" className="btn" onClick={() => logoInput.current?.click()}>
-                <ImagePlus size={16} /> {state.logo ? "Almashtirish" : "Logo yuklash"}
+                <ImagePlus size={16} /> {state.logo ? t("Almashtirish") : t("Logo yuklash")}
               </button>
               {state.logo ? (
                 <>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={state.logo} alt="Yuklangan logo" className="h-10 w-auto max-w-[120px] rounded-[8px] border border-[var(--border)] bg-[var(--surface-2)] object-contain px-2" />
-                  <button type="button" className="btn" data-variant="ghost" data-size="icon" aria-label="Logoni olib tashlash" onClick={() => set("logo", null)}>
+                  <img src={state.logo} alt={t("Yuklangan logo")} className="h-10 w-auto max-w-[120px] rounded-[8px] border border-[var(--border)] bg-[var(--surface-2)] object-contain px-2" />
+                  <button type="button" className="btn" data-variant="ghost" data-size="icon" aria-label={t("Logoni olib tashlash")} onClick={() => set("logo", null)}>
                     <Trash2 size={16} />
                   </button>
                 </>
               ) : (
-                <span className="text-[12px] text-faint">Ixtiyoriy · shaffof fon tavsiya etiladi</span>
+                <span className="text-[12px] text-faint">{t("Ixtiyoriy · shaffof fon tavsiya etiladi")}</span>
               )}
               <input ref={logoInput} type="file" accept="image/png,image/webp,image/jpeg,image/svg+xml" className="sr-only" onChange={(e) => void onLogo(e.target.files?.[0])} />
             </div>
             {logoError ? (
               <p className="text-[12px]" style={{ color: "var(--danger)" }} role="alert">
-                {logoError}
+                {t(logoError)}
               </p>
             ) : null}
           </Field>
@@ -559,38 +604,38 @@ export function Studio({ templates }: { templates: TemplateMeta[] }) {
               rows={5}
               maxLength={PROMPT_MAX}
               value={state.prompt}
-              placeholder="Qisqacha yozing: biznesingiz, nimani koʻrsatish kerak va video maqsadi. Masalan: “Sharq Choy” choyxonasi, Toshkent. Palov va koʻk choy. Maqsad — Instagramdan buyurtma olish."
+              placeholder={t("Qisqacha yozing: biznesingiz, nimani koʻrsatish kerak va video maqsadi. Masalan: “Sharq Choy” choyxonasi, Toshkent. Palov va koʻk choy. Maqsad — Instagramdan buyurtma olish.")}
               onChange={(e) => set("prompt", e.target.value)}
             />
-            <p className="text-[11.5px] text-faint">Narx, chegirma, sana kabi raqamlar faqat siz yozsangiz ishlatiladi.</p>
+            <p className="text-[11.5px] text-faint">{t("Narx, chegirma, sana kabi raqamlar faqat siz yozsangiz ishlatiladi.")}</p>
           </Field>
 
           <Field label="Til">
-            <Segmented size="sm" label="Video tili" value={state.language} onChange={(v) => set("language", v)} options={LANGUAGES.map((l) => ({ value: l.value, label: l.label }))} />
+            <Segmented size="sm" label={t("Video tili")} value={state.language} onChange={(v) => set("language", v)} options={LANGUAGES.map((l) => ({ value: l.value, label: l.label }))} />
           </Field>
 
           <Field label="Davomiylik">
             <Segmented
               size="sm"
-              label="Davomiylik"
+              label={t("Davomiylik")}
               value={String(state.durationSec) as `${DurationSec}`}
               onChange={(v) => chooseDuration(Number(v) as DurationSec)}
               options={DURATIONS.map((d) => ({ value: String(d) as `${DurationSec}`, label: `${d} s` }))}
             />
           </Field>
 
-          <Field label="Format" hint={style && style.formats.length < 4 ? `“${style.name}” ${style.formats.join(", ")} formatlarda` : undefined}>
+          <Field label="Format" hint={style && style.formats.length < 4 ? t("“{name}” {formats} formatlarda", { name: style.name, formats: style.formats.join(", ") }) : undefined}>
             <Segmented
-              label="Format"
+              label={t("Format")}
               stacked
               value={state.format}
-              onChange={(v) => set("format", v)}
+              onChange={(v) => morph(() => set("format", v))}
               options={FORMAT_OPTIONS.map((f) => ({
                 value: f.value,
                 label: `${f.label} · ${f.hint}`,
                 icon: <FormatIcon format={f.value} />,
                 disabled: !formatOk(f.value),
-                hint: formatOk(f.value) ? undefined : "Tanlangan namuna bu formatni qoʻllamaydi",
+                hint: formatOk(f.value) ? undefined : t("Tanlangan namuna bu formatni qoʻllamaydi"),
               }))}
             />
           </Field>
@@ -598,47 +643,52 @@ export function Studio({ templates }: { templates: TemplateMeta[] }) {
           <div>
             <button type="submit" className="btn w-full" data-variant="primary" style={{ height: 50, fontSize: 15 }} disabled={loading || templates.length === 0}>
               {loading ? <LoaderCircle size={17} className="animate-spin" /> : <WandSparkles size={17} />}
-              {loading ? "AI tahlil qilmoqda…" : templates.length === 0 ? "Avval shablon qoʻshing" : state.clips.length ? "Videoni qayta yaratish" : "Video yaratish"}
+              {loading ? t("AI tahlil qilmoqda…") : templates.length === 0 ? t("Avval shablon qoʻshing") : state.clips.length ? t("Videoni qayta yaratish") : t("Video yaratish")}
             </button>
             {ai.status === "error" ? (
               <p className="mt-3 flex items-start gap-2 text-[13px]" style={{ color: "var(--danger)" }} role="alert">
-                <TriangleAlert size={16} className="mt-0.5 shrink-0" /> {ai.message}
+                <TriangleAlert size={16} className="mt-0.5 shrink-0" /> {t(ai.message)}
               </p>
             ) : null}
           </div>
         </form>
 
         {/* ============================================================ result */}
-        <aside ref={resultRef} className="flex min-w-0 scroll-mt-24 flex-col gap-4 lg:sticky lg:top-24" aria-label="Natija">
+        <aside ref={resultRef} className="flex min-w-0 scroll-mt-24 flex-col gap-4 lg:sticky lg:top-24" aria-label={t("Natija")}>
           <div className="card p-4">
             <div className="mb-3 flex items-center justify-between gap-3">
-              <span className="text-[14px] font-semibold">Video</span>
+              <span className="text-[14px] font-semibold">{t("Video")}</span>
               {state.clips.length ? (
                 <span className="text-[12px] tabular-nums text-faint">
-                  {state.format} · {fmt(seconds)} · {state.clips.length} sahna
+                  {state.format} · {fmt(seconds)} · {t("{n} sahna", { n: state.clips.length })}
                 </span>
               ) : null}
             </div>
 
             {loading ? (
               <>
-                <ScanLoader format={state.format} percent={progress} label={STEPS[ai.status === "loading" ? ai.step : 0] ?? STEPS[0]!} />
-                <p className="mt-2.5 text-center text-[12px] text-faint">AI maʼlumotlarni tahlil qilmoqda · odatda 10–30 soniya</p>
+                <ScanLoader format={state.format} percent={progress} label={t(STEPS[ai.status === "loading" ? ai.step : 0] ?? STEPS[0]!)} opening={opening} />
+                <p className="mt-2.5 text-center text-[12px] text-faint">{t("AI maʼlumotlarni tahlil qilmoqda · odatda 10–30 soniya")}</p>
               </>
             ) : state.clips.length ? (
-              <ProjectPlayer project={project} durationInFrames={frames} playerRef={playerRef} />
+              <div key={revealKey} className={revealKey ? "reveal-in result-frame" : "result-frame"}>
+                <ProjectPlayer project={project} durationInFrames={frames} playerRef={playerRef} />
+              </div>
             ) : (
-              <div className="flex aspect-video flex-col items-center justify-center gap-2 rounded-[12px] border border-dashed border-[var(--border-strong)] p-6 text-center">
+              <div
+                className="result-frame mx-auto flex flex-col items-center justify-center gap-2 rounded-[12px] border border-dashed border-[var(--border-strong)] p-6 text-center"
+                style={{ aspectRatio: state.format.replace(":", " / "), maxWidth: state.format === "9:16" ? 300 : state.format === "4:5" ? 380 : "100%", width: "100%" }}
+              >
                 <WandSparkles size={22} className="text-muted" />
                 <p className="text-[13px] text-muted">
-                  {templates.length === 0 ? "Shablon qoʻshilgach, video shu yerda ijro etiladi." : "Formani toʻldirib, «Video yaratish»ni bosing — video shu yerda ijro etiladi."}
+                  {templates.length === 0 ? t("Shablon qoʻshilgach, video shu yerda ijro etiladi.") : t("Formani toʻldirib, «Video yaratish»ni bosing — video shu yerda ijro etiladi.")}
                 </p>
               </div>
             )}
 
             {state.clips.length && !loading ? (
               <>
-                <div className="mt-3 flex h-8 w-full gap-[3px] overflow-hidden rounded-[10px]" role="list" aria-label="Sahnalar">
+                <div className="mt-3 flex h-8 w-full gap-[3px] overflow-hidden rounded-[10px]" role="list" aria-label={t("Sahnalar")}>
                   {state.clips.map((clip, index) => {
                     const meta = metaById.get(clip.templateId);
                     return (
@@ -665,13 +715,13 @@ export function Studio({ templates }: { templates: TemplateMeta[] }) {
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[12px]">
                   {ai.status === "done" ? (
                     <span className="flex items-center gap-1.5" style={{ color: "var(--success)" }}>
-                      <CircleCheck size={14} /> Tayyor{ai.tokens ? ` · ${formatTokens(ai.tokens)} token` : ""}
+                      <CircleCheck size={14} /> {t("Tayyor")}{ai.tokens ? ` · ${t("{n} token", { n: formatTokens(ai.tokens) })}` : ""}
                     </span>
                   ) : (
-                    <span className="text-faint">Saqlangan loyiha</span>
+                    <span className="text-faint">{t("Saqlangan loyiha")}</span>
                   )}
                   <span className={problems.some((p) => p.level === "error") ? "" : "text-faint"} style={problems.some((p) => p.level === "error") ? { color: "var(--danger)" } : undefined}>
-                    {problems.length === 0 ? "Sifat tekshiruvi: hammasi joyida" : `Tekshiruv: ${problems.length} ta eslatma`}
+                    {problems.length === 0 ? t("Sifat tekshiruvi: hammasi joyida") : t("Tekshiruv: {n} ta eslatma", { n: problems.length })}
                   </span>
                 </div>
                 {problems.length ? (
@@ -705,16 +755,16 @@ export function Studio({ templates }: { templates: TemplateMeta[] }) {
             <div className="card p-4">
               <div className="flex flex-wrap gap-2">
                 <button type="button" className="btn" aria-expanded={editOpen} onClick={() => setEditOpen((o) => !o)}>
-                  <ChevronDown size={16} style={{ transform: editOpen ? "rotate(180deg)" : undefined, transition: "transform 0.2s" }} /> Matnlarni tahrirlash
+                  <ChevronDown size={16} style={{ transform: editOpen ? "rotate(180deg)" : undefined, transition: "transform 0.2s" }} /> {t("Matnlarni tahrirlash")}
                 </button>
-                <button type="button" className="btn" data-variant="ghost" onClick={toggleScript} title="Barcha matnlar: oʻzbek lotin ⇄ kirill">
-                  {isCyrillic ? "Lotinchaga" : "Kirillchaga"}
+                <button type="button" className="btn" data-variant="ghost" onClick={toggleScript} title={t("Barcha matnlar: oʻzbek lotin ⇄ kirill")}>
+                  {isCyrillic ? t("Lotinchaga") : t("Kirillchaga")}
                 </button>
                 <button type="button" className="btn" data-variant="ghost" onClick={exportProject}>
-                  <Download size={16} /> Loyiha fayli
+                  <Download size={16} /> {t("Loyiha fayli")}
                 </button>
               </div>
-              <p className="mt-2.5 text-[11.5px] leading-relaxed text-faint">Video brauzerda jonli ijro etiladi. MP4 yuklab olish render serveri ulangach qoʻshiladi.</p>
+              <p className="mt-2.5 text-[11.5px] leading-relaxed text-faint">{t("Video brauzerda jonli ijro etiladi. MP4 yuklab olish render serveri ulangach qoʻshiladi.")}</p>
               {editOpen ? (
                 <div className="mt-4">
                   <ClipList
@@ -744,7 +794,7 @@ export function Studio({ templates }: { templates: TemplateMeta[] }) {
           className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-[12px] border border-[var(--border-strong)] px-4 py-2.5 text-[13px]"
           style={{ background: "var(--surface-3)", boxShadow: "var(--shadow-md)" }}
         >
-          {toast}
+          {t(toast)}
         </div>
       ) : null}
     </div>

@@ -105,11 +105,14 @@ export function checkProject(input: {
   theme: Theme;
   targetSec: number;
   metaById: Map<string, TemplateMeta>;
+  /** Translator for the interface language; Uzbek when omitted. */
+  t?: (text: string, vars?: Record<string, string | number>) => string;
 }): CheckItem[] {
   const items: CheckItem[] = [];
   const { clips, format, theme, targetSec, metaById } = input;
+  const t = input.t ?? ((text: string, vars?: Record<string, string | number>) => (vars ? text.replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? "")) : text));
   if (clips.length === 0) {
-    items.push({ level: "error", text: "Hali sahna yoʻq — AI bilan yarating yoki shablon qoʻshing." });
+    items.push({ level: "error", text: t("Hali sahna yoʻq — AI bilan yarating yoki shablon qoʻshing.") });
     return items;
   }
   let clean = true;
@@ -118,12 +121,12 @@ export function checkProject(input: {
     const meta = metaById.get(clip.templateId);
     const name = `${index + 1}. ${meta?.name ?? clip.templateId}`;
     if (!def || !meta) {
-      items.push({ level: "error", text: `${name}: shablon topilmadi.`, clipId: clip.id });
+      items.push({ level: "error", text: t("{name}: shablon topilmadi.", { name }), clipId: clip.id });
       clean = false;
       return;
     }
     if (!meta.formats.includes(format)) {
-      items.push({ level: "error", text: `${name}: ${format} formatini qoʻllamaydi — boshqa shablon tanlang.`, clipId: clip.id });
+      items.push({ level: "error", text: t("{name}: {format} formatini qoʻllamaydi — boshqa shablon tanlang.", { name, format }), clipId: clip.id });
       clean = false;
     }
     const parsed = def.schema.safeParse(clip.content);
@@ -134,23 +137,26 @@ export function checkProject(input: {
           return meta.fields.find((f) => f.key === key)?.label ?? key;
         }),
       );
-      items.push({ level: "error", text: `${name}: toʻldiring yoki qisqartiring — ${[...labels].join(", ")}.`, clipId: clip.id });
+      items.push({ level: "error", text: t("{name}: toʻldiring yoki qisqartiring — {fields}.", { name, fields: [...labels].join(", ") }), clipId: clip.id });
       clean = false;
     }
     const issues = readTimeIssues(def, clip.content, clip.sceneDurations);
     if (issues.length > 0) {
       items.push({
         level: "error",
-        text: `${name}: matn oʻqib ulgurilmaydi — ${issues.map((i) => `${i.label} kamida ${i.minSec} s`).join(", ")}.`,
+        text: t("{name}: matn oʻqib ulgurilmaydi — {fields}.", {
+          name,
+          fields: issues.map((i) => t("{label} kamida {sec} s", { label: i.label, sec: i.minSec })).join(", "),
+        }),
         clipId: clip.id,
       });
       clean = false;
     }
   });
-  if (clean) items.push({ level: "ok", text: "Barcha matnlar toʻliq, uzunligi va oʻqish vaqti meʼyorda." });
+  if (clean) items.push({ level: "ok", text: t("Barcha matnlar toʻliq, uzunligi va oʻqish vaqti meʼyorda.") });
   const badColors = (["primary", "secondary", "accent"] as const).filter((key) => !HEX.test(theme[key]));
-  if (badColors.length) items.push({ level: "error", text: "Brend ranglari #RRGGBB koʻrinishida boʻlishi kerak." });
-  else items.push({ level: "ok", text: "Brend ranglari va shrift barcha sahnalarda bir xil." });
+  if (badColors.length) items.push({ level: "error", text: t("Brend ranglari #RRGGBB koʻrinishida boʻlishi kerak.") });
+  else items.push({ level: "ok", text: t("Brend ranglari va shrift barcha sahnalarda bir xil.") });
   const seconds = projectSeconds(clips);
   const drift = Math.abs(seconds - targetSec) / targetSec;
   if (drift > 0.15) {
@@ -158,11 +164,11 @@ export function checkProject(input: {
       level: "warn",
       text:
         seconds < targetSec
-          ? `Video ${Math.round(seconds)} s — ${targetSec} s uchun sahnalar kam. AI bilan qayta yarating yoki sahna qoʻshing.`
-          : `Video ${Math.round(seconds)} s — ${targetSec} s dan uzun. Ortiqcha sahnani olib tashlang.`,
+          ? t("Video {sec} s — {target} s uchun sahnalar kam. AI bilan qayta yarating yoki sahna qoʻshing.", { sec: Math.round(seconds), target: targetSec })
+          : t("Video {sec} s — {target} s dan uzun. Ortiqcha sahnani olib tashlang.", { sec: Math.round(seconds), target: targetSec }),
     });
   } else {
-    items.push({ level: "ok", text: `Davomiylik ${Math.round(seconds)} s — tanlangan ${targetSec} s ga mos.` });
+    items.push({ level: "ok", text: t("Davomiylik {sec} s — tanlangan {target} s ga mos.", { sec: Math.round(seconds), target: targetSec }) });
   }
   return items;
 }

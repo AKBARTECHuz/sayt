@@ -21,9 +21,26 @@ export function PrefsEffects() {
   }, [settings.reduceMotion, settings.textSize]);
 
   useEffect(() => {
-    if (settings.uiScript !== "cyrl") return;
     const root = document.documentElement;
-    root.lang = "uz-Cyrl";
+    const media = window.matchMedia("(prefers-color-scheme: light)");
+    const apply = () => {
+      const theme = settings.theme === "system" ? (media.matches ? "light" : "dark") : settings.theme;
+      root.dataset.theme = theme;
+      root.style.colorScheme = theme;
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#f6f6f4" : "#0c0c0c");
+    };
+    apply();
+    if (settings.theme !== "system") return;
+    media.addEventListener("change", apply);
+    return () => media.removeEventListener("change", apply);
+  }, [settings.theme]);
+
+  useEffect(() => {
+    document.documentElement.lang = { uz: "uz", "uz-cyrl": "uz-Cyrl", ru: "ru", en: "en" }[settings.uiLanguage];
+  }, [settings.uiLanguage]);
+
+  useEffect(() => {
+    if (settings.uiLanguage !== "uz-cyrl") return;
     const originals = new WeakMap<Node, string>();
     const placeholders = new WeakMap<Element, string>();
 
@@ -67,7 +84,6 @@ export function PrefsEffects() {
 
     return () => {
       observer.disconnect();
-      root.lang = "uz";
       // Put the Latin text back where React has not replaced it since.
       const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
       for (let n = walker.nextNode(); n; n = walker.nextNode()) {
@@ -79,7 +95,7 @@ export function PrefsEffects() {
         if (original !== undefined) el.setAttribute("placeholder", original);
       });
     };
-  }, [settings.uiScript]);
+  }, [settings.uiLanguage]);
 
   return null;
 }

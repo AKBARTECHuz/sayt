@@ -1,0 +1,82 @@
+.splash {
+  display: none;
+}
+html[data-splash] .splash {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: radial-gradient(60% 50% at 50% 46%, rgba(47, 107, 255, 0.16), rgba(47, 107, 255, 0) 70%), #0a0a0b;
+  transition: opacity 0.5s ease, visibility 0.5s;
+}
+html[data-theme="light"][data-splash] .splash {
+  background: radial-gradient(60% 50% at 50% 46%, rgba(47, 107, 255, 0.12), rgba(47, 107, 255, 0) 70%), #f6f6f4;
+}
+html[data-splash="leaving"] .splash {
+  opacity: 0;
+  visibility: hidden;
+}
+html[data-splash] body {
+  overflow: hidden;
+}
+.splash-mark {
+  position: relative;
+  width: 96px;
+  height: 96px;
+}
+.splash-draw {
+  position: absolute;
+  inset: -12px;
+  width: 120px;
+  height: 120px;
+  fill: none;
+  stroke: url(#splash-g);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.splash-draw path {
+  stroke-dasharray: 140;
+  stroke-dashoffset: 140;
+  animation: splash-draw 0.7s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+.splash-draw path:nth-child(3) {
+  animation-delay: 0.32s;
+}
+.splash-img {
+  position: absolute;
+  inset: 0;
+  width: 96px;
+  height: 96px;
+  opacity: 0;
+  transform: scale(0.92);
+  animation: splash-img 0.45s ease-out 0.72s forwards;
+}
+.splash-draw {
+  animation: splash-fade 0.3s ease-out 0.85s forwards;
+}
+.splash-word {
+  margin: 0;
+  font-family: var(--font-inter-tight), var(--font-inter), system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #f2f2f2;
+  opacity: 0;
+  animation: splash-word 0.5s ease-out 0.5s forwards;
+}
+html[data-theme="light"] .splash-word {
+  color: #121214;
+}
+.splash-word b {
+  color: #5f95ff;
+  font-weight: 600;
+}
+@keyframes splash-draw { to { stroke-dashoffset: 0; } }
+@keyframes splash-img { to { opacity: 1; transform: scale(1); } }
+@keyframes splash-fade { to { opacity: 0; } }
+@keyframes splash-word { from { transform: translateY(6px); } to { opacity: 1; transform: none; } }
