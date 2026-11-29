@@ -306,7 +306,6 @@ void main(){
       ) : null}
       <div className="hero-vignette" aria-hidden="true" />
       <div ref={copy} className="hero-copy">
-        <p className="hero-kicker">FREUS AI · biznes uchun motion video</p>
         <h1 id="hero-title" className="hero-title">
           <span className="hero-line hero-line-1">BIZNESINGIZNI</span>{" "}
           <span className="hero-line hero-line-2">

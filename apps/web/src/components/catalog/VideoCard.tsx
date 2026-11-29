@@ -86,8 +86,6 @@ export function VideoCard({ template, priority = false }: { template: TemplateMe
         </div>
       </button>
       <div className="flex gap-3 pt-3">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/brand/freus-mark.png" alt="" width={36} height={36} className="mt-0.5 h-9 w-9 shrink-0 rounded-full bg-[radial-gradient(circle_at_50%_35%,#1a1d26,#08090c)] object-contain p-[7px] ring-1 ring-white/10" />
         <button type="button" tabIndex={-1} onClick={() => open(template, button.current)} className="min-w-0 flex-1 text-left">
           <h3 className="line-clamp-2 text-[16px] font-semibold leading-snug text-text">{template.name}</h3>
           <p className="mt-1 truncate text-[14px] text-muted">FREUS AI · {rowTitle}</p>
