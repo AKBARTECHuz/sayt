@@ -430,8 +430,8 @@ export function SettingsPage() {
               <Row title={t("Yozilayotgan misollar")} desc={t("Input ichida misol soʻrovlar oʻzi yozilib turadi.")}>
                 <Switch label={t("Yozilayotgan misollar")} checked={settings.typingPlaceholder} onChange={(v) => setS({ typingPlaceholder: v })} />
               </Row>
-              <Row title={t("Animatsiyalarni kamaytirish")} desc={t("Kirish animatsiyalari va harakatlar oʻchadi.")}>
-                <Switch label={t("Animatsiyalarni kamaytirish")} checked={settings.reduceMotion} onChange={(v) => setS({ reduceMotion: v })} />
+              <Row title={t("Animatsiyalar")} desc={t("Lenta harakati va kirish animatsiyalari. Oʻchirilsa, sahifa harakatsiz turadi.")}>
+                <Switch label={t("Animatsiyalar")} checked={!settings.reduceMotion} onChange={(v) => setS({ reduceMotion: !v })} />
               </Row>
               <Row title={t("Ilova sifatida oʻrnatish")} desc={t("Telefon yoki kompyuterda alohida ilova kabi ochiladi.")}>
                 <InstallButton />

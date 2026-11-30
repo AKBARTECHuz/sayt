@@ -172,11 +172,13 @@ void main(){
 
       /* ---------- size ---------- */
       let H = 1;
+      // Render scale; lowered automatically on slow GPUs (see the frame loop).
+      let quality = Math.min(window.devicePixelRatio, 2);
       const resize = () => {
         const box = stageEl.getBoundingClientRect();
         H = box.height;
         const asp = box.width / box.height;
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setPixelRatio(quality);
         renderer.setSize(box.width, box.height, false);
         camera.aspect = asp;
         camera.fov = asp < 16 / 9 ? (Math.atan(0.561 / asp) * 360) / Math.PI : FOV;
@@ -245,10 +247,28 @@ void main(){
       let last = performance.now();
       const started = last;
       let raf = 0;
+      // Slow GPUs: measure frame time and lower the render scale until it runs smoothly.
+      let sampleStart = 0;
+      let samples = 0;
       const frame = (now: number) => {
-        const dt = Math.min(0.05, (now - last) / 1000);
+        const raw = (now - last) / 1000;
+        // Time-based motion: a slow machine still moves at the same speed, just in bigger steps.
+        const dt = Math.min(0.25, raw);
         last = now;
-        if (visible && !pausedRef.current) {
+        if (visible && !pausedRef.current && document.visibilityState === "visible") {
+          if (raw < 0.5) {
+            if (samples === 0) sampleStart = now;
+            samples += 1;
+            if (samples === 40) {
+              const avg = (now - sampleStart) / 39;
+              const floor = 0.75;
+              if (avg > 26 && quality > floor) {
+                quality = Math.max(floor, quality > 1.25 ? 1 : quality - 0.25);
+                resize();
+              }
+              samples = 0;
+            }
+          }
           const target = reduce ? 0 : CRUISE + boost;
           speed += (target - speed) * (1 - Math.exp(-dt * 1.8));
           boost *= Math.exp(-dt * 2.5);
