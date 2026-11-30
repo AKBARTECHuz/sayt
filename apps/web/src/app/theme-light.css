@@ -55,11 +55,25 @@ html[data-theme="light"] .section-one {
   --icon: #2b2d33;
   --mic: #33363c;
 }
-html[data-theme="light"] .ribbon-backdrop {
-  display: none;
+/* The 3D ribbon also plays in the light theme; only the shade turns light. */
+html[data-theme="light"] .ribbon-backdrop-shade {
+  background:
+    linear-gradient(180deg, rgba(246, 246, 244, 0.88) 0%, rgba(246, 246, 244, 0) 16%),
+    radial-gradient(48% 46% at 50% 52%, rgba(246, 246, 244, 0.96) 0%, rgba(246, 246, 244, 0.93) 64%, rgba(246, 246, 244, 0.55) 84%, rgba(246, 246, 244, 0) 100%),
+    linear-gradient(0deg, #f6f6f4 0%, rgba(246, 246, 244, 0.7) 14%, rgba(246, 246, 244, 0) 34%);
 }
-html[data-theme="light"] .aurora {
-  display: block;
+@media (max-width: 680px) {
+  html[data-theme="light"] .ribbon-backdrop-shade {
+    background: linear-gradient(
+      180deg,
+      rgba(246, 246, 244, 0.85) 0%,
+      rgba(246, 246, 244, 0.85) 26%,
+      rgba(246, 246, 244, 0) 36%,
+      rgba(246, 246, 244, 0) 55%,
+      rgba(246, 246, 244, 0.92) 66%,
+      #f6f6f4 80%
+    );
+  }
 }
 html[data-theme="light"] .aurora i {
   opacity: 0.22;

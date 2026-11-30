@@ -109,6 +109,7 @@ body.menu-open {
 .ribbon-backdrop .hero-fallback {
   position: absolute;
   inset: 0;
+  opacity: 0.55; /* CSS ribbon (no WebGL): kept behind the copy */
 }
 .ribbon-backdrop-shade {
   position: absolute;

@@ -32,6 +32,8 @@ export function RibbonHero({ backdrop = false, paused = false }: { backdrop?: bo
   const canvas = useRef<HTMLCanvasElement>(null);
   const copy = useRef<HTMLDivElement>(null);
   const [fallback, setFallback] = useState(false);
+  // Bumped when the GPU drops the WebGL context: a fresh canvas is mounted and the ribbon restarts.
+  const [epoch, setEpoch] = useState(0);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -275,13 +277,30 @@ void main(){
             pose(c, s);
           }
           renderer.render(scene, camera);
+          rendered += 1;
         }
         raf = requestAnimationFrame(frame);
       };
+      let rendered = 0;
       raf = requestAnimationFrame(frame);
+
+      // Phones and laptops drop WebGL contexts (backgrounding, GPU resets): restart instead of freezing.
+      const onLost = (event: Event) => {
+        event.preventDefault();
+        cancelAnimationFrame(raf);
+        if (epoch >= 3) setFallback(true);
+        else window.setTimeout(() => !disposed && setEpoch((n) => n + 1), 250);
+      };
+      cv.addEventListener("webglcontextlost", onLost);
+      // If nothing could be drawn (blocked or broken WebGL), show the CSS ribbon instead.
+      const watchdog = window.setTimeout(() => {
+        if (!disposed && rendered === 0 && visible && !pausedRef.current && document.visibilityState === "visible") setFallback(true);
+      }, 4000);
 
       cleanup = () => {
         cancelAnimationFrame(raf);
+        window.clearTimeout(watchdog);
+        cv.removeEventListener("webglcontextlost", onLost);
         io.disconnect();
         window.removeEventListener("resize", resize);
         window.removeEventListener("pointermove", onPointer);
@@ -300,7 +319,7 @@ void main(){
       disposed = true;
       cleanup();
     };
-  }, [backdrop]);
+  }, [backdrop, epoch]);
 
   const fallbackWall = fallback ? (
     <div className="hero-fallback" aria-hidden="true">
@@ -321,7 +340,7 @@ void main(){
     // Background-only ribbon for the AI hero: no copy, no pointer capture.
     return (
       <div ref={stage} className="ribbon-backdrop" aria-hidden="true">
-        <canvas ref={canvas} className="hero-gl" />
+        {fallback ? null : <canvas key={epoch} ref={canvas} className="hero-gl" />}
         {fallbackWall}
         <div className="ribbon-backdrop-shade" />
       </div>
