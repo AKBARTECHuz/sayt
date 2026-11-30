@@ -16,7 +16,6 @@ export default function ErrorState({
 
   return (
     <div className="container-page flex min-h-[60vh] flex-col items-center justify-center py-20 text-center">
-      <p className="eyebrow"><T>Xatolik</T></p>
       <h1 className="mt-3 text-[24px] font-semibold tracking-tight">
         <T>Nimadir notoʻgʻri ketdi</T>
       </h1>

@@ -26,18 +26,21 @@ body.menu-open {
 .ai-page *::after {
   box-sizing: border-box;
 }
-/* :where() keeps these resets at zero specificity so component classes (.btn …) win. */
-:where(.ai-page) a {
-  color: inherit;
-  text-decoration: none;
-}
-:where(.ai-page) button {
-  font: inherit;
-  color: inherit;
-  background: none;
-  border: 0;
-  padding: 0;
-  cursor: pointer;
+/* Resets live in the base layer: Tailwind's component layer (.btn, .card …) and
+   unlayered page CSS both win over them. */
+@layer base {
+  :where(.ai-page) a {
+    color: inherit;
+    text-decoration: none;
+  }
+  :where(.ai-page) button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
 }
 
 /* ============================== SECTION 1 ============================== */
@@ -55,8 +58,8 @@ body.menu-open {
   --icon: #e8e8e8;
   --mic: #e1e1e1;
   --strip: #5c5c5c;
-  --grad: linear-gradient(90deg, rgba(255, 232, 120, 0) 0%, #ffe776 6%, #ffd400 26%, #ffd000 42%, #c9c93c 60%, #86ca8a 74%, #78d0cd 88%, rgba(120, 208, 205, 0.55) 100%);
-  --grad-solid: linear-gradient(90deg, #ffe776 0%, #ffd400 22%, #ffd000 40%, #c9c93c 60%, #86ca8a 76%, #78d0cd 100%);
+  --grad: linear-gradient(90deg, rgba(141, 180, 255, 0) 0%, #a9c6ff 8%, #5b93ff 30%, #3d7bff 50%, #6d5dfc 78%, rgba(109, 93, 252, 0.5) 100%);
+  --grad-solid: linear-gradient(90deg, #a9c6ff 0%, #5b93ff 28%, #3d7bff 52%, #6d5dfc 100%);
   min-height: 100dvh;
   background: var(--bg);
   font-family: var(--font-inter), "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
@@ -138,37 +141,28 @@ body.menu-open {
   align-items: center;
   gap: 10px;
 }
-.ai-logo img {
-  width: clamp(34px, 3.1vw, 52px);
-  height: clamp(34px, 3.1vw, 52px);
-  object-fit: contain;
-}
-.ai-logo span {
-  font-weight: 600;
-  font-size: clamp(1rem, 1.3vw, 1.3rem);
-  letter-spacing: 0.01em;
-  color: #fafafa;
-}
-.ai-logo span b {
-  font-weight: 600;
-  color: #6f9bff;
-}
 .nav-links {
   display: flex;
-  gap: clamp(1.6rem, 2.63vw, 2.75rem);
+  gap: 4px;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 .nav-links a {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 999px;
   color: var(--nav);
-  font-weight: 400;
-  font-size: clamp(1rem, 1.435vw, 1.5rem);
-  letter-spacing: 0.005em;
-  transition: color 0.18s ease;
+  font-weight: 500;
+  font-size: 15px;
+  transition: color 0.15s ease, background-color 0.15s ease;
 }
 .nav-links a:hover {
   color: #f2f2f2;
+}
+.nav-links a[aria-current="page"] {
+  color: #f2f2f2;
+  background: rgba(255, 255, 255, 0.07);
 }
 .ai-top-right {
   justify-self: end;
@@ -343,7 +337,7 @@ body.menu-open {
   background: rgba(255, 255, 255, 0.06);
 }
 .ai-chip[aria-pressed="true"] {
-  color: #ffe776;
+  color: #a9c6ff;
 }
 .ai-chip-round {
   width: clamp(38px, 3.23vw, 54px);
@@ -385,9 +379,9 @@ body.menu-open {
   color: #f2f2f2;
 }
 .ai-chip.ai-chip-pill[aria-pressed="true"] {
-  color: #ffe776;
-  background: rgba(255, 212, 0, 0.08);
-  border-color: rgba(255, 212, 0, 0.45);
+  color: #a9c6ff;
+  background: rgba(61, 123, 255, 0.14);
+  border-color: rgba(91, 147, 255, 0.5);
 }
 .ai-chip.ai-chip-pill[aria-pressed="true"] .pill-meta {
   color: rgba(255, 231, 118, 0.7);
@@ -431,7 +425,7 @@ body.menu-open {
   height: 48%;
 }
 .mic[data-live="true"] {
-  color: #ffd400;
+  color: #8db4ff;
 }
 .mic:disabled {
   opacity: 0.35;
@@ -486,7 +480,7 @@ body.menu-open {
 .composer-hint {
   margin-top: 10px;
   font-size: 13px;
-  color: #ffd400;
+  color: #8db4ff;
   min-height: 1.2em;
 }
 
@@ -524,8 +518,8 @@ body.menu-open {
   justify-content: space-between;
   padding: 88px clamp(20px, 6vw, 40px) calc(28px + env(safe-area-inset-bottom));
   background:
-    radial-gradient(80% 50% at 15% 10%, rgba(255, 212, 0, 0.12), transparent 60%),
-    radial-gradient(70% 50% at 90% 85%, rgba(120, 208, 205, 0.12), transparent 60%),
+    radial-gradient(80% 50% at 15% 10%, rgba(61, 123, 255, 0.16), transparent 60%),
+    radial-gradient(70% 50% at 90% 85%, rgba(109, 93, 252, 0.14), transparent 60%),
     linear-gradient(180deg, rgba(12, 12, 12, 0.86), rgba(12, 12, 12, 0.94));
   -webkit-backdrop-filter: blur(22px) saturate(120%);
   backdrop-filter: blur(22px) saturate(120%);
@@ -572,13 +566,13 @@ body.menu-open {
   bottom: 0.04em;
   height: 2px;
   width: 0;
-  background: var(--grad, linear-gradient(90deg, transparent, #ffd400, #78d0cd));
+  background: var(--grad);
   transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .nav-overlay li a:hover::after { width: 100%; }
 .overlay-foot .bar {
   height: 2px;
-  background: linear-gradient(90deg, rgba(255, 232, 120, 0) 0%, #ffe776 6%, #ffd400 26%, #ffd000 42%, #c9c93c 60%, #86ca8a 74%, #78d0cd 88%, rgba(120, 208, 205, 0.55) 100%);
+  background: var(--grad);
   margin-bottom: 18px;
 }
 .overlay-foot .ai-start {
@@ -630,10 +624,10 @@ body.menu-open {
   overflow: hidden;
   padding: clamp(14px, 2.2vw, 34px) clamp(12px, 3vw, 48px) clamp(16px, 2.6vw, 40px);
   background:
-    radial-gradient(120% 150% at 9% 52%, #d2ae1a 0%, #bf9f28 22%, rgba(175, 155, 55, 0) 56%),
-    radial-gradient(120% 150% at 95% 50%, #64a3a2 0%, #4d9494 34%, rgba(70, 140, 140, 0) 64%),
-    radial-gradient(80% 110% at 42% 6%, rgba(150, 160, 55, 0.55) 0%, rgba(150, 160, 60, 0) 42%),
-    linear-gradient(96deg, #c6a119 0%, #b0972a 32%, #7ba184 62%, #509393 100%);
+    radial-gradient(70% 90% at 8% 0%, rgba(61, 123, 255, 0.34) 0%, rgba(61, 123, 255, 0) 62%),
+    radial-gradient(60% 90% at 100% 100%, rgba(109, 93, 252, 0.26) 0%, rgba(109, 93, 252, 0) 62%),
+    #121318;
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 .ai-panel::after {
   content: "";
@@ -651,7 +645,7 @@ body.menu-open {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  color: var(--reason-text);
+  color: #c9cbd2;
   font-size: clamp(0.78rem, 1vw, 0.95rem);
   font-weight: 500;
   margin-bottom: clamp(10px, 1.4vw, 18px);
@@ -660,8 +654,8 @@ body.menu-open {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #7cff82, var(--green) 60%, #13a91b);
-  box-shadow: 0 0 6px rgba(45, 220, 55, 0.65);
+  background: radial-gradient(circle at 35% 35%, #c7dbff, #5b93ff 60%, #2f6bff);
+  box-shadow: 0 0 8px rgba(91, 147, 255, 0.75);
 }
 .chat {
   max-width: 814px;
@@ -701,8 +695,10 @@ body.menu-open {
   width: 62%;
   height: 62%;
 }
+/* The AI speaks as FREUS: its avatar is the F mark. */
 .avatar.ai {
-  background: linear-gradient(105deg, #f5c40a 0%, #dcae3f 40%, #6ac6a0 62%, #22c0cf 100%);
+  background: #17181d url("/brand/freus-mark.png") center / 72% no-repeat;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 .bubble {
   background: var(--bubble-bg);
@@ -1002,10 +998,10 @@ html[data-motion="reduce"] .ai-page *::after {
   letter-spacing: 0.01em;
 }
 .usage-line .hint {
-  color: #ffd400;
+  color: #8db4ff;
 }
 .usage-line .listening {
-  color: #ffd400;
+  color: #8db4ff;
   animation: ai-pulse 1.4s ease-in-out infinite;
 }
 @keyframes ai-pulse {
@@ -1013,7 +1009,7 @@ html[data-motion="reduce"] .ai-page *::after {
 }
 .mic[data-live="true"],
 .ib-mic[data-live="true"] {
-  color: #ffd400;
+  color: #8db4ff;
   animation: ai-pulse 1.4s ease-in-out infinite;
 }
 
@@ -1037,11 +1033,11 @@ html[data-motion="reduce"] .ai-page *::after {
 .thread-top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 12px;
   padding-bottom: 10px;
   margin-bottom: 4px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 0;
   font-size: 12px;
   color: #7d7d7d;
 }
@@ -1094,7 +1090,7 @@ html[data-motion="reduce"] .ai-page *::after {
   font-variant-numeric: tabular-nums;
 }
 .msg-meta button {
-  color: #ffd400 !important;
+  color: #8db4ff !important;
   font-weight: 500;
 }
 .msg-meta button:hover {
@@ -1319,14 +1315,17 @@ html[data-motion="reduce"] .scan-beam {
   font-variant-numeric: tabular-nums;
 }
 .msg-actions .ma-studio {
-  margin-left: 4px;
-  padding: 4px 6px;
-  border-radius: 8px;
-  color: #ffd400;
+  margin-left: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(91, 147, 255, 0.4) !important;
+  color: #a9c6ff;
+  font-size: 12.5px;
   font-weight: 500;
+  transition: background-color 0.15s ease;
 }
 .msg-actions .ma-studio:hover {
-  background: rgba(255, 212, 0, 0.08);
+  background: rgba(61, 123, 255, 0.14);
 }
 .composer-dock {
   position: relative;
@@ -1417,7 +1416,7 @@ html:not([data-motion="reduce"]) .ai-page.chars-go .ai-word .ch {
   z-index: 2;
   border-radius: inherit;
   padding: 1.5px;
-  background: conic-gradient(from var(--ring-angle), transparent 0deg, transparent 200deg, #2f6bff 250deg, #8b5cf6 290deg, #ffd400 330deg, transparent 360deg);
+  background: conic-gradient(from var(--ring-angle), transparent 0deg, transparent 200deg, #2f6bff 250deg, #6d5dfc 290deg, #a9c6ff 330deg, transparent 360deg);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -1464,7 +1463,7 @@ html:not([data-motion="reduce"]) .ai-page.chars-go .ai-word .ch {
   width: 3px;
   height: 14px;
   border-radius: 2px;
-  background: #ffd400;
+  background: #8db4ff;
   transform: scaleY(0.25);
   transform-origin: center;
   transition: transform 0.08s linear;
@@ -1528,7 +1527,7 @@ html:not([data-motion="reduce"]) .ai-page.chars-go .ai-word .ch {
 .aurora i:nth-child(3) {
   left: -10vmax;
   bottom: -40vmax;
-  background: radial-gradient(circle, #14b8a6 0%, rgba(20, 184, 166, 0) 65%);
+  background: radial-gradient(circle, #3d7bff 0%, rgba(61, 123, 255, 0) 65%);
   opacity: 0.26;
   animation: aurora-c 26s ease-in-out infinite alternate;
 }

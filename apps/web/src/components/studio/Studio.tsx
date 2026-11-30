@@ -30,6 +30,7 @@ import { ProjectPlayer } from "./ProjectPlayer";
 import { ScanLoader } from "./ScanLoader";
 import { checkProject, fitDurations, projectSeconds, uid, type StudioClip } from "./project";
 import { useT } from "@/lib/i18n";
+import { PageHeader } from "@/components/ui/PageHeader";
 
 /* ------------------------------------------------------------------ state */
 
@@ -511,16 +512,15 @@ export function Studio({ templates }: { templates: TemplateMeta[] }) {
 
   return (
     <div className="container-page pb-20 pt-8 md:pt-12">
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div className="max-w-2xl">
-          <p className="text-[13px] font-medium text-[var(--accent)]">{t("Yaratish studiyasi")}</p>
-          <h1 className="mt-1 text-[30px] font-semibold leading-tight tracking-tight md:text-[38px]">{state.title || t("Video yaratish")}</h1>
-          <p className="mt-2 text-[15px] text-muted">{t("Logoni yuklang va qisqacha yozing — AI maʼlumotlarni tahlil qilib, videoni tuzadi.")}</p>
-        </div>
-        <button type="button" className="btn" data-variant="ghost" onClick={startOver}>
-          <RotateCcw size={16} /> {t("Yangi loyiha")}
-        </button>
-      </header>
+      <PageHeader
+        title={state.title || t("Video yaratish")}
+        description={t("Logoni yuklang va qisqacha yozing — AI maʼlumotlarni tahlil qilib, videoni tuzadi.")}
+        actions={
+          <button type="button" className="btn" data-size="sm" onClick={startOver}>
+            <RotateCcw size={15} /> {t("Yangi loyiha")}
+          </button>
+        }
+      />
 
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)] lg:items-start">
         {/* ============================================================ form */}

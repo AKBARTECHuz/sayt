@@ -33,6 +33,7 @@ import {
 import { DURATIONS, FORMAT_OPTIONS, LANGUAGES, type DurationSec } from "@/lib/studio";
 import { useT } from "@/lib/i18n";
 import { InstallButton } from "@/components/profile/InstallApp";
+import { PageHeader } from "@/components/ui/PageHeader";
 
 const TABS = [
   { id: "profil", label: "Profil", icon: UserRound },
@@ -232,19 +233,19 @@ export function SettingsPage() {
 
   return (
     <div className="container-page pb-24 pt-8 md:pt-12">
-      <div className="flex items-end justify-between gap-4">
-        <div>
-          <h1 className="text-[28px] font-semibold tracking-tight md:text-[34px]">{t("Sozlamalar")}</h1>
-          <p className="mt-1 text-[14px] text-muted">{t("Oʻzgarishlar darhol saqlanadi.")}</p>
-        </div>
-        <span className="st-saved" data-show={saved || undefined} role="status" aria-live="polite">
-          {saved ? (
-            <>
-              <Check size={14} aria-hidden /> {t("Saqlandi")}
-            </>
-          ) : null}
-        </span>
-      </div>
+      <PageHeader
+        title={t("Sozlamalar")}
+        description={t("Oʻzgarishlar darhol saqlanadi.")}
+        actions={
+          <span className="st-saved" data-show={saved || undefined} role="status" aria-live="polite">
+            {saved ? (
+              <>
+                <Check size={14} aria-hidden /> {t("Saqlandi")}
+              </>
+            ) : null}
+          </span>
+        }
+      />
 
       <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-[220px_minmax(0,1fr)] md:gap-10">
         <nav className="st-nav" aria-label={t("Sozlamalar boʻlimlari")}>

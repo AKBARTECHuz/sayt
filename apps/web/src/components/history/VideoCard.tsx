@@ -14,7 +14,19 @@ import { duplicateVideo, loadIntoStudio, removeVideo, type SavedVideo } from "@/
 
 const Thumb = dynamic(() => import("./ProjectThumbInner"), { ssr: false, loading: () => <div className="absolute inset-0 skeleton" aria-hidden /> });
 
-const LOCALE = { uz: "uz-UZ", "uz-cyrl": "uz-Cyrl-UZ", ru: "ru-RU", en: "en-GB" } as const;
+const MONTHS = {
+  uz: ["yan", "fev", "mar", "apr", "may", "iyun", "iyul", "avg", "sen", "okt", "noy", "dek"],
+  ru: ["янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"],
+  en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+} as const;
+
+/** "30 noy, 09:25" — browsers have no reliable Uzbek month names, so they are spelled out here. */
+function formatDate(iso: string, lang: string) {
+  const d = new Date(iso);
+  const months = lang === "ru" ? MONTHS.ru : lang === "en" ? MONTHS.en : MONTHS.uz;
+  const time = `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+  return lang === "en" ? `${months[d.getMonth()]} ${d.getDate()}, ${time}` : `${d.getDate()} ${months[d.getMonth()]}, ${time}`;
+}
 
 export function HistoryCard({ video, compact = false }: { video: SavedVideo; compact?: boolean }) {
   const t = useT();
@@ -25,7 +37,7 @@ export function HistoryCard({ video, compact = false }: { video: SavedVideo; com
   const size = FORMAT_SIZE[video.format];
   const frames = playable ? projectFrames(video.clips) : 1;
   const first = playable ? TEMPLATE_META.find((m) => m.id === video.clips[0]!.templateId) : undefined;
-  const date = new Date(video.updatedAt).toLocaleString(LOCALE[lang], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  const date = formatDate(video.updatedAt, lang);
 
   const open = () => {
     loadIntoStudio(video);
@@ -56,8 +68,7 @@ export function HistoryCard({ video, compact = false }: { video: SavedVideo; com
             />
           ) : (
             <span className="hv-missing">
-              <Clapperboard size={22} aria-hidden />
-              <span>{t("Shablon oʻchirilgan — koʻrib boʻlmaydi")}</span>
+              <Clapperboard size={20} aria-hidden />
             </span>
           )}
         </span>
@@ -70,15 +81,18 @@ export function HistoryCard({ video, compact = false }: { video: SavedVideo; com
           {video.title}
         </h3>
         <p className="hv-meta">
-          {date} · {video.format} · {Math.round(video.seconds)} s · {t("{n} sahna", { n: video.clips.length })}
+          <span>{date}</span>
+          <span className="hv-tag">{video.format}</span>
+          <span className="hv-tag">{Math.round(video.seconds)} s</span>
         </p>
+        {playable ? null : <p className="hv-note">{t("Shablon oʻchirilgan — koʻrib boʻlmaydi")}</p>}
         {compact ? null : (
           <p className="hv-prompt" data-no-translit>
             {video.prompt}
           </p>
         )}
         <div className="hv-actions">
-          <button type="button" className="btn" data-size="sm" data-variant="primary" onClick={open}>
+          <button type="button" className="btn" data-size="sm" onClick={open}>
             {t("Ochish")}
           </button>
           <button type="button" className="btn" data-size="sm" data-variant="ghost" onClick={() => duplicateVideo(video.id, t("(nusxa)"))} title={t("Nusxa olish")} aria-label={t("Nusxa olish")}>

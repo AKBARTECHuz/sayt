@@ -7,6 +7,7 @@ import { Search, Sparkles } from "lucide-react";
 import { useT } from "@/lib/i18n";
 import { useVideos } from "@/lib/video-history";
 import { HistoryCard } from "./VideoCard";
+import { PageHeader } from "@/components/ui/PageHeader";
 
 export function HistoryPage() {
   const t = useT();
@@ -19,19 +20,19 @@ export function HistoryPage() {
 
   return (
     <div className="container-page pb-24 pt-8 md:pt-12">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-[28px] font-semibold tracking-tight md:text-[34px]">{t("Tarix")}</h1>
-          <p className="mt-1 text-[14px] text-muted">{t("Siz yaratgan videolar. Shu brauzerda saqlanadi.")}</p>
-        </div>
-        {videos.length ? (
-          <label className="hv-search">
-            <Search size={16} aria-hidden />
-            <span className="sr-only">{t("Qidirish")}</span>
-            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("Nomi yoki matni boʻyicha qidiring")} />
-          </label>
-        ) : null}
-      </div>
+      <PageHeader
+        title={t("Tarix")}
+        description={t("Siz yaratgan videolar. Shu brauzerda saqlanadi.")}
+        actions={
+          videos.length ? (
+            <label className="hv-search">
+              <Search size={16} aria-hidden />
+              <span className="sr-only">{t("Qidirish")}</span>
+              <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("Nomi yoki matni boʻyicha qidiring")} />
+            </label>
+          ) : null
+        }
+      />
 
       {videos.length === 0 ? (
         <div className="hv-empty">
@@ -66,7 +67,7 @@ export function RecentVideos() {
         <p>
           {videos.length ? (
             <Link href="/tarix" className="hv-all">
-              {t("Barcha tarix")} →
+              {t("Barcha tarix")}
             </Link>
           ) : (
             t("Siz yaratgan videolar shu yerda chiqadi.")

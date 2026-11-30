@@ -6,6 +6,8 @@ import { useRouter } from "next/navigation";
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { RibbonHero } from "@/components/catalog/RibbonHero";
 import { ProfileMenu } from "@/components/profile/ProfileMenu";
+import { Logo } from "@/components/Logo";
+import { SITE_NAV } from "@/components/site-nav";
 import { CHAT_KEY, readProfile, readSettings, usePrefs } from "@/lib/prefs";
 import { useT } from "@/lib/i18n";
 import { latinToCyrillic } from "@/lib/uz-translit";
@@ -23,12 +25,7 @@ const LIFT = "cubic-bezier(0.22, 1, 0.36, 1)";
 const STUDIO_KEY = "freus-studio-v2";
 const OFF_TOPIC_START = "Men faqat video va motion dizayn";
 
-const NAV = [
-  { href: "#features", label: "Imkoniyatlar" },
-  { href: "#videolar", label: "Videolar" },
-  { href: "/yaratish", label: "Studiya" },
-  { href: "/tarix", label: "Tarix" },
-];
+const NAV = SITE_NAV;
 
 const EXAMPLES = [
   "Choyxonam uchun 30 soniyalik Instagram reklama kerak…",
@@ -795,18 +792,14 @@ export function AiLanding({ children }: { children?: React.ReactNode }) {
         </div>
         <div className="ai-shell">
           <header className="ai-topbar">
-            <Link href="#home" className="ai-logo" aria-label={t("FREUS AI — yuqoriga")} data-enter data-no-translit>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/brand/freus-mark.png" alt="" width={52} height={52} />
-              <span>
-                FREUS <b>AI</b>
-              </span>
-            </Link>
+            <span className="ai-logo" data-enter>
+              <Logo />
+            </span>
             <nav aria-label={t("Asosiy navigatsiya")}>
               <ul className="nav-links">
                 {NAV.map((item) => (
                   <li key={item.href}>
-                    <Link href={item.href} data-enter>
+                    <Link href={item.href} data-enter aria-current={item.href === "/" ? "page" : undefined}>
                       {t(item.label)}
                     </Link>
                   </li>
@@ -837,9 +830,6 @@ export function AiLanding({ children }: { children?: React.ReactNode }) {
             {chatting ? (
               <div className="thread" aria-live="polite">
                 <div className="thread-top">
-                  <span>
-                    <span data-no-translit>FREUS AI</span> · {t("video va motion boʻyicha suhbat")}
-                  </span>
                   <button type="button" onClick={newChat}>
                     {t("Yangi suhbat")}
                   </button>
@@ -913,7 +903,7 @@ export function AiLanding({ children }: { children?: React.ReactNode }) {
                             {m.tokens && settings.showTokens && !m.error ? <span className="ma-tokens">{t("{n} token", { n: formatTokens(m.tokens) })}</span> : null}
                             {!m.error && !m.content.startsWith(OFF_TOPIC_START) ? (
                               <button type="button" className="ma-studio" onClick={() => sendToStudio(briefFromChat())}>
-                                {t("Studiyada yaratish")} →
+                                {t("Studiyada yaratish")}
                               </button>
                             ) : null}
                           </div>

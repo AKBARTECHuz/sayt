@@ -67,14 +67,12 @@ html[data-theme="light"] .aurora i {
 html[data-theme="light"] .aurora::after {
   background: radial-gradient(70% 55% at 50% 55%, rgba(246, 246, 244, 0.6), rgba(246, 246, 244, 0.1) 70%, rgba(246, 246, 244, 0) 100%);
 }
-html[data-theme="light"] .ai-logo span {
-  color: #141416;
-}
-html[data-theme="light"] .ai-logo span b {
-  color: #2f6bff;
-}
-html[data-theme="light"] .nav-links a:hover {
+html[data-theme="light"] .nav-links a:hover,
+html[data-theme="light"] .nav-links a[aria-current="page"] {
   color: #000;
+}
+html[data-theme="light"] .nav-links a[aria-current="page"] {
+  background: rgba(0, 0, 0, 0.06);
 }
 html[data-theme="light"] .ai-burger span {
   background: #1c1c1f;
@@ -103,9 +101,9 @@ html[data-theme="light"] .ai-chip.ai-chip-pill:hover {
   color: #000;
 }
 html[data-theme="light"] .ai-chip.ai-chip-pill[aria-pressed="true"] {
-  color: #8a6a00;
-  background: rgba(255, 212, 0, 0.16);
-  border-color: rgba(200, 160, 0, 0.5);
+  color: #1f4fd1;
+  background: rgba(47, 107, 255, 0.1);
+  border-color: rgba(47, 107, 255, 0.45);
 }
 html[data-theme="light"] .ai-chip.ai-chip-pill .pill-meta {
   color: #8d9097;
@@ -122,10 +120,10 @@ html[data-theme="light"] .usage-line {
 html[data-theme="light"] .usage-line .hint,
 html[data-theme="light"] .usage-line .listening,
 html[data-theme="light"] .mic[data-live="true"] {
-  color: #a37f00;
+  color: #1f4fd1;
 }
 html[data-theme="light"] .mic-wave i {
-  background: #d4a900;
+  background: #2f6bff;
 }
 html[data-theme="light"] .ai-word .ch {
   background-image: linear-gradient(100deg, #2f6bff 0%, #2f6bff 30%, #9fc0ff 46%, #7c3aed 58%, #2f6bff 74%, #2f6bff 100%);
@@ -177,10 +175,10 @@ html[data-theme="light"] .msg-actions .ma-btn[aria-pressed="true"] {
   color: #2f6bff;
 }
 html[data-theme="light"] .msg-actions .ma-studio {
-  color: #8a6a00;
+  color: #1f4fd1;
 }
 html[data-theme="light"] .msg-actions .ma-studio:hover {
-  background: rgba(255, 212, 0, 0.16);
+  background: rgba(47, 107, 255, 0.1);
 }
 html[data-theme="light"] .ai-hero[data-mode="chat"] .composer-dock,
 html[data-theme="light"] .ai-hero .composer-dock {
@@ -305,4 +303,8 @@ html[data-theme="light"] .hv-card:hover {
 }
 html[data-theme="light"] .hv-all {
   color: #2f6bff;
+}
+
+html[data-theme="light"] {
+  --glass: rgba(246, 246, 244, 0.85);
 }
